@@ -37,3 +37,6 @@ export function validInput(body:unknown):{frequency:"once"|"monthly";amount:numb
   if(typeof requestId!=="string"||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(requestId))return null;
   return {frequency,amount,requestId};
 }
+
+// A donor-facing reference contains no checkout session secret or customer data.
+export const donationReference=(id:string)=>"FWB-"+id.slice(-14);

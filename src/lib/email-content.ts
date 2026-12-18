@@ -15,14 +15,15 @@ export function validRequestId(value: unknown): value is string {
 }
 export type Message = {
   to:string; subject:string; text:string; replyTo?:string;
-  category:"contact"|"donation"|"ramadan";
+  category:"contact"|"donation"|"ramadan"|"donation-test";
+  html?:string;
 };
 const escapeHtml = (s:string) => s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c] ?? c));
 export function emailPayload(message:Message) {
   const body = escapeHtml(message.text).replace(/\n/g,"<br>");
   return {
     from:FROM_EMAIL,to:[message.to],subject:message.subject,text:message.text,
-    html:'<!doctype html><html lang="en"><body style="margin:0;background:#f6f5ef;color:#173f35;font-family:Arial,sans-serif"><div style="max-width:580px;margin:24px auto;padding:28px;background:#fff;border:1px solid #dedfd5"><div style="font-size:13px;letter-spacing:1px;font-weight:bold;color:#206657">ISLAMIC DA’AWA CENTER OF FORT WALTON BEACH</div><h1 style="font-size:24px;line-height:1.3;margin:20px 0">'+escapeHtml(message.subject)+'</h1><div style="font-size:16px;line-height:1.65;overflow-wrap:anywhere">'+body+'</div><p style="margin-top:30px;border-top:1px solid #dedfd5;padding-top:16px;color:#52655c;font-size:13px">300 South Ave, Fort Walton Beach, FL<br><a href="https://fwbmasjid.org" style="color:#206657">fwbmasjid.org</a></p></div></body></html>',
+    html:message.html||'<!doctype html><html lang="en"><body style="margin:0;background:#f6f5ef;color:#173f35;font-family:Arial,sans-serif"><div style="max-width:580px;margin:24px auto;padding:28px;background:#fff;border:1px solid #dedfd5"><div style="font-size:13px;letter-spacing:1px;font-weight:bold;color:#206657">ISLAMIC DA’AWA CENTER OF FORT WALTON BEACH</div><h1 style="font-size:24px;line-height:1.3;margin:20px 0">'+escapeHtml(message.subject)+'</h1><div style="font-size:16px;line-height:1.65;overflow-wrap:anywhere">'+body+'</div><p style="margin-top:30px;border-top:1px solid #dedfd5;padding-top:16px;color:#52655c;font-size:13px">300 South Ave, Fort Walton Beach, FL<br><a href="https://fwbmasjid.org" style="color:#206657">fwbmasjid.org</a></p></div></body></html>',
     ...(message.replyTo ? {reply_to:message.replyTo} : {}),
     tags:[{name:"category",value:message.category}],
   };
@@ -47,8 +48,98 @@ export function reservationMessage(dates:string[],spots:number,to:string):Messag
   return {to,category:"ramadan",subject:"New iftar reservation",
     text:"A new iftar reservation was confirmed.\n\nDates: "+[...dates].sort().join(", ")+"\nSpots per evening: "+spots+"\n\nReview the booking and contact details in the private Ramadan admin dashboard:\nhttps://fwbmasjid.org/admin?tab=ramadan"};
 }
-export function donationMessage(to:string,amount:number,currency:string,kind:"once"|"monthly",replyTo:string):Message|null {
-  if(!validEmail(to)||!Number.isSafeInteger(amount)||amount<=0||currency.toLowerCase()!=="usd")return null;
-  return {to,replyTo,category:"donation",subject:kind==="monthly"?"Thank you for your monthly donation":"Thank you for your donation",
-    text:"Assalamu alaikum,\n\nJazakum Allahu khayran for your "+(kind==="monthly"?"monthly ":"")+"gift of "+new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(amount/100)+" to the Islamic Da’awa Center of Fort Walton Beach.\n\nYour generosity supports worship, education, and community services. May Allah reward you and your family.\n\nThis is a thank-you acknowledgment, not an official tax receipt. Any payment receipt is provided separately by our payment processor. If you have questions, please reply to this email.\n\nFWB Masjid"};
+export type DonationReceipt = {
+  paidAt:number; // Unix seconds from the verified Stripe payment event.
+  reference:string;
+  name?:unknown;
+  sample?:boolean;
+};
+const receiptName=(value:unknown)=>typeof value==="string"
+  ?value.replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g," ").replace(/\s+/g," ").trim().slice(0,100)
+  :"";
+
+export function donationMessage(to:string,amount:number,currency:string,kind:"once"|"monthly",replyTo:string,receipt:DonationReceipt):Message|null {
+  if(!validEmail(to)||!validEmail(replyTo)||!Number.isSafeInteger(amount)||amount<=0||currency.toLowerCase()!=="usd"||
+     (kind!=="once"&&kind!=="monthly")||!receipt||!Number.isSafeInteger(receipt.paidAt)||receipt.paidAt<=0||receipt.paidAt>253402300799||
+     !/^FWB-[A-Za-z0-9_-]{6,28}$/.test(receipt.reference))return null;
+  const monthly=kind==="monthly";
+  const money=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(amount/100);
+  const paidDate=new Intl.DateTimeFormat("en-US",{dateStyle:"long",timeZone:"America/Chicago"}).format(new Date(receipt.paidAt*1000));
+  const name=receiptName(receipt.name), greeting="Assalamu alaikum"+(name?", "+name:"")+".";
+  const subject=(receipt.sample?"[SAMPLE] ":"")+(monthly?"Monthly donation receipt":"Donation receipt")+" — "+money+" | FWB Masjid";
+  const frequency=monthly?"Monthly (recurring)":"One-time";
+  const gratitude=monthly
+    ?"Your ongoing commitment helps keep the masjid a welcoming place of worship, learning and service throughout the year."
+    :"Your generosity helps sustain daily prayers, Islamic education and service to our community.";
+  const monthlyNote=monthly?"This acknowledges the monthly payment shown above, not future scheduled payments. To ask about your recurring gift, reply to this email.":"";
+  const notice="This acknowledges your confirmed payment and is not an official tax receipt. Stripe may provide a separate payment receipt.";
+  const sampleNotice=receipt.sample?"SAMPLE RECEIPT — no payment was collected.\n\n":"";
+  const text=sampleNotice+"ISLAMIC DA’AWA CENTER OF FORT WALTON BEACH\n\n"+greeting+"\n\nJazakum Allahu khayran. Thank you for your "+(monthly?"monthly ":"")+"donation to FWB Masjid. "+gratitude+"\n\nPAYMENT RECEIVED\nAmount: "+money+" USD\nDonation type: "+frequency+"\nDesignation: General donation\nPayment date: "+paidDate+" (Central Time)\nReference: "+receipt.reference+"\n\nMay Allah accept your giving, bless your family and reward you abundantly.\n\n"+(monthlyNote?monthlyNote+"\n\n":"")+"Questions? Reply to this email or contact "+replyTo+".\n\n"+notice+"\n\nFWB Masjid | Islamic Da’awa Center of Fort Walton Beach\n300 South Ave, Fort Walton Beach, FL 32547\nhttps://fwbmasjid.org";
+  const e=escapeHtml;
+  const row=(label:string,value:string,last=false)=>`<tr><td valign="top" style="padding:12px 0;${last?"":"border-bottom:1px solid #e6e9df;"}font-size:13px;line-height:20px;color:#596359;">${e(label)}</td><td align="right" valign="top" style="padding:12px 0 12px 12px;${last?"":"border-bottom:1px solid #e6e9df;"}font-size:14px;line-height:20px;font-weight:bold;color:#223b27;overflow-wrap:anywhere;word-break:break-word;">${e(value)}</td></tr>`;
+  const html=`<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>${e(subject)}</title>
+<style>
+@media only screen and (max-width:600px){ .outer-pad{padding:12px 8px!important}.inner-pad{padding:24px 20px!important}.header-pad{padding:24px 20px!important}.receipt-title{font-size:32px!important;line-height:36px!important}.receipt-amount{font-size:42px!important;line-height:46px!important}.detail-pad{padding:18px 16px!important} }
+</style></head>
+<body style="margin:0;padding:0;background-color:#f3f2ec;color:#242c24;font-family:Arial,Helvetica,sans-serif;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;">
+<div style="display:none!important;max-height:0;max-width:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;color:#f3f2ec;">${e(receipt.sample?"Sample receipt — no payment collected.":money+" received. May Allah accept your "+(monthly?"monthly support":"generosity")+".")}</div>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#f3f2ec" style="width:100%;background-color:#f3f2ec;"><tr><td class="outer-pad" align="center" style="padding:32px 16px;">
+<!--[if mso]><table role="presentation" width="600" align="center"><tr><td><![endif]-->
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#ffffff" style="width:100%;max-width:600px;background-color:#ffffff;border:1px solid #dcdfd5;">
+<tr><td height="4" bgcolor="#b98146" style="height:4px;line-height:4px;font-size:1px;">&nbsp;</td></tr>
+<tr><td class="header-pad" bgcolor="#203d27" style="padding:26px 34px;background-color:#203d27;color:#ffffff;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td valign="middle">
+<div style="color:#ffffff;font-family:Georgia,'Times New Roman',serif;font-size:25px;line-height:31px;font-weight:bold;">FWB Masjid</div>
+<div style="font-size:12px;line-height:18px;color:#e2e6d9;">Islamic Da’awa Center of Fort Walton Beach</div>
+</td><td align="right" valign="middle" width="55" style="padding-left:8px;color:#e7c99e;font-size:22px;line-height:28px;font-family:Georgia,'Times New Roman',serif;">&#10022;</td></tr></table>
+</td></tr>
+${receipt.sample?'<tr><td style="background:#fff0cf;color:#6e4616;padding:12px 20px;font-size:13px;line-height:19px;text-align:center;font-weight:bold;">SAMPLE RECEIPT — No payment was collected</td></tr>':""}
+<tr><td class="inner-pad" style="padding:34px 34px 0;">
+<p style="margin:0 0 9px;font-size:12px;line-height:18px;font-weight:bold;color:#6c765f;letter-spacing:1.5px;text-transform:uppercase;">${monthly?"Monthly giving":"Donation receipt"}</p>
+<h1 class="receipt-title" style="margin:0;color:#203d27;font-family:Georgia,'Times New Roman',serif;font-size:38px;line-height:43px;letter-spacing:-0.6px;font-weight:normal;">${monthly?"Thank you for your continued support.":"Thank you for your generosity."}</h1>
+<p style="margin:23px 0 9px;font-size:16px;line-height:24px;font-weight:bold;color:#283b2b;">${e(greeting)}</p>
+<p style="margin:0;font-size:15px;line-height:25px;color:#444d43;">Jazakum Allahu khayran for your ${monthly?"monthly ":""}gift to FWB Masjid. ${e(gratitude)}</p>
+</td></tr>
+<tr><td class="inner-pad" style="padding:26px 34px 0;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#f6f7f1" style="background:#f6f7f1;border:1px solid #d6ded0;">
+<tr><td class="detail-pad" style="padding:22px 24px 14px;border-top:3px solid #203d27;">
+<div style="font-size:12px;font-weight:bold;color:#355a3b;letter-spacing:1.15px;text-transform:uppercase;line-height:18px;">&#10003;&nbsp; Payment received</div>
+<div style="padding:6px 0 0;font-family:Georgia,'Times New Roman',serif;color:#203d27;font-size:50px;line-height:56px;font-weight:normal;" class="receipt-amount">${e(money)} <span style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:20px;letter-spacing:0;font-weight:bold;color:#5e6c5b;">USD</span></div>
+<div style="padding-top:4px;font-size:13px;line-height:20px;color:#596359;">${monthly?"Thank you for this monthly contribution.":"Your one-time gift has been confirmed."}</div>
+</td></tr>
+<tr><td class="detail-pad" style="padding:0 24px 12px;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-top:1px solid #d6ded0;">
+${row("Donation type",frequency)}${row("Designation","General donation")}${row("Payment date",paidDate+" (CT)")}${row("Reference",receipt.reference,true)}
+</table></td></tr></table>
+</td></tr>
+<tr><td class="inner-pad" style="padding:26px 34px 0;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#faf8f0" style="border-left:3px solid #b98146;background-color:#faf8f0;"><tr><td align="center" style="padding:23px 20px;">
+<div lang="ar" dir="rtl" style="font-family:Arial,Tahoma,sans-serif;font-size:23px;line-height:34px;color:#203d27;">جَزَاكُمُ اللَّهُ خَيْرًا</div>
+<p style="font-family:Georgia,'Times New Roman',serif;margin:10px 0 0;font-size:17px;line-height:25px;color:#203d27;font-style:italic;">May Allah accept your giving, bless your family and reward you abundantly.</p>
+</td></tr></table>
+${monthly?`<p style="margin:20px 0 0;font-size:13px;line-height:21px;color:#596359;">${e(monthlyNote)}</p>`:""}
+<p style="margin:22px 0 0;font-size:14px;line-height:23px;color:#444d43;">Questions about your donation? Reply to this email or write to <a href="mailto:${e(replyTo)}" style="color:#315a3b;text-decoration:underline;font-weight:bold;">${e(replyTo)}</a>.</p>
+<p style="margin:21px 0 0;padding-top:15px;border-top:1px solid #e1e4db;font-size:12px;line-height:20px;color:#667165;">${e(notice)}</p>
+</td></tr>
+<tr><td class="inner-pad" style="padding:25px 34px 30px;color:#203d27;">
+<p style="margin:0;font-size:14px;line-height:22px;">With gratitude,<br><strong>FWB Masjid</strong></p>
+</td></tr>
+<tr><td class="header-pad" bgcolor="#203d27" style="background-color:#203d27;padding:22px 34px;color:#e2e6d9;">
+<p style="margin:0 0 4px;font-size:13px;line-height:20px;font-weight:bold;color:#ffffff;">Islamic Da’awa Center of Fort Walton Beach</p>
+<p style="margin:0 0 9px;font-size:12px;line-height:19px;color:#e2e6d9;">300 South Ave, Fort Walton Beach, FL 32547</p>
+<a href="https://fwbmasjid.org/" style="font-size:12px;line-height:19px;color:#e7c99e;text-decoration:underline;">fwbmasjid.org</a>
+</td></tr>
+</table>
+<!--[if mso]></td></tr></table><![endif]-->
+</td></tr></table></body></html>`;
+  return {to,replyTo,category:receipt.sample?"donation-test":"donation",subject,text,html};
+}
+
+export function sampleDonationMessage(kind:"once"|"monthly"):Message {
+  const message=donationMessage("delivered@resend.dev",kind==="monthly"?2500:12500,"usd",kind,STAFF_EMAIL,{
+    paidAt:1797609600,reference:"FWB-SAMPLE-000001",name:"Sample Donor",sample:true,
+  });
+  if(!message)throw new Error("Receipt sample unavailable");
+  return message;
 }

@@ -1,13 +1,13 @@
 "use client";
 import { useCallback,useEffect,useState } from "react";
-import { HeartHandshake, RefreshCw, ExternalLink, RadioTower } from "lucide-react";
+import { HeartHandshake, RefreshCw, ExternalLink, RadioTower, Mail, Receipt } from "lucide-react";
 import { api, Button, panelStyle, TabHeader } from "./ui";
-import type { Donation,Subscription } from "@/lib/stripe-data";
+import { donationReference, type Donation, type Subscription } from "@/lib/stripe-data";
 type Data={totals:{currency:string;paid:number;count:number;monthly:number}[];donations:(Donation&{refunded:number;disputed:boolean;warning:boolean})[];subscriptions:Subscription[];subscriptionCount:number;lastEvent:{type:string;received:number}|null;eventCount:number;lastSync:number|null;lastProbe:{session:string;created:number;received:number|null;event_id:string|null}|null;hasMore:boolean;config:{live:boolean;apiReady:boolean;webhookReady:boolean;embeddedReady:boolean}};
 const money=(amount:number,currency="usd")=>new Intl.NumberFormat("en-US",{style:"currency",currency:currency.toUpperCase()}).format(amount/100);
 const date=(v:number)=>v?new Date(v).toLocaleString("en-US",{timeZone:"America/Chicago",dateStyle:"medium",timeStyle:"short"})+" CT":"—";
 export default function DonationsTab(){
- const [data,setData]=useState<Data|null>(null),[offset,setOffset]=useState(0),[err,setErr]=useState(""),[sync,setSync]=useState(false),[testing,setTesting]=useState(false),[message,setMessage]=useState("");
+ const [data,setData]=useState<Data|null>(null),[offset,setOffset]=useState(0),[err,setErr]=useState(""),[sync,setSync]=useState(false),[testing,setTesting]=useState(false),[message,setMessage]=useState(""),[emailTesting,setEmailTesting]=useState(false),[emailResult,setEmailResult]=useState(""),[emailError,setEmailError]=useState("");
  const load=useCallback(async()=>{try{setData(await api<Data>(`/api/admin/donations?offset=${offset}`));setErr("");}catch(e){setErr(e instanceof Error?e.message:"Unable to load donations.");}},[offset]);
  useEffect(()=>{void load();},[load]);
  async function reconcile(){
@@ -37,6 +37,15 @@ export default function DonationsTab(){
   }catch(e){setErr(e instanceof Error?e.message:"Webhook diagnostic interrupted.");}
   finally{setTesting(false);}
  }
+ async function testReceiptEmail(){
+  setEmailTesting(true);setEmailResult("");setEmailError("");
+  try{
+    const result=await api<{accepted:string[]}>("/api/admin/donations/receipt","POST",{action:"test-receipts"});
+    if(result.accepted.length!==2)throw new Error("Not all samples were accepted.");
+    setEmailResult("Both sample receipts were accepted by Resend's test inbox. No real donor was emailed.");
+  }catch(e){setEmailError(e instanceof Error?e.message:"Receipt test failed.");}
+  finally{setEmailTesting(false);}
+ }
  const t=data?.totals.find(t=>t.currency==="usd");
  return <div className="donations-admin">
   <TabHeader icon={<HeartHandshake className="h-6 w-6"/>} title="Donations" description="Review verified online giving, recurring subscriptions and payment activity." siteHref="/donate"/>
@@ -50,6 +59,17 @@ export default function DonationsTab(){
     {message&&<p role="status" className="small">{message}</p>}
     {!data.config.apiReady&&<p className="preview-notice">Configure the restricted Stripe API key and webhook signing secret in Cloudflare to activate synchronization. Hosted donation links remain available.</p>}
    </div>
+   <section style={panelStyle}>
+    <h3 style={{display:"flex",alignItems:"center",gap:8}}><Receipt size={20}/> Donation receipt emails</h3>
+    <p className="small">Branded receipts are sent automatically after a confirmed payment, including each successful monthly payment. Preview the templates or test delivery through Resend's simulation inbox.</p>
+    <div className="donation-admin-actions">
+      <a className="fwb-button secondary-button" href="/api/admin/donations/receipt?kind=once" target="_blank" rel="noopener noreferrer">Preview one-time receipt <ExternalLink size={14}/></a>
+      <a className="fwb-button secondary-button" href="/api/admin/donations/receipt?kind=monthly" target="_blank" rel="noopener noreferrer">Preview monthly receipt <ExternalLink size={14}/></a>
+      <Button variant="secondary" onClick={testReceiptEmail} disabled={emailTesting} busy={emailTesting}><Mail size={16}/> Test both with Resend</Button>
+    </div>
+    {emailResult&&<p role="status" className="small">{emailResult}</p>}
+    {emailError&&<p role="alert" className="preview-notice">{emailError}</p>}
+   </section>
    <div className="donation-metrics">
      <div><span>Confirmed giving · USD</span><strong>{money(t?.paid||0)}</strong><small>Gross before fees, refunds and disputes</small></div>
      <div><span>Confirmed gifts</span><strong>{t?.count||0}</strong><small>USD records in the ledger</small></div>
@@ -57,7 +77,7 @@ export default function DonationsTab(){
    </div>
    {data.totals.filter(c=>c.currency!=="usd").map(c=><p key={c.currency}>{c.currency.toUpperCase()}: {money(c.paid,c.currency)} in confirmed gross donations ({c.count} gifts).</p>)}
    <section style={panelStyle}><h3>Donation history</h3><p className="small">Refunds and disputes are shown separately. Stripe remains the source of truth and supplies receipts. Only known FWB donation sessions are included.</p>
-    {!data.donations.length?<p>No donation records received yet. This does not mean the Stripe account has received no donations.</p>:<div className="donation-table-scroll"><table className="donation-admin-table"><thead><tr><th>Received / created</th><th>Donor</th><th>Gift</th><th>Status</th><th>Amount</th><th>Refund / risk</th><th>Reference</th></tr></thead><tbody>{data.donations.map(d=><tr key={d.id}><td>{date(d.time*1000)}</td><td>{d.donor||"Not recorded"}</td><td>{d.kind==="monthly"?"Monthly":"One-time"} · {d.source}</td><td><span className={"donation-state "+d.status}>{d.status}</span></td><td>{money(d.amount,d.currency)}</td><td>{d.refunded>0?`Refunded ${money(d.refunded,d.currency)}`:"—"}{d.disputed?" · Dispute":""}{d.warning?" · Fraud warning":""}</td><td><a className="quiet-link" href={d.kind==="monthly"?`https://dashboard.stripe.com/acct_1QZzbMG6hl9s2xxo/invoices/${d.id}`:`https://dashboard.stripe.com/acct_1QZzbMG6hl9s2xxo/payments/${d.paymentIntents[0]||d.id}`} target="_blank" rel="noopener noreferrer">{d.id.slice(0,12)}…</a></td></tr>)}</tbody></table></div>}
+    {!data.donations.length?<p>No donation records received yet. This does not mean the Stripe account has received no donations.</p>:<div className="donation-table-scroll"><table className="donation-admin-table"><thead><tr><th>Received / created</th><th>Donor</th><th>Gift</th><th>Status</th><th>Amount</th><th>Refund / risk</th><th>Reference</th></tr></thead><tbody>{data.donations.map(d=><tr key={d.id}><td>{date(d.time*1000)}</td><td>{d.donor||"Not recorded"}</td><td>{d.kind==="monthly"?"Monthly":"One-time"} · {d.source}</td><td><span className={"donation-state "+d.status}>{d.status}</span></td><td>{money(d.amount,d.currency)}</td><td>{d.refunded>0?`Refunded ${money(d.refunded,d.currency)}`:"—"}{d.disputed?" · Dispute":""}{d.warning?" · Fraud warning":""}</td><td><a className="quiet-link" href={d.kind==="monthly"?`https://dashboard.stripe.com/acct_1QZzbMG6hl9s2xxo/invoices/${d.id}`:`https://dashboard.stripe.com/acct_1QZzbMG6hl9s2xxo/payments/${d.paymentIntents[0]||d.id}`} target="_blank" rel="noopener noreferrer">{donationReference(d.id)}</a></td></tr>)}</tbody></table></div>}
     <div className="donation-admin-actions"><Button variant="secondary" disabled={offset===0} onClick={()=>setOffset(Math.max(0,offset-50))}>Previous</Button><Button variant="secondary" disabled={!data.hasMore} onClick={()=>setOffset(offset+50)}>Next</Button></div>
    </section>
    <section style={panelStyle}><h3>Monthly subscriptions</h3><p className="small">{data.subscriptionCount} tracked subscriptions · up to 100 most recently updated. Manage changes or cancellations in Stripe.</p>{!data.subscriptions.length?<p>No subscriptions recorded yet.</p>:<div className="donation-table-scroll"><table className="donation-admin-table"><thead><tr><th>Reference</th><th>Monthly amount</th><th>Status</th><th>Cancellation</th></tr></thead><tbody>{data.subscriptions.map(s=><tr key={s.id}><td><a className="quiet-link" href={`https://dashboard.stripe.com/acct_1QZzbMG6hl9s2xxo/subscriptions/${s.id}`} target="_blank" rel="noopener noreferrer">{s.id.slice(0,16)}…</a></td><td>{money(s.amount,s.currency)}</td><td>{s.status}</td><td>{s.cancelAtPeriodEnd?"At period end":"—"}</td></tr>)}</tbody></table></div>}</section>

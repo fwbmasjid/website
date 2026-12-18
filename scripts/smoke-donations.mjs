@@ -26,6 +26,19 @@ assert.equal((await dashboard()).lastProbe,null);
 await deliver(event("diagnostic","checkout.session.expired",{id:"cs_test_diagnostic",status:"expired",payment_status:"unpaid",mode:"payment",amount_total:100,currency:"usd",metadata:{source:"fwb-webhook-diagnostic"}}));
 assert.equal((await dashboard()).donations.length,0);
 assert.equal((await dashboard()).lastProbe,null);
+// Receipt previews use synthetic data and require the same admin session.
+const receiptPath="/api/admin/donations/receipt";
+assert.equal((await request(receiptPath+"?kind=once")).status,401);
+assert.equal((await post(receiptPath,{action:"test-receipts"})).status,401);
+assert.equal((await post(receiptPath,{action:"test-receipts"},{cookie,origin:"https://evil.invalid"})).status,403);
+assert.equal((await post(receiptPath,{action:"test-receipts"},{cookie,origin:base})).status,503);
+for(const kind of ["once","monthly"]){
+  const response=await request(receiptPath+"?kind="+kind,{headers:{cookie}});
+  assert.equal(response.status,200);assert.match(response.headers.get("cache-control"),/no-store/);
+  const html=await response.text();assert.ok(html.includes("SAMPLE RECEIPT"));assert.ok(html.includes("Payment received"));
+  assert.ok(html.includes(kind==="once"?"$125.00":"$25.00"));
+}
+assert.equal((await request(receiptPath+"?kind=invalid",{headers:{cookie}})).status,400);
 const fixture={id:"cs_test_local_qa",mode:"payment",status:"complete",payment_status:"unpaid",payment_link:"plink_1UnuRZG6hl9s2xxo5KgbTH0o",payment_intent:"pi_local_qa",amount_total:5000,currency:"usd",created:Math.floor(Date.now()/1000),customer_details:{email:"local-qa@example.invalid"}};
 const pending=event("pending","checkout.session.completed",fixture);
 await deliver(pending,{invalid:true,status:400});await deliver(pending,{stale:true,status:400});
