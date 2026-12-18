@@ -16,8 +16,8 @@
   "images": { "binding": "IMAGES" },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "fwbmasjid" }],
   "durable_objects": {
-    "bindings": [{ "name": "RAMADAN_RESERVATIONS", "class_name": "RamadanReservations" }, { "name": "RATE_WINDOWS", "class_name": "RateWindow" }, { "name": "SITE_CONTENT_DO", "class_name": "SiteContent" }]
+    "bindings": [{ "name": "RAMADAN_RESERVATIONS", "class_name": "RamadanReservations" }, { "name": "RATE_WINDOWS", "class_name": "RateWindow" }, { "name": "SITE_CONTENT_DO", "class_name": "SiteContent" }, { "name": "DONATION_LEDGER", "class_name": "DonationLedger" }]
   },
-  "migrations": [{ "tag": "ramadan-reservations-v1", "new_sqlite_classes": ["RamadanReservations"] }, { "tag": "rate-window-v1", "new_sqlite_classes": ["RateWindow"] }, { "tag": "site-content-v1", "new_sqlite_classes": ["SiteContent"] }],
+  "migrations": [{ "tag": "ramadan-reservations-v1", "new_sqlite_classes": ["RamadanReservations"] }, { "tag": "rate-window-v1", "new_sqlite_classes": ["RateWindow"] }, { "tag": "site-content-v1", "new_sqlite_classes": ["SiteContent"] }, { "tag": "donation-ledger-v1", "new_sqlite_classes": ["DonationLedger"] }],
   "observability": { "enabled": true }
 }

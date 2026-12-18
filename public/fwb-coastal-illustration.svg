@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" preserveAspectRatio="xMidYMax slice" fill="none">
+          <defs>
+            <linearGradient id="fwb-d-twilight-sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#152912" />
+              <stop offset="55%" stop-color="#284621" />
+              <stop offset="100%" stop-color="#3F5E36" />
+            </linearGradient>
+            <linearGradient id="fwb-d-gulf-water" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2E5640" />
+              <stop offset="100%" stop-color="#1C392A" />
+            </linearGradient>
+            <linearGradient id="fwb-d-beach-sand" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#375130" />
+              <stop offset="50%" stop-color="#4A6440" />
+              <stop offset="100%" stop-color="#2F4829" />
+            </linearGradient>
+          </defs>
+
+
+          <rect width="1280" height="420" fill="url(#fwb-d-twilight-sky)" />
+
+
+          <circle cx="84" cy="48" r="1.2" fill="#F5EAD9" fill-opacity="0.55" />
+          <circle cx="192" cy="28" r="1" fill="#F5EAD9" fill-opacity="0.45" />
+          <circle cx="320" cy="64" r="1.1" fill="#F5EAD9" fill-opacity="0.5" />
+          <circle cx="468" cy="36" r="1.3" fill="#F5EAD9" fill-opacity="0.6" />
+          <circle cx="584" cy="78" r="1" fill="#F5EAD9" fill-opacity="0.45" />
+          <circle cx="712" cy="32" r="1.2" fill="#F5EAD9" fill-opacity="0.65" />
+          <circle cx="836" cy="54" r="1.1" fill="#F5EAD9" fill-opacity="0.5" />
+          <circle cx="942" cy="26" r="1.3" fill="#F5EAD9" fill-opacity="0.65" />
+          <circle cx="1096" cy="46" r="1" fill="#F5EAD9" fill-opacity="0.55" />
+          <circle cx="1188" cy="82" r="1.2" fill="#F5EAD9" fill-opacity="0.6" />
+          <circle cx="1224" cy="38" r="0.9" fill="#F5EAD9" fill-opacity="0.5" />
+
+
+          <path d="M1018 54C1004.5 54 994 64.5 994 78C994 91.5 1004.5 102 1018 102C1025.4 102 1032.1 98.7 1036.5 93.4C1033.3 94.6 1029.9 95.2 1026.4 95.2C1013.2 95.2 1002.5 84.5 1002.5 71.3C1002.5 64.5 1005.4 58.3 1010 54C1012.6 54 1015.3 54 1018 54Z" fill="#F5EAD9" fill-opacity="0.88" />
+
+
+          <g fill="#162A13" opacity="0.65">
+            <rect x="920" y="294" width="360" height="5" />
+            <rect x="948" y="299" width="4" height="36" />
+            <rect x="996" y="299" width="4" height="36" />
+            <rect x="1044" y="299" width="4" height="36" />
+            <rect x="1092" y="299" width="4" height="36" />
+            <rect x="1140" y="299" width="4" height="36" />
+            <rect x="1188" y="299" width="4" height="36" />
+            <rect x="1236" y="299" width="4" height="36" />
+            <path d="M1168 294L1184 278H1216L1232 294H1168Z" />
+          </g>
+
+
+          <g fill="#162A13">
+
+            <rect x="504" y="128" width="16" height="206" />
+            <path d="M498 128C498 117 505 108 512 108C519 108 526 117 526 128H498Z" />
+            <line x1="512" y1="94" x2="512" y2="108" stroke="#C27D38" stroke-width="2" stroke-opacity="0.75" />
+
+            <rect x="936" y="128" width="16" height="206" />
+            <path d="M930 128C930 117 937 108 944 108C951 108 958 117 958 128H930Z" />
+            <line x1="944" y1="94" x2="944" y2="108" stroke="#C27D38" stroke-width="2" stroke-opacity="0.75" />
+
+            <path d="M624 236C624 156 672 114 728 114C784 114 832 156 832 236H624Z" />
+            <line x1="728" y1="94" x2="728" y2="114" stroke="#C27D38" stroke-width="2.2" stroke-opacity="0.85" />
+
+            <path d="M468 268C468 232 508 212 552 212C596 212 630 232 630 268H468Z" />
+            <path d="M826 268C826 232 860 212 904 212C948 212 988 232 988 268H826Z" />
+
+            <rect x="462" y="266" width="532" height="78" />
+          </g>
+
+
+          <g fill="#C27D38" fill-opacity="0.22">
+            <path d="M506 334V294C506 286 512 280 520 280C528 280 534 286 534 294V334H506Z" />
+            <path d="M554 334V294C554 286 560 280 568 280C576 280 582 286 582 294V334H554Z" />
+            <path d="M602 334V294C602 286 608 280 616 280C624 280 630 286 630 294V334H602Z" />
+            <path d="M704 338V280C704 266 715 256 728 256C741 256 752 266 752 280V338H704Z" fill-opacity="0.34" />
+            <path d="M826 334V294C826 286 832 280 840 280C848 280 854 286 854 294V334H826Z" />
+            <path d="M874 334V294C874 286 880 280 888 280C896 280 902 286 902 294V334H874Z" />
+            <path d="M922 334V294C922 286 928 280 936 280C944 280 950 286 950 294V334H922Z" />
+          </g>
+
+
+          <path d="M0 328C110 312 220 340 330 326C440 312 550 340 660 326C770 312 880 340 990 326C1100 312 1190 332 1280 322V420H0V328Z" fill="url(#fwb-d-gulf-water)" />
+          <path d="M0 348C140 334 280 358 420 344C560 330 700 358 840 344C980 330 1120 354 1280 340" stroke="#D8E7CE" stroke-opacity="0.32" stroke-width="1.6" stroke-linecap="round" />
+
+
+          <g fill="#162A13">
+
+            <path d="M956 336C972 292 1014 278 1054 298C1074 308 1088 324 1096 340C1082 330 1068 328 1050 330C1034 312 1012 304 988 316C976 322 966 330 956 336Z" />
+            <path d="M1018 290L1028 270L1039 292Z" />
+            <path d="M956 336L942 326L949 340L938 348L957 344Z" />
+
+            <path d="M1076 346C1088 316 1118 306 1146 320C1160 327 1170 338 1176 350C1166 343 1155 341 1143 343C1131 330 1116 324 1099 333C1090 338 1083 342 1076 346Z" />
+            <path d="M1120 315L1128 301L1135 316Z" />
+
+            <path d="M848 342C858 320 880 314 900 324C910 329 917 337 921 345C914 340 906 339 898 340C889 331 878 327 866 333C860 336 854 340 848 342Z" />
+            <path d="M882 320L888 310L893 321Z" />
+          </g>
+
+          <path d="M972 342C982 334 996 334 1006 342" stroke="#F5EAD9" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M1118 344C1128 337 1140 337 1148 344" stroke="#F5EAD9" stroke-opacity="0.4" stroke-width="1.4" stroke-linecap="round" />
+
+
+          <path d="M0 376C180 360 360 390 540 374C720 358 900 388 1080 374C1160 368 1225 374 1280 370V420H0V376Z" fill="url(#fwb-d-beach-sand)" />
+          <path d="M0 376C180 360 360 390 540 374C720 358 900 388 1080 374C1160 368 1225 374 1280 370" stroke="#F5EAD9" stroke-opacity="0.35" stroke-width="1.5" />
+
+
+          <g stroke="#162A13" stroke-width="2" stroke-linecap="round">
+            <path d="M56 412C54 388 48 372 42 356" />
+            <path d="M70 414C74 388 82 372 90 358" />
+            <path d="M1210 412C1208 390 1202 376 1196 362" />
+            <path d="M1226 414C1230 390 1238 376 1246 362" />
+          </g>
+          <g fill="#C27D38" fill-opacity="0.85">
+            <ellipse cx="41" cy="352" rx="3.2" ry="7" transform="rotate(-16 41 352)" />
+            <ellipse cx="91" cy="354" rx="3.2" ry="7" transform="rotate(18 91 354)" />
+            <ellipse cx="1195" cy="358" rx="3" ry="6.5" transform="rotate(-16 1195 358)" />
+            <ellipse cx="1247" cy="358" rx="3" ry="6.5" transform="rotate(18 1247 358)" />
+          </g>
+        </svg>

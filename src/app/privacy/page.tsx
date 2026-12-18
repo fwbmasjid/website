@@ -38,7 +38,7 @@ export default function PrivacyPolicyPage() {
             </p>
             <ul style={{ paddingLeft: 24, display: "flex", flexDirection: "column", gap: 8, color: FWB.textMuted }}>
               <li><strong>Contact Us:</strong> If you email or call the masjid directly, the staff may receive your contact information and message.</li>
-              <li><strong>Make a Donation:</strong> Online donations are processed on Stripe’s hosted checkout. This website does not collect card or bank details. Stripe may collect information needed to process donations and send payment confirmations. See <a href="https://stripe.com/privacy" className="quiet-link">Stripe’s privacy policy</a>.</li>
+              <li><strong>Make a Donation:</strong> Online donations are processed by Stripe, either through its secure embedded form or hosted checkout. This website does not collect card or bank details. Stripe may collect information needed to process donations and send payment confirmations. Our restricted staff dashboard stores payment references, amounts, statuses, and masked donor email for reconciliation. See <a href="https://stripe.com/privacy" className="quiet-link">Stripe’s privacy policy</a>.</li>
               <li><strong>Sponsor an Iftar:</strong> We collect your name, phone number, and reservation details so FWB staff can coordinate your sponsorship.</li>
               <li><strong>Site access:</strong> The site uses Cloudflare for hosting and security; Cloudflare may process browser information for those purposes.</li>
             </ul>

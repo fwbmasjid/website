@@ -5,7 +5,7 @@ import { masjid } from "@/config/masjid";
 
 const prayers = [["fajr","Fajr"],["dhuhr","Dhuhr"],["asr","Asr"],["maghrib","Maghrib"],["isha","Isha"]] as const;
 
-export default async function PrayerSchedule({ compact = false }: {compact?: boolean}) {
+export default async function PrayerSchedule({ compact = false, hideFriday = false }: {compact?: boolean;hideFriday?:boolean}) {
   const {prayerTimes, jamaatTimes} = await getCachedPrayerTimes();
   const date = new Intl.DateTimeFormat("en-US",{timeZone:masjid.timezone,weekday:"long",month:"long",day:"numeric"}).format(new Date());
   return <section className={"prayer-schedule"+(compact?" prayer-compact":"")} aria-label="Today's prayer schedule">
@@ -16,7 +16,7 @@ export default async function PrayerSchedule({ compact = false }: {compact?: boo
         <tbody>{prayers.map(([key,name])=><tr key={key}><th scope="row">{name}</th><td>{prayerTimes[key]}</td><td>{key==="maghrib"?maghribIqamaLabel(jamaatTimes):fmt12From24(jamaatTimes[key])}</td></tr>)}</tbody>
       </table>
     </div>
-    <p className="sunrise-label">Sunrise <strong>{prayerTimes.sunrise}</strong></p><div className="prayer-friday"><strong>Friday prayer</strong>{jamaatTimes.jummah.map((j,i)=><p key={i}>{jamaatTimes.jummah.length>1?"Jumu’ah "+(i+1)+" · ":""}Khutbah {fmt12From24(j.khutbah)} <span>·</span> Salah {fmt12From24(j.salah)}</p>)}</div>
+    <p className="sunrise-label">Sunrise <strong>{prayerTimes.sunrise}</strong></p>{!hideFriday&&<div className="prayer-friday"><strong>Friday prayer</strong>{jamaatTimes.jummah.map((j,i)=><p key={i}>{jamaatTimes.jummah.length>1?"Jumu’ah "+(i+1)+" · ":""}Khutbah {fmt12From24(j.khutbah)} <span>·</span> Salah {fmt12From24(j.salah)}</p>)}</div>}
     <p className="prayer-note">Adhan times are calculated locally. {jamaatTimes.updatedAt ? "Iqamah times are maintained by the masjid." : "Please confirm the saved iqamah schedule with the masjid."}</p>
   </section>;
 }

@@ -4,7 +4,11 @@ const nextConfig: NextConfig = {
   output: "standalone",
   async headers() {
     return [
+      { source: "/donate/:path*", headers: [
+        { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self' 'unsafe-inline' https://js.stripe.com https://*.stripe.com; frame-src https://*.stripe.com https://*.link.com; connect-src 'self' https://*.stripe.com https://*.link.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.stripe.com https://*.link.com; object-src 'none'; base-uri 'self'; form-action 'self' https://*.stripe.com; frame-ancestors 'none'" },
+              ] },
       { source: "/:path*", headers: [{ key: "X-Content-Type-Options", value: "nosniff" }, { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" }, { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" }] },
+      { source: "/donate/:path*", headers: [{ key: "Referrer-Policy", value: "no-referrer" }] },
       {
         // Never let an uploaded file be interpreted as anything but its declared type.
         source: "/uploads/:path*",

@@ -1,17 +1,17 @@
 export const FWB = {
-  primary:      '#155b4d',
-  primaryDark:  '#103b32',
-  primaryMid:   '#12493f',
-  primaryLight: '#287260',
-  gold:         '#a77b3e',
+  primary:      '#284621',
+  primaryDark:  '#203b1b',
+  primaryMid:   '#3f5e36',
+  primaryLight: '#3f5e36',
+  gold:         '#c27d38',
   goldLight:    '#c5a365',
   goldDark:     '#765421',
-  accent:       '#e1c58a', // Bright cyan for dark backgrounds
-  bg:           '#f7f5ee',
-  bgCard:       '#f0eee5',
+  accent:       '#f5ead9', // Bright cyan for dark backgrounds
+  bg:           '#fafaf3',
+  bgCard:       '#eeeee8',
   bgCard2:      '#e8e3d5',
-  text:         '#172d26',
+  text:         '#1a1c19',
   textMuted:    '#52655c',
-  border:       '#d9ddcf',
-  footerBg:     '#0d2a23',
+  border:       '#c3c8bc',
+  footerBg:     '#203b1b',
 };

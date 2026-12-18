@@ -9,7 +9,7 @@ Next.js 16 + OpenNext for Cloudflare Workers. Independent branding, content, loc
 - Public pages now use native content records. Adhan is calculated using Adhan.js and congregational times are managed in the Prayer Times admin tab. The previous widget configuration is preserved in Git history; no records in the external system or old hosting have been deleted.
 - Ramadan hub with Taraweeh roster, multi-date iftar reservations, phone-only bookings and staff cancellations (closed until staff publishes the schedule).
 - Full-screen display with the official prayer schedule.
-- /donate: hosted Stripe Payment Links for a flexible one-time gift and fixed $25, $50 and $100 monthly gifts. Staff can edit or disable each in Site Settings. Only HTTPS links on donate.stripe.com or buy.stripe.com are accepted. Payment details, subscription management and authoritative donation records stay in the FWB Stripe account; the website does not collect payment details or assert donation success. No secret key is required. If adding website-side donation tracking or custom fulfillment, implement signed Stripe webhooks (including subscription and delayed-payment events) with a restricted server-side key stored in Cloudflare secrets, never in the repository.
+- /donate: secure embedded Stripe Checkout when activated, with hosted Payment Links as a fallback. Flexible one-time giving and $25, $50 and $100 monthly gifts; individual hosted links remain editable through Site Settings. The Donations admin tab tracks verified webhooks and historical reconciliation in a separate SQLite ledger. Restricted keys and signing secrets belong only in Cloudflare secrets.
 
 ## Development
 ```sh
@@ -58,3 +58,40 @@ test against live production.
 
 ### Legacy public content preservation
 The prior board listing exposed a truncated imam biography, including the unfinished fragment saved as `legacyBiographyExcerpt` in the seed, and the old calendar exposed the eight completed youth activity dates. Both are retained in native records. The bundled imam image is a crop of the photograph shown on the previous public listing (the original remote binary could not be retrieved). The external account and original hosting have not been altered.
+
+## Embedded donations and webhook activation
+The public donation page uses embedded Stripe Checkout only when the server is
+configured and explicitly enabled; otherwise the four verified Stripe Payment
+Links continue working. The ledger is an isolated SQLite Durable Object,
+not the masjid content/media bucket. The administrator-only Donations tab shows
+gross confirmed payments before fees/refunds, individual statuses, risk/refund
+flags, subscription states, delivery health, and paginated reconciliation.
+No card/bank data or raw Stripe event payloads are stored. Donor emails are masked.
+Stripe remains authoritative for actual payments and subscription changes.
+
+1. Use a separate Stripe sandbox to validate the checkout and webhook integration.
+   Create a restricted API key with account read (account identity verification),
+   Checkout Sessions write/read, Products/Prices/Payment Links read, Subscriptions,
+   Invoices/Invoice Payments, Payment Intents and Charges read. No refund,
+   payout, or balance-write permission. Store it in the Cloudflare Worker secret
+   named STRIPE_API_KEY (never source code). Store the matching publishable key in
+   STRIPE_PUBLISHABLE_KEY. Use STRIPE_MODE=test only in an isolated environment.
+2. In the FWB Stripe account, create a snapshot event destination at
+   https://fwbmasjid.org/api/donations/webhook with API version 2026-11-18.endive,
+   subscribed to checkout.session.completed, checkout.session.async_payment_succeeded,
+   checkout.session.async_payment_failed, checkout.session.expired,
+   customer.subscription.created, customer.subscription.updated, customer.subscription.deleted,
+   invoice.paid, invoice.payment_failed, invoice.voided, charge.refunded,
+   charge.dispute.created, charge.dispute.updated, charge.dispute.closed,
+   radar.early_fraud_warning.created. Store the signing secret in Cloudflare as
+   STRIPE_WEBHOOK_SECRET. Verify a signed delivery. In the Stripe dashboard, register
+   the FWB donation domain for eligible wallet payment methods.
+3. In admin Donations, reconcile Stripe history; the paginated import scopes
+   records to the FWB donation links or website checkout metadata. Review historical
+   refunds and disputes in Stripe. Test full sandbox transactions, pending and
+   delayed settlement, renewal events, malformed signatures and repeat deliveries.
+4. After confirming the live account (acct_1QZzbMG6hl9s2xxo), live webhook
+   destination, and matching restricted and publishable keys, set
+   STRIPE_MODE=live and STRIPE_EMBEDDED_ENABLED=true. Do not execute an actual
+   donation simply to test. If checkout is unavailable, the public hosted links
+   remain usable. Never store credentials in GitHub or logs.
