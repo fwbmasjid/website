@@ -1,6 +1,7 @@
 import handler from "../.open-next/worker.js";
 
 export { RamadanReservations } from "./ramadan-reservations";
+export { SiteContent } from "./site-content";
 export { RateWindow } from "./rate-window";
 
 export default {

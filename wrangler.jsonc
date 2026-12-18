@@ -8,12 +8,11 @@
   "workers_dev": true,
   "version_metadata": { "binding": "VERSION" },
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
-  "r2_buckets": [{ "binding": "SITE_CONTENT", "bucket_name": "fwbmasjid-site-content" }],
   "images": { "binding": "IMAGES" },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "fwbmasjid" }],
   "durable_objects": {
-    "bindings": [{ "name": "RAMADAN_RESERVATIONS", "class_name": "RamadanReservations" }, { "name": "RATE_WINDOWS", "class_name": "RateWindow" }]
+    "bindings": [{ "name": "RAMADAN_RESERVATIONS", "class_name": "RamadanReservations" }, { "name": "RATE_WINDOWS", "class_name": "RateWindow" }, { "name": "SITE_CONTENT_DO", "class_name": "SiteContent" }]
   },
-  "migrations": [{ "tag": "ramadan-reservations-v1", "new_sqlite_classes": ["RamadanReservations"] }, { "tag": "rate-window-v1", "new_sqlite_classes": ["RateWindow"] }],
+  "migrations": [{ "tag": "ramadan-reservations-v1", "new_sqlite_classes": ["RamadanReservations"] }, { "tag": "rate-window-v1", "new_sqlite_classes": ["RateWindow"] }, { "tag": "site-content-v1", "new_sqlite_classes": ["SiteContent"] }],
   "observability": { "enabled": true }
 }

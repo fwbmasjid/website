@@ -21,8 +21,8 @@ npm run cf:preview
 ```
 
 ## Cloudflare deployment
-1. Create an isolated R2 bucket named `fwbmasjid-site-content`.
-2. Connect this repo to a new Worker named `fwbmasjid` using Workers Builds. Build command `npm run cf:build`; deploy command `npm run cf:deploy`. Node compatibility is declared in wrangler.jsonc. Durable Objects use SQLite (reservations and rate windows). The worker self-reference must target the same worker.
+1. The default deployment uses SQLite-backed Durable Objects to store site content and photos without R2 activation. Photos retain their 5 MB per-file limit. For growing media needs, an optional isolated R2 bucket can be configured using the `SITE_CONTENT` binding. Migrate existing content before switching.
+2. Connect this repo to a new Worker named `fwbmasjid` using Workers Builds. Build command `npm run cf:build`; deploy command `npm run cf:deploy`. Node compatibility is declared in wrangler.jsonc. Durable Objects use SQLite (site content, reservations and rate windows). The worker self-reference must target the same worker.
 3. Set `ADMIN_EMAIL`, `ADMIN_PASSWORD` (or bcrypt hash), and `JWT_SECRET` as Worker secrets. Login is disabled without proper credentials. Do not reuse credentials from another masjid.
 4. Test routes and integrations on the workers.dev preview, including official prayer widget, donation fallback, contact and admin persistence. Verify published schedule and payment destinations.
 5. Only after review, add custom domains fwbmasjid.org and www.fwbmasjid.org in Workers Settings > Domains & Routes. Preserve existing MX/TXT records and rollback records. The repository intentionally does not automatically overwrite existing production domain records.
