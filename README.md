@@ -21,7 +21,7 @@ npm run cf:preview
 ```
 
 ## Cloudflare deployment
-1. The default deployment uses SQLite-backed Durable Objects to store site content and photos without R2 activation. Photos retain their 5 MB per-file limit. For growing media needs, an optional isolated R2 bucket can be configured using the `SITE_CONTENT` binding. Migrate existing content before switching.
+1. The production deployment uses the private Standard R2 bucket `fwbmasjid-site-content` (`SITE_CONTENT`) for durable site content and photos. A SQLite-backed Durable Object (`SITE_CONTENT_DO`) remains as a compatibility read fallback for the initial no-billing deployment and an option for other masjids. All new writes go to R2. Photos retain their 5 MB per-file limit.
 2. Connect this repo to a new Worker named `fwbmasjid` using Workers Builds. Build command `npm run cf:build`; deploy command `npm run cf:deploy`. Node compatibility is declared in wrangler.jsonc. Durable Objects use SQLite (site content, reservations and rate windows). The worker self-reference must target the same worker.
 3. Set `ADMIN_EMAIL`, `ADMIN_PASSWORD` (or bcrypt hash), and `JWT_SECRET` as Worker secrets. Login is disabled without proper credentials. Do not reuse credentials from another masjid.
 4. Test routes and integrations on the workers.dev preview, including official prayer widget, donation fallback, contact and admin persistence. Verify published schedule and payment destinations.

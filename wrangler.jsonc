@@ -12,6 +12,7 @@
   ],
   "version_metadata": { "binding": "VERSION" },
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "r2_buckets": [{ "binding": "SITE_CONTENT", "bucket_name": "fwbmasjid-site-content" }],
   "images": { "binding": "IMAGES" },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "fwbmasjid" }],
   "durable_objects": {

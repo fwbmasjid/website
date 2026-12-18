@@ -11,14 +11,17 @@ export function cloudflareStorage() {
       RATE_WINDOWS: DurableObjectNamespace<RateWindow>;
     };
     if (!env.RATE_WINDOWS) return undefined;
-    if (env.SITE_CONTENT) return { RATE_WINDOWS: env.RATE_WINDOWS, SITE_CONTENT: env.SITE_CONTENT };
+    const bucket = env.SITE_CONTENT;
     const namespace = env.SITE_CONTENT_DO;
-    if (!namespace) return undefined;
+    if (!namespace) return bucket ? { RATE_WINDOWS: env.RATE_WINDOWS, SITE_CONTENT: bucket } : undefined;
     const object = (key: string) => namespace.get(namespace.idFromName(key));
     return {
       RATE_WINDOWS: env.RATE_WINDOWS,
       SITE_CONTENT: {
         async get(key: string) {
+          // Retain access to any content saved during the temporary no-billing deployment.
+          const stored = await bucket?.get(key);
+          if (stored) return stored;
           const bytes = await object(key).getBytes();
           return bytes === null ? null : {
             async json<T>() { return JSON.parse(new TextDecoder().decode(bytes)) as T; },
@@ -26,6 +29,8 @@ export function cloudflareStorage() {
           };
         },
         async put(key: string, value: string | Uint8Array) {
+          // R2 is the preferred and authoritative storage for all new writes.
+          if (bucket) { await bucket.put(key, value); return; }
           const bytes = typeof value === "string" ? new TextEncoder().encode(value) : value;
           await object(key).putBytes(Uint8Array.from(bytes).buffer);
         },
