@@ -7,10 +7,12 @@ import { FWB } from "../ui-primitives";
 // ── Styles ───────────────────────────────────────────────────────────────────
 export const inputStyle: React.CSSProperties = {
   width: "100%",
+  minWidth: 0,
+  maxWidth: "100%",
   padding: "10px 12px",
   border: `1px solid ${FWB.border}`,
   borderRadius: 0,
-  fontSize: 15,
+  fontSize: 16,
   fontFamily: "Manrope,Arial,Helvetica,sans-serif",
   background: "#fff",
   color: FWB.text,
@@ -30,10 +32,11 @@ export const labelStyle: React.CSSProperties = {
 export const hintStyle: React.CSSProperties = { fontSize: 12.5, color: FWB.textMuted, marginTop: 5, lineHeight: 1.5, fontFamily: "Manrope,Arial,Helvetica,sans-serif" };
 
 export const panelStyle: React.CSSProperties = {
+  minWidth: 0,
   background: "#fff",
   border: `1px solid ${FWB.border}`,
   borderRadius: 0,
-  padding: "24px clamp(16px, 4vw, 28px)",
+  padding: "clamp(16px, 3vw, 24px)",
   display: "flex",
   flexDirection: "column",
   gap: 18,
@@ -238,9 +241,9 @@ export function TabHeader({ icon, title, description, siteHref, siteLabel }: {
   siteLabel?: string;
 }) {
   return (
-    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16, flexWrap: "wrap", marginBottom: 22 }}>
+    <div className="admin-tab-header" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16, flexWrap: "wrap", marginBottom: 22 }}>
       <div style={{ minWidth: 0, flex: "1 1 320px" }}>
-        <h2 style={{ fontFamily: "Lora,Georgia,serif", fontSize: 28, fontWeight: 600, display: "flex", alignItems: "center", gap: 10, color: FWB.text }}>
+        <h2 className="admin-tab-title" style={{ fontFamily: "Lora,Georgia,serif", fontSize: 28, fontWeight: 600, display: "flex", alignItems: "center", gap: 10, color: FWB.text }}>
           <span style={{ color: FWB.primary, display: "inline-flex" }}>{icon}</span>
           {title}
         </h2>
@@ -257,7 +260,7 @@ export function TabHeader({ icon, title, description, siteHref, siteLabel }: {
 
 export function Field({ label, hint, children, htmlFor }: { label: string; hint?: React.ReactNode; children: React.ReactNode; htmlFor?: string }) {
   return (
-    <div>
+    <div className="admin-field">
       <label style={labelStyle} htmlFor={htmlFor}>{label}</label>
       {children}
       {hint && <div style={hintStyle}>{hint}</div>}
@@ -302,7 +305,7 @@ export function Button({ children, onClick, type = "button", variant = "primary"
         alignItems: "center",
         justifyContent: "center",
         gap: 7,
-        minHeight: 42,
+        minHeight: 44,
         padding: "9px 18px",
         borderRadius: 0,
         fontSize: 14,
@@ -310,7 +313,7 @@ export function Button({ children, onClick, type = "button", variant = "primary"
         fontFamily: "Manrope,Arial,Helvetica,sans-serif",
         cursor: busy || disabled ? "default" : "pointer",
         opacity: busy || disabled ? 0.6 : 1,
-        whiteSpace: "nowrap",
+        whiteSpace: "normal",
         ...variants[variant],
         ...style,
       }}
@@ -325,7 +328,7 @@ const smallBtn: React.CSSProperties = {
   display: "inline-flex",
   alignItems: "center",
   gap: 5,
-  minHeight: 34,
+  minHeight: 44,
   padding: "5px 10px",
   borderRadius: 0,
   fontSize: 13,
@@ -346,7 +349,7 @@ export function RowActions({ onEdit, onDelete, onUp, onDown, extra }: {
   extra?: React.ReactNode;
 }) {
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 6, flexShrink: 0, alignItems: "center" }}>
+    <div className="admin-row-actions" style={{ display: "flex", flexWrap: "wrap", gap: 6, flexShrink: 0, alignItems: "center" }}>
       {(onUp || onDown) && (
         <span style={{ display: "inline-flex", gap: 2 }}>
           <button type="button" onClick={onUp} disabled={!onUp} aria-label="Move up" title="Move up" style={{ ...smallBtn, padding: "5px 7px", color: FWB.textMuted, border: `1px solid ${FWB.border}`, opacity: onUp ? 1 : 0.35, cursor: onUp ? "pointer" : "default" }}>

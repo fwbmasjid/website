@@ -1,0 +1,72 @@
+/* Admin only: keep public website and exported social graphics independent. */
+.admin-dashboard {
+  max-width: 1440px; margin: 0 auto; padding: 24px 20px 72px;
+  display: grid; grid-template-columns: 228px minmax(0, 1fr); align-items: start; gap: 28px;
+}
+.admin-sidebar { position: sticky; top: 86px; min-width: 0; display: grid; gap: 16px; }
+.admin-desktop-nav { display: grid; padding: 6px; background: white; border: 1px solid var(--border); }
+.admin-desktop-nav button {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px;
+  background: transparent; border: 0; padding: 10px 12px; cursor: pointer;
+  text-align: left; font: 600 14px/1.35 Manrope, sans-serif; color: #285676;
+}
+.admin-desktop-nav button svg, .admin-account-action svg { flex: 0 0 auto; }
+.admin-desktop-nav button:hover { background: #edf4f6; }
+.admin-desktop-nav button[aria-current="page"] { background: #285676; color: white; }
+.admin-mobile-nav { display: none; }
+.admin-account { min-width: 0; display: grid; gap: 6px; }
+.admin-account-email { margin: 0; font-size: 12px; overflow-wrap: anywhere; color: var(--muted-foreground); }
+.admin-account-action {
+  display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 10px; border: 1px solid var(--border);
+  background: white; color: #285676; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; text-align: left;
+}
+.admin-dashboard-main { min-width: 0; }
+.admin-greeting { margin-bottom: 20px; }
+.admin-greeting h1 { font: 600 clamp(24px, 3vw, 32px)/1.2 Lora, Georgia, serif; color: #285676; margin: 0; }
+.admin-greeting p { margin-top: 4px; font-size: 14px; color: var(--muted-foreground); }
+.admin-field { min-width: 0; overflow-wrap: anywhere; }
+.admin-inline-field { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.admin-inline-field input { flex: 1 1 200px; }
+.admin-settings-dirty { padding-bottom: 110px; }
+.admin-save-bar { position: fixed; inset: auto 0 0; z-index: 50; background: white; border-top: 1px solid var(--border); box-shadow: 0 -6px 20px #0001; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
+.admin-save-inner { max-width: 1440px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.admin-shell :is(button, a, select, input, textarea):focus-visible { outline: 2px solid #087a47; outline-offset: 2px; }
+@media (max-width: 900px) {
+  .admin-login-page { margin-block: 24px !important; }
+  .admin-login-card { padding: 24px 18px !important; }
+  .admin-login-card img { max-width: 100%; object-fit: contain; }
+  .admin-dashboard { display: block; padding: 14px 14px 64px; }
+  .admin-sidebar { position: static; gap: 8px; margin-bottom: 20px; }
+  .admin-desktop-nav { display: none; }
+  .admin-mobile-nav { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; background: white; border: 1px solid var(--border); padding: 8px 12px; }
+  .admin-mobile-nav label { font-size: 13px; font-weight: 700; color: #285676; }
+  .admin-mobile-nav select { min-width: 0; width: 100%; min-height: 44px; padding: 8px; font: 600 16px Manrope, sans-serif; color: #285676; background: #f7fafb; border: 1px solid var(--border); }
+  .admin-account { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .admin-account-email { flex-basis: 100%; }
+  .admin-account-action { flex: 1 1 auto; justify-content: center; }
+  .admin-header-logo { height: 34px !important; max-width: 160px; object-fit: contain; }
+  .admin-header-label { display: none; }
+  .admin-header-inner { gap: 8px !important; padding: 8px 12px !important; }
+  .admin-header-inner > a { min-height: 44px; }
+  .admin-tab-header { gap: 10px !important; margin-bottom: 14px !important; }
+  .admin-tab-title { font-size: clamp(21px, 5.5vw, 26px) !important; }
+  .admin-dashboard-main :is(input:not([type="checkbox"]):not([type="radio"]), textarea, select) { min-width: 0; max-width: 100%; font-size: 16px !important; }
+  .admin-row-actions button { min-width: 44px; min-height: 44px; }
+  .admin-settings-dirty { padding-bottom: 180px; }
+  .admin-save-inner { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .admin-save-inner > div { display: flex; }
+  .admin-save-inner > div > button { flex: 1; }
+  .admin-dashboard-main .donation-table-scroll { overflow-x: visible; }
+  .admin-dashboard-main .donation-admin-table { display: block; width: 100%; min-width: 0; }
+  .admin-dashboard-main .donation-admin-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .admin-dashboard-main .donation-admin-table tbody { display: grid; gap: 12px; }
+  .admin-dashboard-main .donation-admin-table tr { display: block; border: 1px solid var(--border); background: #fff; padding: 5px 12px; }
+  .admin-dashboard-main .donation-admin-table td { display: grid; grid-template-columns: minmax(85px, .65fr) minmax(0, 1fr); align-items: baseline; gap: 8px; padding: 8px 0; overflow-wrap: anywhere; }
+  .admin-dashboard-main .donation-admin-table td::before { content: attr(data-label); color: var(--muted-foreground); font-size: 12px; font-weight: 700; }
+  .admin-dashboard-main .donation-admin-table td:last-child { border-bottom: 0; }
+}
+@media (max-width: 380px) {
+  .admin-dashboard { padding-inline: 10px; }
+  .admin-header-logo { max-width: 140px; }
+  .admin-header-inner > a { font-size: 12px !important; padding: 6px !important; }
+}

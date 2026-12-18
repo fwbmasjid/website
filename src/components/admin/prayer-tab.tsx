@@ -142,7 +142,7 @@ export default function PrayerTab() {
           )}
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: 14 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 160px), 1fr))", gap: 14 }}>
           {KEYS.map((k) => {
             const early = warnings.some((w) => w.startsWith(NAMES[k] + " iqama"));
             const disabled = k === "maghrib" && times.maghribAfterAdhan;
@@ -191,7 +191,7 @@ export default function PrayerTab() {
                     <button type="button" onClick={() => set({ jummah: times.jummah.filter((_, j) => j !== i) })} style={{ fontSize: 13, fontWeight: 600, color: "#c62828", background: "#fff", border: "1px solid #f0c9c9", borderRadius: 0, padding: "4px 10px", cursor: "pointer" }}>Remove</button>
                   )}
                 </div>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10 }}>
                   <div>
                     <label htmlFor={`kh-${i}`} style={labelStyle}>Khutbah</label>
                     <input id={`kh-${i}`} type="time" required value={slot.khutbah} onChange={(e) => setSlot(i, "khutbah", e.target.value)} style={inputStyle} />

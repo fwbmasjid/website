@@ -150,7 +150,7 @@ export default function EventsTab() {
             <input id="ev-title" type="text" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} required maxLength={160} style={inputStyle} placeholder="e.g. Community Iftar" />
           </Field>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 14 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 150px), 1fr))", gap: 14 }}>
             <Field label={form.recurring ? "First date" : "Date"} htmlFor="ev-date">
               <input id="ev-date" type="date" value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} required style={inputStyle} />
             </Field>

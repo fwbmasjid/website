@@ -49,13 +49,15 @@ export default function AdminLoginForm() {
     padding: "10px 14px",
     border: `1px solid ${FWB.border}`,
     borderRadius: 0,
-    fontSize: 14,
+    fontSize: 16,
+    minHeight: 44,
+    minWidth: 0,
     fontFamily: "Manrope,Arial,Helvetica,sans-serif",
     outline: "none",
   };
 
   return (
-    <div style={{ background: "#fff", border: `1px solid ${FWB.border}`, borderRadius: 0, padding: "40px 36px" }}>
+    <div className="admin-login-card" style={{ background: "#fff", border: `1px solid ${FWB.border}`, borderRadius: 0, padding: "40px 36px" }}>
       <div style={{ textAlign: "center", marginBottom: 28 }}>
         <img src={BRAND_LOGO} alt="FWB Masjid" style={{ height: 62, marginBottom: 16, marginLeft: "auto", marginRight: "auto" }} />
         <h1 style={{ fontFamily: "Lora,Georgia,serif", fontSize: 26, fontWeight: 600 }}>Admin Login</h1>

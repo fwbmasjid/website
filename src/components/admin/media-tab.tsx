@@ -46,7 +46,7 @@ export default function MediaTab() {
       <section style={panelStyle}>
         <h2>Page placement</h2>
         <Field label="Where should the image appear?" htmlFor="media-slot">
-          <select id="media-slot" style={inputStyle} value={slot} onChange={e=>chooseSlot(e.target.value as MediaSlot)}>{Object.entries(MEDIA_SLOTS).map(([k,v])=><option key={k} value={k}>{placements[k as MediaSlot] ? "✓ " : ""}{v}</option>)}</select>
+          <select id="media-slot" style={inputStyle} value={slot} onChange={e=>chooseSlot(e.target.value as MediaSlot)}>{Object.entries(MEDIA_SLOTS).filter(([key]) => key !== "ramadan" && key !== "impact").map(([k,v])=><option key={k} value={k}>{placements[k as MediaSlot] ? "✓ " : ""}{v}</option>)}</select>
         </Field>
         {slot==="logo"&&<p style={{fontSize:13,color:"var(--muted-foreground)",marginBottom:12}}>The new official SVG is active when no custom logo is assigned. <button type="button" className="quiet-link" onClick={()=>{setUrl(BRAND_LOGO);setAlt(BRAND_ALT)}}>Use official logo</button></p>}
         <ImageUpload value={url} onChange={v=>{setUrl(v);if (!v) setAlt("");void load();}} />

@@ -3,7 +3,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Bell, BookOpen, Calendar, Clock, HeartHandshake, ImageIcon, LayoutDashboard, LogOut, Settings, UtensilsCrossed, Users } from "lucide-react";
 import type { AdminUser } from "@/lib/auth";
-import { FWB } from "../ui-primitives";
 import { DirtyProvider, useDirtyCheck } from "./ui";
 import OverviewTab from "./overview-tab";
 import AnnouncementsTab from "./announcements-tab";
@@ -11,9 +10,7 @@ import EventsTab from "./events-tab";
 import PrayerTab from "./prayer-tab";
 import BoardTab from "./board-tab";
 import ResourcesTab from "./resources-tab";
-import ImpactTab from "./impact-tab";
 import ProgramsTab from "./programs-tab";
-import RamadanTab from "./ramadan-tab";
 import SettingsTab from "./settings-tab";
 import MediaTab from "./media-tab";
 import DonationsTab from "./donations-tab";
@@ -22,12 +19,10 @@ const TABS = [
   { key: "overview", label: "Overview", icon: LayoutDashboard },
   { key: "prayer", label: "Prayer Times", icon: Clock },
   { key: "announcements", label: "Announcements", icon: Bell },
-  { key: "ramadan", label: "Ramadan Archive", icon: UtensilsCrossed },
   { key: "events", label: "Events", icon: Calendar },
   { key: "programs", label: "Programs & Services", icon: BookOpen },
   { key: "board", label: "Leadership", icon: Users },
-  { key: "impact", label: "Impact Archive", icon: HeartHandshake },
-  { key: "resources", label: "Resources Page", icon: UtensilsCrossed },
+  { key: "resources", label: "Resources", icon: UtensilsCrossed },
   { key: "donations", label: "Donations", icon: HeartHandshake },
   { key: "media", label: "Media Library", icon: ImageIcon },
   { key: "settings", label: "Site Settings", icon: Settings },
@@ -45,6 +40,7 @@ function Dashboard({ user }: { user: AdminUser }) {
     const read = () => {
       const t = new URLSearchParams(window.location.search).get("tab");
       setTab(isTab(t) ? t : "overview");
+      if (t && !isTab(t)) window.history.replaceState(null, "", "/admin");
     };
     read();
     window.addEventListener("popstate", read);
@@ -67,53 +63,40 @@ function Dashboard({ user }: { user: AdminUser }) {
   };
 
   return (
-    <div style={{ maxWidth: 1100, margin: "0 auto", padding: "28px 16px 80px" }}>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 20, flexWrap: "wrap", gap: 12 }}>
-        <div>
-          <h1 style={{ fontFamily: "Lora,Georgia,serif", fontSize: 32, fontWeight: 600, color: FWB.text, lineHeight: 1.1 }}>Assalamu alaikum</h1>
-          <p style={{ fontSize: 14, color: FWB.textMuted, marginTop: 2 }}>Signed in as <strong style={{ color: FWB.text }}>{user.email}</strong></p>
-        </div>
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <a href="/admin/post-designer" style={{ display: "inline-flex", alignItems: "center", gap: 6, minHeight: 40, padding: "8px 14px", borderRadius: 0, fontSize: 14, fontWeight: 600, background: FWB.gold, color: "#fff", textDecoration: "none" }}>
-            <ImageIcon className="h-4 w-4" /> Make a social post
-          </a>
-          <button type="button" onClick={logout} style={{ display: "inline-flex", alignItems: "center", gap: 6, minHeight: 40, padding: "8px 14px", borderRadius: 0, fontSize: 14, fontWeight: 600, background: "#fff", color: FWB.primary, border: `1px solid ${FWB.primary}`, cursor: "pointer" }}>
-            <LogOut className="h-4 w-4" /> Log out
-          </button>
-        </div>
-      </div>
-
-      {/* Wraps into a grid on phones instead of hiding tabs off-screen. */}
-      <nav className="admin-dashboard-nav" aria-label="Dashboard sections" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: 6, background: FWB.bgCard, border: `1px solid ${FWB.border}`, borderRadius: 0, padding: 6, marginBottom: 28 }}>
-        {TABS.map(({ key, label, icon: Icon }) => {
-          const active = tab === key;
-          return (
-            <button
-              key={key}
-              type="button"
-              onClick={() => go(key)}
-              aria-current={active ? "page" : undefined}
-              style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 42, padding: "8px 12px", borderRadius: 0, fontSize: 14, fontWeight: 600, fontFamily: "Manrope,Arial,Helvetica,sans-serif", cursor: "pointer", border: "none", textAlign: "left", background: active ? FWB.primary : "transparent", color: active ? "#fff" : FWB.text }}
-            >
-              <Icon className="h-4 w-4" style={{ flexShrink: 0, color: active ? "#fff" : FWB.primary }} />
-              {label}
+    <div className="admin-dashboard">
+      <aside className="admin-sidebar">
+        <nav className="admin-desktop-nav" aria-label="Dashboard sections">
+          {TABS.map(({ key, label, icon: Icon }) => (
+            <button key={key} type="button" onClick={() => go(key)} aria-current={tab === key ? "page" : undefined}>
+              <Icon size={18} aria-hidden="true" /> {label}
             </button>
-          );
-        })}
-      </nav>
-
+          ))}
+        </nav>
+        <div className="admin-mobile-nav">
+          <label htmlFor="admin-section">Section</label>
+          <select id="admin-section" value={tab} onChange={(e) => go(e.target.value as TabKey)}>
+            {TABS.map(({ key, label }) => <option key={key} value={key}>{label}</option>)}
+          </select>
+        </div>
+        <div className="admin-account">
+          <p className="admin-account-email" title={user.email}>{user.email}</p>
+          <a href="/admin/post-designer" className="admin-account-action"><ImageIcon size={17} /> Social post designer</a>
+          <button type="button" className="admin-account-action" onClick={logout}><LogOut size={17} /> Log out</button>
+        </div>
+      </aside>
+      <main className="admin-dashboard-main" aria-label={TABS.find(t => t.key === tab)?.label}>
+        {tab === "overview" && <div className="admin-greeting"><h1>Assalamu alaikum</h1><p>Manage your masjid website.</p></div>}
       {tab === "overview" && <OverviewTab go={go} />}
       {tab === "prayer" && <PrayerTab />}
       {tab === "announcements" && <AnnouncementsTab />}
-      {tab === "ramadan" && <RamadanTab />}
       {tab === "events" && <EventsTab />}
       {tab === "programs" && <ProgramsTab />}
       {tab === "board" && <BoardTab />}
-      {tab === "impact" && <ImpactTab />}
       {tab === "resources" && <ResourcesTab />}
       {tab === "settings" && <SettingsTab />}
       {tab === "donations" && <DonationsTab />}
       {tab === "media" && <MediaTab />}
+      </main>
     </div>
   );
 }

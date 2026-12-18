@@ -65,7 +65,13 @@ await expectStatus("/api/admin/login",401,json("POST",{username:"qa@example.inva
 const login = await expectStatus("/api/admin/login",200,json("POST",{username:"qa@example.invalid",password:"local-only-password"}));
 const cookie = login.headers.get("set-cookie").split(";")[0];
 assert.ok(cookie.startsWith("admin_token="));console.log("AUTH: anonymous denied, valid login succeeded");
-await expectStatus("/admin",200,{headers:{cookie}});
+const adminHTML=await (await expectStatus("/admin",200,{headers:{cookie}})).text();
+assert.ok(adminHTML.includes('id="admin-section"') && adminHTML.includes('admin-desktop-nav'),"desktop and mobile admin navigation");
+assert.ok(!adminHTML.includes("Ramadan Archive") && !adminHTML.includes("Impact Archive"),"retired admin tabs hidden");
+assert.ok(!adminHTML.includes('value="ramadan"') && !adminHTML.includes('value="impact"'));
+await expectStatus("/api/admin/ramadan",200,{headers:{cookie}});
+await expectStatus("/api/admin/impact",200,{headers:{cookie}});
+console.log("ADMIN: mobile/desktop navigation rendered; retired tab labels removed; historical admin APIs retained");
 const originalSettings=(await (await expectStatus("/api/admin/settings?fresh=1",200)).json()).settings;
 for(const bad of ["https://donate.stripe.com.evil.example/fake","http://donate.stripe.com/fake","https://evil.example/buy.stripe.com/fake","https://donate.stripe.com/fake?redirect=https://evil.example"]) {
   await expectStatus("/api/admin/settings",400,json("POST",{stripeOneTimeUrl:bad},cookie));

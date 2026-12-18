@@ -26,11 +26,9 @@ const SECTIONS: { title: string; description: string; fields: FieldDef[] }[] = [
   },
   {
     title: "Home page & branding",
-    description: "The welcome text and the masjid's short name.",
+    description: "Welcome text and social media links.",
     fields: [
       { key: "heroText", label: "Welcome text", where: "Home page, under the masjid name", textarea: true, placeholder: DEFAULT_HERO_TEXT },
-      { key: "masjidShortName", label: "Short name", where: "Logo text and small labels", placeholder: "FWB" },
-      { key: "footerDescription", label: "Footer description", where: "Bottom of every page", textarea: true },
       { key: "facebookUrl", label: "Facebook page", where: "Footer, Contact page", type: "url", placeholder: "https://www.facebook.com/…" },
       { key: "instagramUrl", label: "Instagram profile", where: "Footer, Contact page", type: "url", placeholder: "https://www.instagram.com/…" },
     ],
@@ -42,7 +40,7 @@ const SECTIONS: { title: string; description: string; fields: FieldDef[] }[] = [
   },
   {
     title: "Community fundraising project",
-    description: "The fundraising campaign shown on the Home, About and Donate pages.",
+    description: "The fundraising campaign shown on the About page.",
     fields: [
       { key: "projectTitle", label: "Project title", where: "About page" },
       { key: "projectDescription", label: "Project description", where: "About page", textarea: true },
@@ -119,7 +117,7 @@ export default function SettingsTab() {
   };
 
   return (
-    <div style={{ paddingBottom: dirty ? 90 : 0 }}>
+    <div className={dirty ? "admin-settings admin-settings-dirty" : "admin-settings"}>
       <TabHeader icon={<Settings className="h-6 w-6" />} title="Site Settings" description="Contact details, home page text, fundraising and donation links. Each field says where it appears." siteHref="/" />
 
       <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
@@ -129,7 +127,7 @@ export default function SettingsTab() {
               <h3 style={{ fontFamily: "Lora,Georgia,serif", fontSize: 21, fontWeight: 600, color: FWB.primary }}>{section.title}</h3>
               {section.description && <p style={{ fontSize: 13.5, color: FWB.textMuted, marginTop: 2 }}>{section.description}</p>}
             </div>
-            {section.fields.map((f) => {
+            {section.fields.filter(f => f.key !== "stripeMonthlyUrl" || ![settings.stripeMonthly25Url, settings.stripeMonthly50Url, settings.stripeMonthly100Url].some(Boolean)).map((f) => {
               const value = String(settings[f.key] ?? "");
 
               const hint = (
@@ -145,7 +143,7 @@ export default function SettingsTab() {
                   {f.textarea ? (
                     <textarea id={`set-${f.key}`} rows={f.key === "missionText" || f.key === "projectDescription" ? 5 : 3} value={value} onChange={(e) => set(f.key, e.target.value)} placeholder={f.placeholder} style={{ ...inputStyle, resize: "vertical", lineHeight: 1.55 }} />
                   ) : (
-                    <div style={{ display: "flex", gap: 8 }}>
+                    <div className="admin-inline-field">
                       <input id={`set-${f.key}`} type={f.type === "url" ? "text" : f.type || "text"} inputMode={f.type === "url" ? "url" : undefined} value={value} onChange={(e) => set(f.key, e.target.value)} placeholder={f.placeholder} style={inputStyle} />
                       {f.key === "addressUrl" && <Button variant="secondary" onClick={mapsFromAddress} disabled={!settings.address}>Build from address</Button>}
                     </div>
@@ -156,16 +154,12 @@ export default function SettingsTab() {
           </div>
         ))}
 
-        <div style={{ ...panelStyle, background: FWB.bgCard }}>
-          <h3 style={{ fontFamily: "Lora,Georgia,serif", fontSize: 21, fontWeight: 600, color: FWB.primary }}>Looking for Maghrib iqama?</h3>
-          <p style={{ fontSize: 14, color: FWB.textMuted }}>It&apos;s now set in one place — the <a href="/admin?tab=prayer" style={{ color: FWB.primary, fontWeight: 600 }}>Prayer Times</a> tab.</p>
-        </div>
       </div>
 
       {/* Save bar stays on screen whenever there are unsaved changes. */}
       {dirty && (
-        <div style={{ position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 50, background: "#fff", borderTop: `1px solid ${FWB.border}`, boxShadow: "0 -6px 20px rgba(0,0,0,.08)", padding: "12px 16px" }}>
-          <div style={{ maxWidth: 1100, margin: "0 auto", display: "flex", gap: 12, alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
+        <div className="admin-save-bar">
+          <div className="admin-save-inner">
             <span style={{ fontSize: 14, color: FWB.text }}>
               <strong>Unsaved changes:</strong> {changed.slice(0, 3).join(", ")}{changed.length > 3 ? ` +${changed.length - 3} more` : ""}
             </span>
