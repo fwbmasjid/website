@@ -33,3 +33,25 @@ See .env.example for local development. The repository contains a public embed i
 The address and phone are from public current listings, leadership and Qur’an session from the existing masjid website. Iqamah data in the staff reference view is an initial snapshot only; the published widget supersedes it. Verify contact details, schedule, official logo, and all content with masjid staff. No live payment was attempted.
 
 Source platform: Muhammad Asjad Rehman Hashmi. Data and deployment ownership: FWB Masjid.
+
+### Media and content preservation
+
+Staff can sign in at `/admin?tab=media` using the existing admin credentials. Upload
+a JPG, PNG, GIF or WebP (up to 5 MB), choose an existing image from the private
+R2-backed library, and assign it to the logo or any public section/page. An
+accessible description is required for page placements. Events, programs, board
+members, announcements and impact stories also have individual image pickers.
+Changing or clearing any placement **does not delete the original image**.
+Existing content documents are retained under `history/` in the private storage
+bucket before changes are saved. Public pages read the same legacy content records
+and official ConnectMazjid widgets; all historical WP hosting and records remain
+outside the deployment and are not removed by this code.
+
+### Local production-worker regression test
+
+Run the Cloudflare build, then start a **local** Wrangler instance with a separate
+`--persist-to` directory and the test-only credentials documented in
+`scripts/smoke-worker.mjs`. Run the smoke script against port 8792. It exercises
+the public routes, admin auth, R2 media upload/reuse/placement, CMS and Ramadan
+capacity/cancellation with synthetic records in isolated storage. Never run the
+test against live production.

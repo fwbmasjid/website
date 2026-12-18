@@ -3,10 +3,12 @@
 import React from "react";
 import Link from "next/link";
 import { FWB } from "./ui-primitives";
+import { useMedia } from "@/lib/use-media";
 import { useSettings } from "@/lib/use-settings";
 
 export default function Footer() {
   const settings = useSettings();
+  const media = useMedia();
 
   const address = settings?.address || "300 South Ave, Fort Walton Beach, FL 32547";
   const addressUrl = settings?.addressUrl || "https://www.google.com/maps/search/?api=1&query=300+South+Ave,+Fort+Walton+Beach,+FL+32547";
@@ -75,11 +77,11 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <img
-              src="/uploads/logo.png"
-              alt={shortName}
+              src={media.logo?.url || "/uploads/logo.png"}
+              alt={media.logo?.alt || shortName}
               style={{
                 height: 52,
-                filter: "brightness(0) invert(1)",
+                filter: media.logo ? "none" : "brightness(0) invert(1)",
                 marginBottom: 16,
               }}
             />
@@ -104,6 +106,11 @@ export default function Footer() {
             {[
               ["/prayer-times", "Prayer Times"],
               ["/events", "Events Calendar"],
+              ["/programs", "Programs & classes"],
+              ["/services", "Community services"],
+              ["/announcements", "Announcements"],
+              ["/board", "Leadership"],
+              ["/ramadan", "Ramadan"],
               ["/donate", "Donate"],
               [`/about`, `About ${shortName}`],
               ["/impact", "Our Impact"],
@@ -154,7 +161,7 @@ export default function Footer() {
 
           {/* Social */}
           <div>
-            <div style={col.label}>Follow Us</div>
+            {socialLinks.length>0 && <div style={col.label}>Follow Us</div>}
             <div style={{ display: "flex", gap: 8, marginBottom: 24 }}>
               {socialLinks.map((s) => (
                 <a

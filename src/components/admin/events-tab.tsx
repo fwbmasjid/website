@@ -1,5 +1,6 @@
 "use client";
 
+import ImageUpload from "./image-upload";
 import React, { useState } from "react";
 import { Calendar, ImageIcon } from "lucide-react";
 import type { EventItem } from "@/lib/store";
@@ -16,8 +17,8 @@ const CATEGORIES: [string, string][] = [
 ];
 const categoryLabel = (c: string) => CATEGORIES.find(([v]) => v === c)?.[1] ?? c;
 
-type Form = { title: string; description: string; date: string; time: string; endTime: string; location: string; category: string; recurring: boolean; featured: boolean };
-const EMPTY: Form = { title: "", description: "", date: "", time: "", endTime: "", location: "", category: "community", recurring: false, featured: false };
+type Form = { image: string; title: string; description: string; date: string; time: string; endTime: string; location: string; category: string; recurring: boolean; featured: boolean };
+const EMPTY: Form = { image: "", title: "", description: "", date: "", time: "", endTime: "", location: "", category: "community", recurring: false, featured: false };
 
 export function eventWhen(e: Pick<EventItem, "date" | "time" | "endTime" | "recurring">) {
   const date = nextOccurrence(e.date, e.recurring);
@@ -39,7 +40,7 @@ export default function EventsTab() {
   const [showPast, setShowPast] = useState(false);
   const { busy, status, setStatus, run } = useAction();
 
-  const dirty = editingId !== null || form.title !== "" || form.description !== "";
+  const dirty = form.image !== "" || editingId !== null || form.title !== "" || form.description !== "";
   useDirty("events", dirty);
 
   const reset = () => { setForm(EMPTY); setEditingId(null); };
@@ -62,7 +63,7 @@ export default function EventsTab() {
   const edit = (ev: EventItem) => {
     setEditingId(ev.id);
     setForm({
-      title: ev.title, description: ev.description, date: ev.date, time: ev.time || "", endTime: ev.endTime || "",
+      image: ev.image || "", title: ev.title, description: ev.description, date: ev.date, time: ev.time || "", endTime: ev.endTime || "",
       location: ev.location || "", category: ev.category || "community", recurring: !!ev.recurring, featured: !!ev.featured,
     });
     setStatus(null);
@@ -179,6 +180,7 @@ export default function EventsTab() {
             <input id="ev-loc" type="text" value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} maxLength={200} style={inputStyle} placeholder="FWB Main Hall" />
           </Field>
 
+          <Field label="Event flyer or photo"><ImageUpload value={form.image} onChange={image=>setForm({...form,image})}/></Field>
           <Field label="Description" htmlFor="ev-desc">
             <textarea id="ev-desc" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} rows={4} required maxLength={4000} style={{ ...inputStyle, resize: "vertical" }} placeholder="What's happening, who it's for, what to bring…" />
           </Field>

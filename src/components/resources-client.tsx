@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
+import type { HalalResourcesItem } from "@/lib/store";
 import { FWB, Btn, GoldLabel, Card } from "./ui-primitives";
 
 interface ResourceLink {
@@ -12,24 +13,7 @@ interface ResourceLink {
   order: number;
 }
 
-export default function ResourcesClient() {
-  const [halalResources, setHalalResources] = useState<any>(null);
-  const [resourceLinks, setResourceLinks] = useState<ResourceLink[]>([]);
-
-  useEffect(() => {
-    // Fetch halal resources
-    fetch("/api/admin/resources")
-      .then((r) => r.json())
-      .then((d) => { if (d.resources) setHalalResources(d.resources); })
-      .catch(console.error);
-
-    // Fetch dynamic resource links
-    fetch("/api/admin/resource-links")
-      .then((r) => r.json())
-      .then((d) => { if (d.links) setResourceLinks(d.links); })
-      .catch(console.error);
-  }, []);
-
+export default function ResourcesClient({resources: halalResources, links: resourceLinks}:{resources: HalalResourcesItem;links:ResourceLink[]}) {
   // Group links by category, sorted by order
   const grouped = resourceLinks.reduce<Record<string, { icon: string; links: ResourceLink[] }>>((acc, link) => {
     if (!acc[link.category]) {
@@ -46,12 +30,6 @@ export default function ResourcesClient() {
 
   return (
     <div className="page-enter" style={{ maxWidth: 900, margin: "0 auto", padding: "52px 24px 80px" }}>
-      <div style={{ marginBottom: 44 }}>
-        <GoldLabel>Learning &amp; Growth</GoldLabel>
-        <h1 style={{ fontFamily: "Georgia,serif", fontSize: "clamp(32px,5vw,52px)", fontWeight: 600, marginBottom: 10 }}>Islamic Resources</h1>
-        <p style={{ fontSize: 16, color: FWB.textMuted }}>Curated resources for learning, practice, and community connection.</p>
-      </div>
-
       <div style={{ background: FWB.bgCard, border: `1px solid ${FWB.border}`, borderRadius: 8, padding: "28px 32px", textAlign: "center", marginBottom: 44 }}>
         <div className="arabic-text" style={{ fontSize: "clamp(20px,2.8vw,28px)", color: FWB.primary, marginBottom: 10, direction: "rtl", lineHeight: 1.8, textAlign: "right" }}>
           اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ

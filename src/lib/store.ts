@@ -6,6 +6,7 @@ import { parseLocalDate } from "./utils";
 export const EVENT_CATEGORIES = ["jumuah", "eid", "halaqa", "fundraiser", "construction", "community", "other"] as const;
 
 export interface EventItem {
+  image?: string;
   id: string;
   title: string;
   description: string;
@@ -19,6 +20,7 @@ export interface EventItem {
 }
 
 export interface Announcement {
+  image?: string;
   id: string;
   title: string;
   body: string;
@@ -31,6 +33,7 @@ export interface Announcement {
 }
 
 export interface BoardMember {
+  image?: string;
   id: string;
   name: string;
   role: string;
@@ -73,6 +76,7 @@ export interface SiteSettings {
 }
 
 export interface Program {
+  image?: string;
   id: string;
   icon: string;
   title: string;

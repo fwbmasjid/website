@@ -1,3 +1,4 @@
+import SiteMedia from "@/components/site-media";
 import React from "react";
 import CommunityWidget from "@/components/community-widget";
 import { Metadata } from "next";
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   description: "Learn about the mission, leadership, programs, and community services at the Islamic Da’awa Center of Fort Walton Beach.",
 };
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export default async function AboutPage() {
   const [board, programs, settings] = await Promise.all([
@@ -36,6 +37,7 @@ export default async function AboutPage() {
       </div>
 
       <div style={{ maxWidth: 900, margin: "0 auto", padding: "60px 24px 80px" }}>
+<SiteMedia slot="about"/>
         {/* Mission */}
         <section style={{ marginBottom: 60 }}>
           <ScrollReveal>
@@ -78,7 +80,7 @@ export default async function AboutPage() {
                 >
                   <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
                     <div style={{ width: 38, height: 38, borderRadius: "50%", background: `${FWB.primary}18`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, fontWeight: 700, color: FWB.primary, fontFamily: "Georgia,serif", flexShrink: 0 }}>
-                      {member.name === "Vacant" ? "—" : member.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}
+                      {member.image ? <img src={member.image} alt={member.name} style={{width:"100%",height:"100%",objectFit:"cover",borderRadius:"50%"}}/> : member.name === "Vacant" ? "—" : member.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}
                     </div>
                     <span style={{ fontFamily: "Georgia,serif", fontSize: 18, fontWeight: 600, color: member.name === "Vacant" ? FWB.textMuted : FWB.text, fontStyle: member.name === "Vacant" ? "italic" : "normal" }}>
                       {member.name}
@@ -101,6 +103,7 @@ export default async function AboutPage() {
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 16 }}>
                 {activePrograms.map((item) => (
                   <Card key={item.id} hover style={{ position: "relative" }}>
+                    {item.image && <img src={item.image} alt={item.title} className="item-photo" loading="lazy"/>}
                     <div style={{ display: "flex", gap: 12, alignItems: "flex-start", marginBottom: 10 }}>
                       <span style={{ fontSize: 24, flexShrink: 0 }}>{item.icon}</span>
                       <div>
@@ -141,7 +144,7 @@ export default async function AboutPage() {
               </Card>
               <Card>
                 <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: FWB.primary, fontFamily: "Arial,Helvetica,sans-serif", marginBottom: 10 }}>🕌 Open For Prayers</div>
-                <p style={{ fontSize: 13, color: FWB.textMuted, lineHeight: 1.7 }}>The masjid is open for all five daily prayers. Check the prayer times page for the current schedule. Special events may have different hours.</p>
+                <p style={{ fontSize: 13, color: FWB.textMuted, lineHeight: 1.7 }}>Check the official prayer times and contact the masjid if you need information about building access or special events.</p>
               </Card>
             </div>
             <div style={{ borderRadius: 8, overflow: "hidden", border: `1px solid ${FWB.border}`, height: 280 }}>

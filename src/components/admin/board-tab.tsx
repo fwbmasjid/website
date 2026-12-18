@@ -1,5 +1,6 @@
 "use client";
 
+import ImageUpload from "./image-upload";
 import React, { useState } from "react";
 import { Users } from "lucide-react";
 import type { BoardMember } from "@/lib/store";
@@ -9,7 +10,7 @@ import {
   moved, confirmDelete, inputStyle, panelStyle, listHeadingStyle, twoColGrid, LIVE_NOTE,
 } from "./ui";
 
-const EMPTY = { name: "", role: "" };
+const EMPTY = { image: "", name: "", role: "" };
 
 export default function BoardTab() {
   const { items, setItems, loading, loadError, reload } = useAdminList<BoardMember>("/api/admin/board", "board");
@@ -17,7 +18,7 @@ export default function BoardTab() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const { busy, status, setStatus, run } = useAction();
 
-  const dirty = editingId !== null || form.name !== "" || form.role !== "";
+  const dirty = form.image !== "" || editingId !== null || form.name !== "" || form.role !== "";
   useDirty("board", dirty);
   const reset = () => { setForm(EMPTY); setEditingId(null); };
 
@@ -52,6 +53,7 @@ export default function BoardTab() {
       <div style={twoColGrid}>
         <form onSubmit={save} style={panelStyle}>
           <h3 style={{ fontFamily: "Georgia,serif", fontSize: 21, fontWeight: 600, color: FWB.primary }}>{editingId ? "Edit board member" : "Add a board member"}</h3>
+          <Field label="Portrait"><ImageUpload value={form.image} onChange={image=>setForm({...form,image})}/></Field>
           <Field label="Full name" htmlFor="b-name">
             <input id="b-name" type="text" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required maxLength={120} style={inputStyle} placeholder="Full name" />
           </Field>
@@ -79,7 +81,7 @@ export default function BoardTab() {
                 <RowActions
                   onUp={i > 0 ? () => move(i, -1) : undefined}
                   onDown={i < items.length - 1 ? () => move(i, 1) : undefined}
-                  onEdit={() => { setEditingId(b.id); setForm({ name: b.name, role: b.role }); setStatus(null); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+                  onEdit={() => { setEditingId(b.id); setForm({ image: b.image || "", name: b.name, role: b.role }); setStatus(null); window.scrollTo({ top: 0, behavior: "smooth" }); }}
                   onDelete={() => remove(b)}
                 />
               }

@@ -9,6 +9,7 @@ const routes = collectionRoutes<Announcement>({
   itemKey: "announcement",
   noun: "announcement",
   schema: {
+    image: { type: "url", allowRelative: true, label: "Photo" },
     title: { type: "string", required: true, max: 160 },
     body: { type: "text", required: true, max: 3000, label: "Message" },
     priority: { type: "enum", values: ["normal", "urgent"] },

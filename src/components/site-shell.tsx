@@ -14,9 +14,10 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
 
   const shell = (
       <div className="min-h-screen flex flex-col bg-background text-foreground">
+        <a href="#main-content" className="skip-link">Skip to content</a>
         <AnnouncementsBanner />
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <main id="main-content" className="flex-1 public-main">{children}</main>
         <Footer />
       </div>
   );

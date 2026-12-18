@@ -1,5 +1,6 @@
 "use client";
 
+import ImageUpload from "./image-upload";
 import React, { useState } from "react";
 import { Bell, ImageIcon } from "lucide-react";
 import type { Announcement } from "@/lib/store";
@@ -10,8 +11,8 @@ import {
   listHeadingStyle, twoColGrid, LIVE_NOTE,
 } from "./ui";
 
-type Form = { title: string; body: string; priority: "normal" | "urgent"; expiresOn: string; active: boolean };
-const EMPTY: Form = { title: "", body: "", priority: "normal", expiresOn: "", active: true };
+type Form = { image: string; title: string; body: string; priority: "normal" | "urgent"; expiresOn: string; active: boolean };
+const EMPTY: Form = { image: "", title: "", body: "", priority: "normal", expiresOn: "", active: true };
 
 export function announcementStatus(a: Announcement, today = todayISO()) {
   if (a.active === false) return "hidden" as const;
@@ -25,7 +26,7 @@ export default function AnnouncementsTab() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const { busy, status, setStatus, run } = useAction();
 
-  const dirty = editingId !== null || form.title !== "" || form.body !== "";
+  const dirty = form.image !== "" || editingId !== null || form.title !== "" || form.body !== "";
   useDirty("announcements", dirty);
 
   const reset = () => { setForm(EMPTY); setEditingId(null); };
@@ -42,7 +43,7 @@ export default function AnnouncementsTab() {
 
   const edit = (a: Announcement) => {
     setEditingId(a.id);
-    setForm({ title: a.title, body: a.body, priority: a.priority || "normal", expiresOn: a.expiresOn || "", active: a.active !== false });
+    setForm({ image: a.image || "", title: a.title, body: a.body, priority: a.priority || "normal", expiresOn: a.expiresOn || "", active: a.active !== false });
     setStatus(null);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -92,6 +93,7 @@ export default function AnnouncementsTab() {
             <input id="ann-title" type="text" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} required maxLength={160} style={inputStyle} placeholder="e.g. Eid prayer time" />
           </Field>
 
+          <Field label="Announcement flyer"><ImageUpload value={form.image} onChange={image=>setForm({...form,image})}/></Field>
           <Field label="Message" htmlFor="ann-body" hint={`${form.body.length}/3000 characters. Keep it short — long messages take up a lot of space on phones.`}>
             <textarea id="ann-body" value={form.body} onChange={(e) => setForm({ ...form, body: e.target.value })} required rows={4} maxLength={3000} style={{ ...inputStyle, resize: "vertical" }} placeholder="What should people know?" />
           </Field>

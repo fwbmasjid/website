@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+
 
 import { FWB } from "@/lib/theme";
 export { FWB };
@@ -194,22 +194,5 @@ export function ScrollReveal({
   className?: string;
   style?: React.CSSProperties;
 }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y, filter: "blur(12px)", scale: 0.96 }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)", scale: 1 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ 
-        duration: 1.2, 
-        ease: [0.16, 1, 0.3, 1],
-        delay,
-        filter: { duration: 0.8, ease: "easeOut" },
-        scale: { duration: 1.0, ease: [0.16, 1, 0.3, 1] }
-      }}
-      className={className}
-      style={style}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={className} style={style}>{children}</div>;
 }

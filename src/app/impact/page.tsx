@@ -1,3 +1,4 @@
+import SiteMedia from "@/components/site-media";
 import React from "react";
 import { Metadata } from "next";
 import { getCachedImpact } from "@/lib/cached-content";
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   description: "Explore the community programs, charity milestones, and construction updates of the Islamic Da’awa Center of Fort Walton Beach.",
 };
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export default async function ImpactPage() {
   const impactItems = await getCachedImpact();
@@ -29,6 +30,7 @@ export default async function ImpactPage() {
       </div>
 
       <div style={{ maxWidth: 900, margin: "0 auto", padding: "60px 24px 80px" }}>
+<SiteMedia slot="impact"/>
         {/* Core Stats overview */}
         <section style={{ marginBottom: 60 }}>
           <ScrollReveal>

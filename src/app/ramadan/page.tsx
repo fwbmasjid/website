@@ -1,3 +1,4 @@
+import SiteMedia from "@/components/site-media";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CalendarDays, Clock, MapPin, MoonStar, Utensils } from "lucide-react";
@@ -40,6 +41,7 @@ export default async function RamadanPage() {
         </div>
       </header>
 
+      <div className="fwb-container"><SiteMedia slot="ramadan"/></div>
       <section className={styles.hub} id="taraweeh" aria-labelledby="taraweeh-heading">
         <p className={styles.eyebrow}><MoonStar size={18} aria-hidden /> Night prayers</p>
         <h2 id="taraweeh-heading">Taraweeh roster</h2>

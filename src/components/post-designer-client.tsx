@@ -1,4 +1,5 @@
 "use client";
+import { useMedia } from "@/lib/use-media";
 
 import React, { useEffect, useRef, useState } from "react";
 import PostDataPicker, { eventToFields, announcementToFields } from "./admin/post-data-picker";
@@ -230,6 +231,7 @@ function IgCanvas({
   fields: Fields;
   innerRef: React.Ref<HTMLDivElement>;
 }) {
+  const media = useMedia();
   const dim = IG_FORMATS[format];
   const t = IG_THEMES[theme];
   const tpl = IG_TEMPLATES[template];
@@ -260,7 +262,7 @@ function IgCanvas({
       {/* footer / brand */}
       <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", gap: 16, paddingBottom: pad + 10 }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/uploads/logo.png" alt="FWB" crossOrigin="anonymous" style={{ height: format === "story" ? 96 : 80, filter: t.logoInvert ? "brightness(0) invert(1)" : "none", opacity: 0.95 }} />
+        <img src={media.logo?.url || "/uploads/logo.png"} alt={media.logo?.alt || "FWB"} crossOrigin="anonymous" style={{ height: format === "story" ? 96 : 80, filter: t.logoInvert ? "brightness(0) invert(1)" : "none", opacity: 0.95 }} />
         <div style={{ fontSize: 24, letterSpacing: ".22em", textTransform: "uppercase", color: t.sub, fontFamily: F_SANS, fontWeight: 500 }}>Islamic Da’awa Center of Fort Walton Beach</div>
       </div>
     </div>

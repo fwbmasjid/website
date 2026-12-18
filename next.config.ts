@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   output: "standalone",
   async headers() {
     return [
+      { source: "/:path*", headers: [{ key: "X-Content-Type-Options", value: "nosniff" }, { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" }, { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" }] },
       {
         // Never let an uploaded file be interpreted as anything but its declared type.
         source: "/uploads/:path*",
@@ -18,11 +19,8 @@ const nextConfig: NextConfig = {
       { source: "/prayer-timing", destination: "/prayer-times", permanent: true },
       { source: "/salah-times", destination: "/prayer-times", permanent: true },
       { source: "/donations", destination: "/donate", permanent: true },
-      { source: "/services", destination: "/events#services", permanent: true },
-      { source: "/programs", destination: "/events#programs", permanent: true },
-      { source: "/announcements", destination: "/#announcements", permanent: true },
-      { source: "/leadership", destination: "/about#leadership", permanent: true },
-      { source: "/board-members", destination: "/about#leadership", permanent: true },
+      { source: "/leadership", destination: "/board", permanent: true },
+      { source: "/board-members", destination: "/board", permanent: true },
       { source: "/tv", destination: "/display", permanent: true },
     ];
   },

@@ -41,7 +41,7 @@ const getGitHubToken = () => process.env.GITHUB_TOKEN || process.env.GH_TOKEN ||
 if (typeof window === "undefined") {
   const token = getGitHubToken();
   if (!hasRedis && !token) {
-    console.warn("[remote-storage] WARNING: Neither Redis/KV nor GitHub Token environment variables are configured. Changes will NOT persist across serverless instances.");
+    // Cloudflare bindings are resolved per request; no module-scope warning.
   } else {
     console.log(`[remote-storage] Active storage engines: ${hasRedis ? "[Redis/KV] " : ""}${token ? "[GitHub Contents API]" : ""}`);
   }
@@ -139,7 +139,12 @@ export async function remoteRead<T>(name: string, fallback: T): Promise<T> {
 export async function remoteWrite<T>(name: string, data: T): Promise<void> {
   const env = cloudflareStorage();
   if (env) {
-    await env.SITE_CONTENT.put(`content/${name}.json`, JSON.stringify(data));
+    const key = `content/${name}.json`;
+    const previous = await env.SITE_CONTENT.get(key);
+    // Private recovery copy for every existing document changed by an admin.
+    // Newly created documents do not need an empty backup.
+    if (previous) await env.SITE_CONTENT.put(`history/${name}/${Date.now()}-${crypto.randomUUID()}.json`, new Uint8Array(await previous.arrayBuffer()));
+    await env.SITE_CONTENT.put(key, JSON.stringify(data));
     revalidateTag(`fwb:${name}`, { expire: 0 });
     return;
   }

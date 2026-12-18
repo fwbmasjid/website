@@ -13,10 +13,22 @@ export function cloudflareStorage() {
     if (!env.RATE_WINDOWS) return undefined;
     const bucket = env.SITE_CONTENT;
     const namespace = env.SITE_CONTENT_DO;
-    if (!namespace) return bucket ? { RATE_WINDOWS: env.RATE_WINDOWS, SITE_CONTENT: bucket } : undefined;
+    async function listUploads() {
+      if (!bucket) return [];
+      const objects = [];
+      let cursor: string | undefined;
+      do {
+        const page = await bucket.list({ prefix: "uploads/", cursor, limit: 1000 });
+        objects.push(...page.objects);
+        cursor = page.truncated ? page.cursor : undefined;
+      } while (cursor);
+      return objects;
+    }
+    if (!namespace) return bucket ? { RATE_WINDOWS: env.RATE_WINDOWS, SITE_CONTENT: bucket, listUploads } : undefined;
     const object = (key: string) => namespace.get(namespace.idFromName(key));
     return {
       RATE_WINDOWS: env.RATE_WINDOWS,
+      listUploads,
       SITE_CONTENT: {
         async get(key: string) {
           // Retain access to any content saved during the temporary no-billing deployment.

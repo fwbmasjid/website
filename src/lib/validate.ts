@@ -23,7 +23,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** Only http(s), mailto, tel, or (optionally) same-site paths like /uploads/x.jpg. */
 export function isSafeUrl(value: string, allowRelative = false): boolean {
-  if (allowRelative && value.startsWith("/") && !value.startsWith("//")) return true;
+  if (allowRelative && /^\/(?:api\/media|uploads)\/[a-zA-Z0-9-]+\.(?:png|jpe?g|webp|gif)$/.test(value)) return true;
   try {
     const u = new URL(value);
     return ["http:", "https:", "mailto:", "tel:"].includes(u.protocol);

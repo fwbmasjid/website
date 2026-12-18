@@ -5,6 +5,7 @@ import { FWB, Btn, GoldLabel, Tag, ScrollReveal } from "./ui-primitives";
 import { parseLocalDate } from "@/lib/utils";
 
 export interface EventItem {
+  image?: string;
   id: string;
   title: string;
   description: string;
@@ -62,6 +63,7 @@ function EventCard({ event, featured }: { event: EventItem; featured?: boolean }
       onMouseEnter={() => setHov(true)}
       onMouseLeave={() => setHov(false)}
     >
+      {event.image && <img className="item-photo" src={event.image} alt={event.title} loading="lazy"/>}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12, marginBottom: 10 }}>
         <h3 style={{ fontFamily: "Georgia,serif", fontSize: 21, fontWeight: 600, lineHeight: 1.2, color: FWB.text }}>{event.title}</h3>
         <Tag color={CAT_COLORS[event.category] || "gray"}>{event.category}</Tag>
@@ -91,18 +93,12 @@ export default function EventsClient({ events }: EventsClientProps) {
   const [filter, setFilter] = useState("all");
   const categories = ["all", ...Array.from(new Set(events.map((e) => e.category)))];
 
-  const featured = events.filter((e) => e.featured);
+  const featured = events.filter((e) => e.featured && (filter === "all" || e.category === filter));
   const remaining = events.filter((e) => !e.featured);
   const displayed = filter === "all" ? remaining : remaining.filter((e) => e.category === filter);
 
   return (
     <div className="page-enter" style={{ maxWidth: 900, margin: "0 auto", padding: "52px 24px 80px" }}>
-      <div style={{ marginBottom: 40 }}>
-        <GoldLabel>Community Calendar</GoldLabel>
-        <h1 style={{ fontFamily: "Georgia,serif", fontSize: "clamp(32px,5vw,52px)", fontWeight: 600, marginBottom: 10 }}>Events</h1>
-        <p style={{ fontSize: 16, color: FWB.textMuted }}>Upcoming programs, prayers, and community events at FWB</p>
-      </div>
-
       {/* Featured events */}
       {featured.length > 0 && (
         <ScrollReveal delay={0.1} style={{ marginBottom: 44 }}>

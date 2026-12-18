@@ -9,6 +9,7 @@ const routes = collectionRoutes<EventItem>({
   itemKey: "event",
   noun: "event",
   schema: {
+    image: { type: "url", allowRelative: true, label: "Photo" },
     title: { type: "string", required: true, max: 160 },
     description: { type: "text", required: true, max: 4000 },
     date: { type: "date", required: true },

@@ -15,6 +15,7 @@ import ImpactTab from "./impact-tab";
 import ProgramsTab from "./programs-tab";
 import RamadanTab from "./ramadan-tab";
 import SettingsTab from "./settings-tab";
+import MediaTab from "./media-tab";
 
 const TABS = [
   { key: "overview", label: "Overview", icon: LayoutDashboard },
@@ -26,6 +27,7 @@ const TABS = [
   { key: "board", label: "Board", icon: Users },
   { key: "impact", label: "Impact Stories", icon: HeartHandshake },
   { key: "resources", label: "Resources Page", icon: UtensilsCrossed },
+  { key: "media", label: "Media Library", icon: ImageIcon },
   { key: "settings", label: "Site Settings", icon: Settings },
 ] as const;
 
@@ -108,6 +110,7 @@ function Dashboard({ user }: { user: AdminUser }) {
       {tab === "impact" && <ImpactTab />}
       {tab === "resources" && <ResourcesTab />}
       {tab === "settings" && <SettingsTab />}
+      {tab === "media" && <MediaTab />}
     </div>
   );
 }

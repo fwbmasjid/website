@@ -48,5 +48,5 @@ export async function POST(req: NextRequest) {
     console.error("Upload route error:", err);
     return NextResponse.json({ error: "The photo couldn't be saved. Please try again in a moment." }, { status: 500 });
   }
-  return NextResponse.json({ success: true, url: `/uploads/${filename}` });
+  return NextResponse.json({ success: true, url: `/api/media/${filename}` });
 }

@@ -9,6 +9,7 @@ const routes = collectionRoutes<Program>({
   itemKey: "item",
   noun: "program",
   schema: {
+    image: { type: "url", allowRelative: true, label: "Photo" },
     icon: { type: "string", max: 16 },
     title: { type: "string", required: true, max: 160 },
     schedule: { type: "string", max: 200 },

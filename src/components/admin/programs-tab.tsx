@@ -1,5 +1,6 @@
 "use client";
 
+import ImageUpload from "./image-upload";
 import React, { useState } from "react";
 import { BookOpen } from "lucide-react";
 import type { Program } from "@/lib/store";
@@ -10,7 +11,7 @@ import {
   StatusNote, moved, confirmDelete, inputStyle, panelStyle, listHeadingStyle, twoColGrid, labelStyle, LIVE_NOTE,
 } from "./ui";
 
-const EMPTY = { icon: "📌", title: "", schedule: "", note: "", description: "", active: true };
+const EMPTY = { image: "", icon: "📌", title: "", schedule: "", note: "", description: "", active: true };
 
 export default function ProgramsTab() {
   const { items, setItems, loading, loadError, reload } = useAdminList<Program>("/api/admin/programs", "programs");
@@ -18,7 +19,7 @@ export default function ProgramsTab() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const { busy, status, setStatus, run } = useAction();
 
-  const dirty = editingId !== null || form.title !== "" || form.description !== "";
+  const dirty = form.image !== "" || editingId !== null || form.title !== "" || form.description !== "";
   useDirty("programs", dirty);
   const reset = () => { setForm(EMPTY); setEditingId(null); };
 
@@ -74,6 +75,7 @@ export default function ProgramsTab() {
           <Field label="When (optional)" htmlFor="pg-sched">
             <input id="pg-sched" type="text" value={form.schedule} onChange={(e) => setForm({ ...form, schedule: e.target.value })} maxLength={200} style={inputStyle} placeholder="e.g. Sundays 11 AM – 1 PM" />
           </Field>
+          <Field label="Program photo"><ImageUpload value={form.image} onChange={image=>setForm({...form,image})}/></Field>
           <Field label="Description" htmlFor="pg-desc">
             <textarea id="pg-desc" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} required rows={3} maxLength={2000} style={{ ...inputStyle, resize: "vertical" }} placeholder="Who it's for and what happens" />
           </Field>
@@ -100,7 +102,7 @@ export default function ProgramsTab() {
                 <RowActions
                   onUp={i > 0 ? () => move(i, -1) : undefined}
                   onDown={i < items.length - 1 ? () => move(i, 1) : undefined}
-                  onEdit={() => { setEditingId(p.id); setForm({ icon: p.icon, title: p.title, schedule: p.schedule, note: p.note, description: p.description, active: p.active }); setStatus(null); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+                  onEdit={() => { setEditingId(p.id); setForm({ image: p.image || "", icon: p.icon, title: p.title, schedule: p.schedule, note: p.note, description: p.description, active: p.active }); setStatus(null); window.scrollTo({ top: 0, behavior: "smooth" }); }}
                   onDelete={() => remove(p)}
                   extra={
                     <button type="button" onClick={() => toggle(p)} style={{ minHeight: 34, padding: "5px 10px", borderRadius: 6, fontSize: 13, fontWeight: 600, border: `1px solid ${FWB.border}`, background: "#fff", color: FWB.textMuted, cursor: "pointer" }}>

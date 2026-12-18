@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import type { MediaAsset } from "@/lib/media";
 import { ImagePlus, Loader2 } from "lucide-react";
 import { FWB } from "../ui-primitives";
 
@@ -9,6 +10,18 @@ export default function ImageUpload({ value, onChange }: { value: string; onChan
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
+  const [library, setLibrary] = useState<MediaAsset[] | null>(null);
+  const [loadingLibrary, setLoadingLibrary] = useState(false);
+  const selectFromLibrary = async () => {
+    if (library !== null) {setLibrary(null); return;}
+    setLoadingLibrary(true); setError("");
+    try {
+      const res = await fetch("/api/admin/media", {cache: "no-store"});
+      if (!res.ok) throw new Error("Could not load the media library.");
+      setLibrary((await res.json()).assets ?? []);
+    } catch(e) {setError(e instanceof Error ? e.message : "Could not load the media library.");}
+    finally {setLoadingLibrary(false);}
+  };
 
   const upload = async (file: File) => {
     setError("");
@@ -56,6 +69,8 @@ export default function ImageUpload({ value, onChange }: { value: string; onChan
           <span style={{ fontWeight: 400, fontSize: 12.5, color: FWB.textMuted }}>JPG, PNG or WebP, up to 5 MB</span>
         </button>
       )}
+      <button type="button" style={{...btn,marginTop:8}} onClick={selectFromLibrary} disabled={loadingLibrary}>{loadingLibrary?"Loading…":library===null?"Choose from library":"Close library"}</button>
+      {library!==null&&<div className="media-library-grid" style={{marginTop:10,maxHeight:330,overflowY:"auto"}}>{library.map(a=><button type="button" className="media-thumb" key={a.url} onClick={()=>{onChange(a.url);setLibrary(null);}} aria-label={"Select "+a.name}><img src={a.url} alt="" loading="lazy"/><span>{a.name==="logo.png"?"Default logo":a.name.slice(0,12)+"…"}</span></button>)}</div>}
       {error && <div role="alert" style={{ marginTop: 8, fontSize: 13.5, color: "#b71c1c" }}>⚠ {error}</div>}
     </div>
   );
