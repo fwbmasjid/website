@@ -78,7 +78,7 @@ function subscriptionRow(s:Obj,updated:number):Subscription|null {
   return {id:s.id,status:String(s.status||"unknown"),amount:cents(line?.price?.unit_amount)*Math.max(1,cents(line?.quantity)||1),currency:String(s.currency||line?.price?.currency||"usd"),cancelAtPeriodEnd:!!s.cancel_at_period_end,updated};
 }
 function subscriptionId(i:Obj){return idOf(i.parent?.subscription_details?.subscription)||idOf(i.subscription);}
-async function invoiceDonation(i:Obj,api:StripeClient|null,updated:number):Promise<Donation|null>{
+async function invoiceDonation(i:Obj,api:StripeClient|null,updated:number,eventType=""):Promise<Donation|null>{
   const sub=subscriptionId(i);
   if(!sub||!validResourceId(i.id,"in_")||!isLiveResource(i))return null;
   if(!(await knownSubscription(sub,api)))return null;
@@ -90,7 +90,7 @@ async function invoiceDonation(i:Obj,api:StripeClient|null,updated:number):Promi
     ids=payments.data.filter(p=>p.status==="paid"&&p.payment?.type==="payment_intent").map(p=>idOf(p.payment?.payment_intent)).filter((v):v is string=>!!v);
   }
   // No automatic inference of cash received from a manually marked paid invoice.
-  const status=paid&&cents(i.amount_paid)>0&&ids.length>0?"paid":paid?"pending":i.status==="void"?"expired":"failed";
+  const status=paid&&cents(i.amount_paid)>0&&ids.length>0?"paid":paid?"pending":i.status==="void"?"expired":eventType==="invoice.payment_failed"||i.status==="uncollectible"?"failed":"pending";
   return {id:i.id,kind:"monthly",amount:paid?cents(i.amount_paid):cents(i.amount_due),currency:String(i.currency||"usd"),status,time:cents(i.status_transitions?.paid_at)||cents(i.created),subscription:sub,paymentIntents:ids,donor:maskEmail(i.customer_email),source:i.parent?.subscription_details?.metadata?.source===SOURCE?"embedded":"hosted",updated};
 }
 async function chargeRisk(charge:Obj,updated:number):Promise<Risk|null>{
@@ -137,7 +137,7 @@ export async function ingestEvent(event:{id:string;type:string;created:number;da
       const row=subscriptionRow(obj,updated);if(row)batch.subscriptions.push(row);
     }
   } else if(event.type.startsWith("invoice.")){
-    const row=await invoiceDonation(obj,api,updated);if(row)batch.donations.push(row);
+    const row=await invoiceDonation(obj,api,updated,event.type);if(row)batch.donations.push(row);
   } else if(event.type==="charge.refunded"||event.type.startsWith("charge.dispute.")||event.type==="radar.early_fraud_warning.created"){
     let intent=idOf(obj.payment_intent),charge=event.type==="charge.refunded"?obj:null;
     const chargeId=event.type==="charge.refunded"?obj.id:idOf(obj.charge);
