@@ -1,4 +1,7 @@
 import { NextRequest } from "next/server";
+import { reservationMessage, staffEmail } from "@/lib/email-content";
+import { sendTransactionalEmail, transactionalEmailReady } from "@/lib/transactional-email";
+import { store } from "@/lib/store";
 import { rateLimit } from "@/lib/rate-limit";
 import { validDate, validSpots } from "@/lib/ramadan";
 import { getIftarAvailability, reserveIftar } from "@/lib/ramadan-storage";
@@ -25,7 +28,18 @@ export async function POST(req: NextRequest) {
 
   try {
     const result = await reserveIftar({ id: body.id, date: dates[0], spots: body.spots, name, contact }, dates);
-    if (result === "ok") return Response.json({ success: true }, { status: 201 });
+    if (result === "ok" || result === "already-booked") {
+      // Confirmation never depends on delivery of a staff notification.
+      if (result === "ok" && transactionalEmailReady()) {
+        try {
+          const settings = await store.getSettings(true);
+          await sendTransactionalEmail(reservationMessage(dates, body.spots, staffEmail(settings.email)), "iftar/" + body.id);
+        } catch {
+          console.warn("[ramadan] staff notification unavailable");
+        }
+      }
+      return Response.json({ success: true }, { status: 201 });
+    }
     return Response.json({
       error: result === "full" ? "There are fewer spots available now. Please choose again."
         : "This request can no longer be booked. Please choose an available date.",

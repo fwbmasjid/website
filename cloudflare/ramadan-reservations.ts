@@ -54,7 +54,7 @@ export class RamadanReservations extends DurableObject {
       if (existing.some(item => item !== undefined)) {
         return existing.every((item, index) => item && item.date === reservations[index].date &&
           item.spots === booking.spots && item.name === booking.name && item.contact === booking.contact)
-          ? "ok" : "conflict";
+          ? "already-booked" : "conflict";
       }
       const { schedule } = state;
       if (!schedule?.open || dates.some(date => date < today || !iftarDates(schedule).includes(date))) return "closed";
