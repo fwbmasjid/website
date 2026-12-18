@@ -111,7 +111,7 @@ export default function EventsTab() {
           extra={
             <>
               {!isPastEvent(ev, today) && (
-                <button type="button" onClick={() => toggleFeatured(ev)} style={{ minHeight: 34, padding: "5px 10px", borderRadius: 6, fontSize: 13, fontWeight: 600, border: `1px solid ${FWB.border}`, background: "#fff", color: ev.featured ? "#8a5a00" : FWB.textMuted, cursor: "pointer" }}>
+                <button type="button" onClick={() => toggleFeatured(ev)} style={{ minHeight: 34, padding: "5px 10px", borderRadius: 0, fontSize: 13, fontWeight: 600, border: `1px solid ${FWB.border}`, background: "#fff", color: ev.featured ? "#8a5a00" : FWB.textMuted, cursor: "pointer" }}>
                   {ev.featured ? "★ Featured" : "☆ Feature"}
                 </button>
               )}

@@ -105,7 +105,7 @@ export default function ProgramsTab() {
                   onEdit={() => { setEditingId(p.id); setForm({ image: p.image || "", icon: p.icon, title: p.title, schedule: p.schedule, note: p.note, description: p.description, active: p.active }); setStatus(null); window.scrollTo({ top: 0, behavior: "smooth" }); }}
                   onDelete={() => remove(p)}
                   extra={
-                    <button type="button" onClick={() => toggle(p)} style={{ minHeight: 34, padding: "5px 10px", borderRadius: 6, fontSize: 13, fontWeight: 600, border: `1px solid ${FWB.border}`, background: "#fff", color: FWB.textMuted, cursor: "pointer" }}>
+                    <button type="button" onClick={() => toggle(p)} style={{ minHeight: 34, padding: "5px 10px", borderRadius: 0, fontSize: 13, fontWeight: 600, border: `1px solid ${FWB.border}`, background: "#fff", color: FWB.textMuted, cursor: "pointer" }}>
                       {p.active ? "Hide" : "Show"}
                     </button>
                   }

@@ -5,7 +5,7 @@ import type { DurableObjectNamespace } from "@cloudflare/workers-types";
 import type { DonationLedger } from "../../cloudflare/donation-ledger";
 import { FWB_STRIPE_ACCOUNT, LINKS, DONATION_PRODUCT, SOURCE, isDonationSession, idOf, cents, emptyBatch, type Donation, type LedgerBatch, type Subscription, type Risk } from "./stripe-data";
 
-export const API_VERSION="2026-11-18.endive";
+export const API_VERSION="2026-12-16.endive";
 type Obj = Record<string, any>; // Stripe versioned resource; deliberately narrow at ingestion.
 type List = {data:Obj[];has_more:boolean};
 const safeHeader = {"Cache-Control":"private, no-store"};
@@ -150,7 +150,8 @@ export async function ingestEvent(event:{id:string;type:string;created:number;da
       if(event.type==="radar.early_fraud_warning.created")batch.risks.push({id:obj.id,intent,refunded:0,disputed:0,warning:true,updated});
     }
   }
-  return ledger().record(event.id,event.type,updated,batch);
+  const probeSession=event.type==="checkout.session.expired"&&obj.metadata?.source==="fwb-webhook-diagnostic"&&obj.status==="expired"&&obj.payment_status==="unpaid"&&isLiveResource(obj)&&isSessionId(obj.id)?obj.id:undefined;
+  return ledger().record(event.id,event.type,updated,batch,probeSession);
 }
 export async function reconcilePage(phase:"sessions"|"invoices",cursor:string|null){
   const api=stripeClient(); await api.assertAccount();
@@ -211,4 +212,32 @@ export async function createCheckout(input:{frequency:"once"|"monthly";amount:nu
   const session=await api.request("/checkout/sessions",params,"POST","fwb-donation-"+input.requestId);
   if(!isSessionId(session.id)||!isLiveResource(session)||typeof session.client_secret!=="string")throw new Error("Stripe session invalid");
   return {clientSecret:session.client_secret};
+}
+
+// A production transport check with no payment details, customer or confirmation.
+// The session secret/URL is never returned; the unpayable expired session is
+// identified separately from giving so it cannot affect the donation ledger.
+export async function runWebhookProbe(){
+  const api=stripeClient(),cfg=stripeConfig();
+  if(!cfg.webhookReady)throw new Error("Webhook not configured");
+  await api.assertAccount();
+  const params:Record<string,string>={
+    mode:"payment",ui_mode:"embedded_page",
+    return_url:"https://fwbmasjid.org/donate/complete?session_id={CHECKOUT_SESSION_ID}",
+    redirect_on_completion:"always",submit_type:"donate",
+    integration_identifier:"fwb-webhook-probe-pkjvnqym",
+    "metadata[source]":"fwb-webhook-diagnostic",
+    "adaptive_pricing[enabled]":"false","automatic_tax[enabled]":"false",
+    "line_items[0][quantity]":"1","line_items[0][price_data][currency]":"usd",
+    "line_items[0][price_data][unit_amount]":"100",
+    expires_at:String(nowSeconds()+31*60)
+  };
+  if(cfg.live)params["line_items[0][price_data][product]"]=DONATION_PRODUCT;
+  else params["line_items[0][price_data][product_data][name]"]="FWB diagnostic (never payable)";
+  const session=await api.request("/checkout/sessions",params,"POST","fwb-probe-"+crypto.randomUUID());
+  if(!isSessionId(session.id)||!isLiveResource(session)||session.status!=="open"||session.payment_status!=="unpaid")throw new Error("Unexpected diagnostic session");
+  await ledger().registerProbe(session.id,Date.now());
+  const expired=await api.request("/checkout/sessions/"+ref(session.id)+"/expire",{},"POST","fwb-expire-"+session.id);
+  if(expired.status!=="expired"||expired.payment_status!=="unpaid")throw new Error("Diagnostic session not expired");
+  return {session:session.id,expired:true};
 }

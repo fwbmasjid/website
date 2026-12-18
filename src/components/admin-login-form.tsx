@@ -47,14 +47,14 @@ export default function AdminLoginForm() {
     width: "100%",
     padding: "10px 14px",
     border: `1px solid ${FWB.border}`,
-    borderRadius: 4,
+    borderRadius: 0,
     fontSize: 14,
     fontFamily: "Arial,Helvetica,sans-serif",
     outline: "none",
   };
 
   return (
-    <div style={{ background: "#fff", border: `1px solid ${FWB.border}`, borderRadius: 8, padding: "40px 36px" }}>
+    <div style={{ background: "#fff", border: `1px solid ${FWB.border}`, borderRadius: 0, padding: "40px 36px" }}>
       <div style={{ textAlign: "center", marginBottom: 28 }}>
         <img src="/uploads/logo.png" alt="FWB" style={{ height: 48, marginBottom: 16, marginLeft: "auto", marginRight: "auto" }} />
         <h1 style={{ fontFamily: "Georgia,serif", fontSize: 26, fontWeight: 600 }}>Admin Login</h1>

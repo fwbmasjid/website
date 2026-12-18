@@ -79,7 +79,7 @@ export default function RamadanTab() {
   }
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-7">
+    <section className="rounded-none border border-slate-200 bg-white p-5 sm:p-7">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-2xl font-semibold">Ramadan schedule and sponsorship</h2>
         <Link className="underline" href="/ramadan">View public signup</Link>
@@ -107,18 +107,18 @@ export default function RamadanTab() {
           <div className="grid gap-3 sm:col-span-3">
             <h3 className="text-lg font-semibold">Public Taraweeh roster</h3>
             {taraweeh.map((entry, index) => (
-              <div key={index} className="grid gap-2 rounded border border-slate-200 p-3 sm:grid-cols-2">
-                <label>Date<input className="block w-full rounded border p-2" type="date" required value={entry.date}
+              <div key={index} className="grid gap-2 rounded-none border border-slate-200 p-3 sm:grid-cols-2">
+                <label>Date<input className="block w-full rounded-none border p-2" type="date" required value={entry.date}
                   onChange={event => setSchedule({ ...schedule, taraweeh: taraweeh.map((row, i) => i === index ? { ...row, date: event.target.value } : row) })} /></label>
-                <label>Start time<input className="block w-full rounded border p-2" type="time" required value={entry.time}
+                <label>Start time<input className="block w-full rounded-none border p-2" type="time" required value={entry.time}
                   onChange={event => setSchedule({ ...schedule, taraweeh: taraweeh.map((row, i) => i === index ? { ...row, time: event.target.value } : row) })} /></label>
-                <label>Reciter(s)<input className="block w-full rounded border p-2" required maxLength={100} value={entry.reciter}
+                <label>Reciter(s)<input className="block w-full rounded-none border p-2" required maxLength={100} value={entry.reciter}
                   onChange={event => setSchedule({ ...schedule, taraweeh: taraweeh.map((row, i) => i === index ? { ...row, reciter: event.target.value } : row) })} /></label>
-                <button type="button" className="self-end rounded border border-red-300 px-3 py-2 text-red-800"
+                <button type="button" className="self-end rounded-none border border-red-300 px-3 py-2 text-red-800"
                   onClick={() => setSchedule({ ...schedule, taraweeh: taraweeh.filter((_, i) => i !== index) })}>Remove evening</button>
               </div>
             ))}
-            <button type="button" disabled={taraweeh.length >= 30} className="justify-self-start rounded border px-3 py-2"
+            <button type="button" disabled={taraweeh.length >= 30} className="justify-self-start rounded-none border px-3 py-2"
               onClick={() => setSchedule({ ...schedule, taraweeh: [...taraweeh, { date: "", time: "", reciter: "" }] })}>Add Taraweeh evening</button>
           </div>
           <button className="rounded bg-teal-900 px-4 py-2 text-white disabled:opacity-60" type="submit">Save schedule</button>
@@ -142,7 +142,7 @@ export default function RamadanTab() {
         </label>
       )}
       {cancelTarget && (
-        <section className="my-4 rounded border border-red-300 bg-red-50 p-4" aria-label="Confirm cancellation">
+        <section className="my-4 rounded-none border border-red-300 bg-red-50 p-4" aria-label="Confirm cancellation">
           <p className="font-semibold">{cancelTarget.name} · {formatIftarDate(cancelTarget.date)}</p>
           <p className="mt-1 text-sm">Cancellation makes the reserved spots available again.</p>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -172,7 +172,7 @@ export default function RamadanTab() {
                   ? <a className="underline" href={`tel:${booking.contact.replace(/[^+0-9]/g, "")}`}>{booking.contact}</a>
                   : booking.contact}</td>
                 <td className="pr-3">{booking.spots}</td>
-                <td><button type="button" className="my-1 min-h-11 rounded border border-red-300 px-3 text-red-800 hover:bg-red-50" disabled={busy}
+                <td><button type="button" className="my-1 min-h-11 rounded-none border border-red-300 px-3 text-red-800 hover:bg-red-50" disabled={busy}
                   aria-label={`Cancel reservation for ${booking.name} on ${formatIftarDate(booking.date)}`}
                   onClick={() => setCancelTarget(booking)}>Cancel reservation</button></td>
               </tr>

@@ -1,13 +1,13 @@
 "use client";
 import { useCallback,useEffect,useState } from "react";
-import { HeartHandshake, RefreshCw, ExternalLink } from "lucide-react";
+import { HeartHandshake, RefreshCw, ExternalLink, RadioTower } from "lucide-react";
 import { api, Button, panelStyle, TabHeader } from "./ui";
 import type { Donation,Subscription } from "@/lib/stripe-data";
-type Data={totals:{currency:string;paid:number;count:number;monthly:number}[];donations:(Donation&{refunded:number;disputed:boolean;warning:boolean})[];subscriptions:Subscription[];subscriptionCount:number;lastEvent:{type:string;received:number}|null;eventCount:number;lastSync:number|null;hasMore:boolean;config:{live:boolean;apiReady:boolean;webhookReady:boolean;embeddedReady:boolean}};
+type Data={totals:{currency:string;paid:number;count:number;monthly:number}[];donations:(Donation&{refunded:number;disputed:boolean;warning:boolean})[];subscriptions:Subscription[];subscriptionCount:number;lastEvent:{type:string;received:number}|null;eventCount:number;lastSync:number|null;lastProbe:{session:string;created:number;received:number|null;event_id:string|null}|null;hasMore:boolean;config:{live:boolean;apiReady:boolean;webhookReady:boolean;embeddedReady:boolean}};
 const money=(amount:number,currency="usd")=>new Intl.NumberFormat("en-US",{style:"currency",currency:currency.toUpperCase()}).format(amount/100);
 const date=(v:number)=>v?new Date(v).toLocaleString("en-US",{timeZone:"America/Chicago",dateStyle:"medium",timeStyle:"short"})+" CT":"—";
 export default function DonationsTab(){
- const [data,setData]=useState<Data|null>(null),[offset,setOffset]=useState(0),[err,setErr]=useState(""),[sync,setSync]=useState(false),[message,setMessage]=useState("");
+ const [data,setData]=useState<Data|null>(null),[offset,setOffset]=useState(0),[err,setErr]=useState(""),[sync,setSync]=useState(false),[testing,setTesting]=useState(false),[message,setMessage]=useState("");
  const load=useCallback(async()=>{try{setData(await api<Data>(`/api/admin/donations?offset=${offset}`));setErr("");}catch(e){setErr(e instanceof Error?e.message:"Unable to load donations.");}},[offset]);
  useEffect(()=>{void load();},[load]);
  async function reconcile(){
@@ -22,6 +22,21 @@ export default function DonationsTab(){
     setMessage(`Reconciliation complete. ${matched} matching records checked.`);await load();
   }catch(e){setErr(e instanceof Error?e.message:"Reconciliation interrupted. Retrying is safe.");}finally{setSync(false);}
  }
+ async function testWebhook(){
+  setTesting(true);setErr("");setMessage("Creating and expiring an unpaid diagnostic session…");
+  try{
+    const result=await api<{session:string;expired:boolean}>("/api/admin/donations","POST",{action:"test-webhook"});
+    if(!result.expired)throw new Error("Diagnostic session was not expired.");
+    setMessage("Stripe expired the diagnostic session. Waiting for signed delivery…");
+    for(let i=0;i<12;i++){
+      const fresh=await api<Data>(`/api/admin/donations?offset=${offset}`);setData(fresh);
+      if(fresh.lastProbe?.session===result.session&&fresh.lastProbe.received){setMessage("Webhook verified: Stripe delivered a signed checkout.session.expired event. No funds were collected.");return;}
+      await new Promise(resolve=>setTimeout(resolve,2500));
+    }
+    setMessage("Diagnostic session expired without a payment. Signed delivery is still pending; refresh to check again.");
+  }catch(e){setErr(e instanceof Error?e.message:"Webhook diagnostic interrupted.");}
+  finally{setTesting(false);}
+ }
  const t=data?.totals.find(t=>t.currency==="usd");
  return <div className="donations-admin">
   <TabHeader icon={<HeartHandshake className="h-6 w-6"/>} title="Donations" description="Review verified online giving, recurring subscriptions and payment activity." siteHref="/donate"/>
@@ -29,8 +44,9 @@ export default function DonationsTab(){
   {!data&&!err&&<p>Loading donations…</p>}
   {data&&<>
    <div style={panelStyle}>
-    <div className="donation-admin-status"><div><strong>{data.config.live?"Live mode":"Isolated test mode"}</strong><p className="small">Stripe API: {data.config.apiReady?"configured":"not configured"} · signing secret: {data.config.webhookReady?"configured":"not configured"} · embedded checkout: {data.config.embeddedReady?"enabled":"standby"}</p><p className="small">{data.lastEvent?`Last verified webhook: ${date(data.lastEvent.received)} (${data.lastEvent.type})`:"No verified webhook delivery yet."}</p><p className="small">Last reconciliation: {data.lastSync?date(data.lastSync):"Not yet run"}</p></div><a className="quiet-link" href="https://dashboard.stripe.com/acct_1QZzbMG6hl9s2xxo/payments" target="_blank" rel="noopener noreferrer">Stripe Dashboard <ExternalLink size={14} style={{display:"inline"}}/></a></div>
-    <div className="donation-admin-actions"><Button onClick={load} variant="secondary" disabled={sync}><RefreshCw size={16}/> Refresh</Button><Button onClick={reconcile} disabled={!data.config.apiReady||sync} busy={sync}>Reconcile Stripe history</Button></div>
+    <div className="donation-admin-status"><div><strong>{data.config.live?"Live mode":"Isolated test mode"}</strong><p className="small">Stripe API: {data.config.apiReady?"configured":"not configured"} · signing secret: {data.config.webhookReady?"configured":"not configured"} · embedded checkout: {data.config.embeddedReady?"enabled":"standby"}</p><p className="small">{data.lastEvent?`Last verified webhook: ${date(data.lastEvent.received)} (${data.lastEvent.type})`:"No verified webhook delivery yet."}</p><p className="small">Last reconciliation: {data.lastSync?date(data.lastSync):"Not yet run"}</p>{data.lastProbe&&<p className="small">Last diagnostic: {data.lastProbe.received?<strong>Signed delivery verified {date(data.lastProbe.received)}</strong>:<>Pending — started {date(data.lastProbe.created)}</>}</p>}</div><a className="quiet-link" href="https://dashboard.stripe.com/acct_1QZzbMG6hl9s2xxo/payments" target="_blank" rel="noopener noreferrer">Stripe Dashboard <ExternalLink size={14} style={{display:"inline"}}/></a></div>
+    <div className="donation-admin-actions"><Button onClick={load} variant="secondary" disabled={sync||testing}><RefreshCw size={16}/> Refresh</Button><Button onClick={reconcile} disabled={!data.config.apiReady||sync||testing} busy={sync}>Reconcile Stripe history</Button><Button variant="secondary" onClick={testWebhook} disabled={!data.config.apiReady||!data.config.webhookReady||sync||testing} busy={testing}><RadioTower size={16}/> Test webhook</Button></div>
+    <p className="small">The webhook diagnostic expires an unpaid Stripe session and checks for its signed event. It does not charge a card or add a donation.</p>
     {message&&<p role="status" className="small">{message}</p>}
     {!data.config.apiReady&&<p className="preview-notice">Configure the restricted Stripe API key and webhook signing secret in Cloudflare to activate synchronization. Hosted donation links remain available.</p>}
    </div>

@@ -154,7 +154,7 @@ function LinksSection() {
             {categories.length > 0 && (
               <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 8 }}>
                 {categories.map(([c, icon]) => (
-                  <button key={c} type="button" onClick={() => pickCategory(c)} style={{ fontSize: 12.5, padding: "4px 10px", borderRadius: 20, border: `1px solid ${form.category === c ? FWB.primary : FWB.border}`, background: form.category === c ? "#e5f0f3" : "#fff", color: FWB.text, cursor: "pointer" }}>
+                  <button key={c} type="button" onClick={() => pickCategory(c)} style={{ fontSize: 12.5, padding: "4px 10px", borderRadius: 0, border: `1px solid ${form.category === c ? FWB.primary : FWB.border}`, background: form.category === c ? "#e5f0f3" : "#fff", color: FWB.text, cursor: "pointer" }}>
                     {icon} {c}
                   </button>
                 ))}

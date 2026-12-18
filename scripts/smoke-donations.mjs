@@ -19,6 +19,13 @@ assert.equal(login.status,200);const cookie=login.headers.get("set-cookie").spli
 const dashboard=async()=>{const r=await request("/api/admin/donations",{headers:{cookie}});assert.equal(r.status,200);assert.match(r.headers.get("cache-control"),/no-store/);return r.json();};
 assert.equal((await request("/api/admin/donations")).status,401);
 assert.equal((await post("/api/admin/donations",{phase:"sessions"})).status,401);
+assert.equal((await post("/api/admin/donations",{action:"test-webhook"})).status,401);
+assert.equal((await post("/api/admin/donations",{action:"test-webhook"},{cookie,origin:"https://evil.invalid"})).status,403);
+assert.equal((await post("/api/admin/donations",{action:"test-webhook"},{cookie,origin:base})).status,503);
+assert.equal((await dashboard()).lastProbe,null);
+await deliver(event("diagnostic","checkout.session.expired",{id:"cs_test_diagnostic",status:"expired",payment_status:"unpaid",mode:"payment",amount_total:100,currency:"usd",metadata:{source:"fwb-webhook-diagnostic"}}));
+assert.equal((await dashboard()).donations.length,0);
+assert.equal((await dashboard()).lastProbe,null);
 const fixture={id:"cs_test_local_qa",mode:"payment",status:"complete",payment_status:"unpaid",payment_link:"plink_1UnuRZG6hl9s2xxo5KgbTH0o",payment_intent:"pi_local_qa",amount_total:5000,currency:"usd",created:Math.floor(Date.now()/1000),customer_details:{email:"local-qa@example.invalid"}};
 const pending=event("pending","checkout.session.completed",fixture);
 await deliver(pending,{invalid:true,status:400});await deliver(pending,{stale:true,status:400});
@@ -52,4 +59,4 @@ assert.equal((await post("/api/donations/session",{frequency:"once",amount:5000,
 const page=await request("/donate");assert.match(page.headers.get("content-security-policy"),/https:\/\/js.stripe.com/);
 assert.ok((await page.text()).includes("https://donate.stripe.com/00wfZhfvHb1lh2lcDyfAc00"));
 assert.equal((await request("/donate/complete")).status,200);
-console.log("PASS: signed webhook, replay rejection, duplicate suppression, async success, late events, unrelated payment exclusion, subscription and invoice, refunds/disputes/fraud, privacy, admin authentication, hosted fallback, CSP.");
+console.log("PASS: diagnostic exclusion, admin probe protections, signed webhook, replay rejection, duplicate suppression, async success, late events, unrelated payment exclusion, subscription and invoice, refunds/disputes/fraud, privacy, admin authentication, hosted fallback, CSP.");

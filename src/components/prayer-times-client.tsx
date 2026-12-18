@@ -101,7 +101,7 @@ export default function PrayerTimesClient({ prayerTimes: initialPrayerTimes, jam
       <ScrollReveal>
         <div style={{
           background: `linear-gradient(135deg,${FWB.primaryDark},${FWB.primary})`,
-          borderRadius: 8, padding: "36px 40px", marginBottom: 36,
+          borderRadius: 0, padding: "36px 40px", marginBottom: 36,
           display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 24,
           position: "relative", overflow: "hidden",
         }}>
@@ -131,15 +131,15 @@ export default function PrayerTimesClient({ prayerTimes: initialPrayerTimes, jam
             const isNext = i === nextIdx;
             return (
               <div key={p.key} style={{
-                textAlign: "center", padding: "24px 16px", borderRadius: 6,
+                textAlign: "center", padding: "24px 16px", borderRadius: 0,
                 background: isCur ? FWB.primary : isNext ? `${FWB.primary}0e` : "#fff",
                 border: `1px solid ${isCur ? FWB.primary : isNext ? FWB.primary + "44" : FWB.border}`,
                 boxShadow: isCur ? "0 6px 24px rgba(27,94,32,.22)" : "var(--shadow-sm)",
                 transform: isCur ? "translateY(-3px) scale(1.03)" : "none",
                 transition: "all .25s", position: "relative",
               }}>
-                {isCur && <div style={{ position: "absolute", top: -10, left: "50%", transform: "translateX(-50%)", background: FWB.gold, color: "#fff", fontSize: 9, fontWeight: 700, padding: "2px 10px", borderRadius: 10, fontFamily: "Arial,Helvetica,sans-serif", letterSpacing: ".06em", whiteSpace: "nowrap" }}>CURRENT</div>}
-                {isNext && !isCur && <div style={{ position: "absolute", top: -10, left: "50%", transform: "translateX(-50%)", background: FWB.bgCard2, color: FWB.primary, fontSize: 9, fontWeight: 700, padding: "2px 8px", borderRadius: 10, border: `1px solid ${FWB.primary}33`, fontFamily: "Arial,Helvetica,sans-serif", whiteSpace: "nowrap" }}>UP NEXT</div>}
+                {isCur && <div style={{ position: "absolute", top: -10, left: "50%", transform: "translateX(-50%)", background: FWB.gold, color: "#fff", fontSize: 9, fontWeight: 700, padding: "2px 10px", borderRadius: 0, fontFamily: "Arial,Helvetica,sans-serif", letterSpacing: ".06em", whiteSpace: "nowrap" }}>CURRENT</div>}
+                {isNext && !isCur && <div style={{ position: "absolute", top: -10, left: "50%", transform: "translateX(-50%)", background: FWB.bgCard2, color: FWB.primary, fontSize: 9, fontWeight: 700, padding: "2px 8px", borderRadius: 0, border: `1px solid ${FWB.primary}33`, fontFamily: "Arial,Helvetica,sans-serif", whiteSpace: "nowrap" }}>UP NEXT</div>}
 
                 <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: isCur ? "rgba(255,255,255,.65)" : FWB.textMuted, marginBottom: 8, fontFamily: "Arial,Helvetica,sans-serif" }}>{p.name}</div>
 
@@ -160,7 +160,7 @@ export default function PrayerTimesClient({ prayerTimes: initialPrayerTimes, jam
 
           {/* Sunrise card */}
           <div style={{
-            textAlign: "center", padding: "24px 16px", borderRadius: 6,
+            textAlign: "center", padding: "24px 16px", borderRadius: 0,
             background: "#fff", border: `1px solid ${FWB.border}`,
             boxShadow: "var(--shadow-sm)",
           }}>
@@ -171,7 +171,7 @@ export default function PrayerTimesClient({ prayerTimes: initialPrayerTimes, jam
 
         {/* Jumuah section */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 24, marginBottom: 48 }}>
-          <div style={{ border: `1px solid ${FWB.gold}44`, borderRadius: 8, padding: 28, background: `${FWB.gold}08` }}>
+          <div style={{ border: `1px solid ${FWB.gold}44`, borderRadius: 0, padding: 28, background: `${FWB.gold}08` }}>
             <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: FWB.gold, fontFamily: "Arial,Helvetica,sans-serif", marginBottom: 8 }}>Every Friday</div>
             <h2 style={{ fontFamily: "Georgia,serif", fontSize: 28, fontWeight: 600, marginBottom: 20 }}>Jumuah Prayer</h2>
             {jumuahItems.map((j) => (
@@ -199,7 +199,7 @@ export default function PrayerTimesClient({ prayerTimes: initialPrayerTimes, jam
             </p>
           </div>
 
-          <div style={{ border: `1px solid ${FWB.border}`, borderRadius: 8, padding: 28, background: "#fff" }}>
+          <div style={{ border: `1px solid ${FWB.border}`, borderRadius: 0, padding: 28, background: "#fff" }}>
             <h3 style={{ fontFamily: "Georgia,serif", fontSize: 22, fontWeight: 600, marginBottom: 14 }}>Notes on Prayer Times</h3>
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               {[
@@ -223,7 +223,7 @@ export default function PrayerTimesClient({ prayerTimes: initialPrayerTimes, jam
 
       {/* Quran verse */}
       <ScrollReveal delay={0.3}>
-        <div style={{ background: FWB.bgCard, border: `1px solid ${FWB.border}`, borderRadius: 8, padding: "32px 36px", textAlign: "center" }}>
+        <div style={{ background: FWB.bgCard, border: `1px solid ${FWB.border}`, borderRadius: 0, padding: "32px 36px", textAlign: "center" }}>
           <div className="arabic-text" style={{ fontSize: "clamp(22px,3vw,30px)", color: FWB.primary, marginBottom: 12, lineHeight: 1.8, direction: "rtl", textAlign: "right" }}>
             إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوقُوتًا
           </div>

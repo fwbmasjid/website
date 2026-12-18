@@ -78,9 +78,9 @@ export default function OverviewTab({ go }: { go: (t: TabKey) => void }) {
         ) : (
           <ul style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             {todo.map((t) => (
-              <li key={t.text} style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center", flexWrap: "wrap", padding: "8px 12px", borderRadius: 6, background: t.tone === "warn" ? "#fff7e6" : FWB.bgCard, fontSize: 14, color: t.tone === "warn" ? "#7a4b00" : FWB.text }}>
+              <li key={t.text} style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center", flexWrap: "wrap", padding: "8px 12px", borderRadius: 0, background: t.tone === "warn" ? "#fff7e6" : FWB.bgCard, fontSize: 14, color: t.tone === "warn" ? "#7a4b00" : FWB.text }}>
                 <span style={{ flex: "1 1 260px" }}>{t.text}</span>
-                <button type="button" onClick={() => go(t.tab)} style={{ fontSize: 13, fontWeight: 600, padding: "5px 10px", borderRadius: 6, border: `1px solid ${FWB.border}`, background: "#fff", color: FWB.primary, cursor: "pointer" }}>Fix →</button>
+                <button type="button" onClick={() => go(t.tab)} style={{ fontSize: 13, fontWeight: 600, padding: "5px 10px", borderRadius: 0, border: `1px solid ${FWB.border}`, background: "#fff", color: FWB.primary, cursor: "pointer" }}>Fix →</button>
               </li>
             ))}
           </ul>

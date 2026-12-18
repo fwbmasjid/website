@@ -9,7 +9,7 @@ export const inputStyle: React.CSSProperties = {
   width: "100%",
   padding: "10px 12px",
   border: `1px solid ${FWB.border}`,
-  borderRadius: 6,
+  borderRadius: 0,
   fontSize: 15,
   fontFamily: "Arial,Helvetica,sans-serif",
   background: "#fff",
@@ -32,7 +32,7 @@ export const hintStyle: React.CSSProperties = { fontSize: 12.5, color: FWB.textM
 export const panelStyle: React.CSSProperties = {
   background: "#fff",
   border: `1px solid ${FWB.border}`,
-  borderRadius: 10,
+  borderRadius: 0,
   padding: "24px clamp(16px, 4vw, 28px)",
   display: "flex",
   flexDirection: "column",
@@ -132,7 +132,7 @@ export function StatusNote({ status, onClose }: { status: Status; onClose?: () =
         lineHeight: 1.5,
         fontFamily: "Arial,Helvetica,sans-serif",
         padding: "10px 14px",
-        borderRadius: 6,
+        borderRadius: 0,
         color: ok ? "#1b5e20" : "#b71c1c",
         background: ok ? "#edf7ee" : "#fdf1f1",
         border: `1px solid ${ok ? "#c8e6c9" : "#f5c6c6"}`,
@@ -247,7 +247,7 @@ export function TabHeader({ icon, title, description, siteHref, siteLabel }: {
         <p style={{ fontSize: 14, color: FWB.textMuted, marginTop: 4, lineHeight: 1.6, maxWidth: 680 }}>{description}</p>
       </div>
       {siteHref && (
-        <a href={siteHref} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 13.5, fontWeight: 600, color: FWB.primary, textDecoration: "none", border: `1px solid ${FWB.border}`, borderRadius: 6, padding: "8px 12px", background: "#fff", whiteSpace: "nowrap" }}>
+        <a href={siteHref} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 13.5, fontWeight: 600, color: FWB.primary, textDecoration: "none", border: `1px solid ${FWB.border}`, borderRadius: 0, padding: "8px 12px", background: "#fff", whiteSpace: "nowrap" }}>
           {siteLabel || "View on website"} <ExternalLink className="h-4 w-4" />
         </a>
       )}
@@ -304,7 +304,7 @@ export function Button({ children, onClick, type = "button", variant = "primary"
         gap: 7,
         minHeight: 42,
         padding: "9px 18px",
-        borderRadius: 6,
+        borderRadius: 0,
         fontSize: 14,
         fontWeight: 600,
         fontFamily: "Arial,Helvetica,sans-serif",
@@ -327,7 +327,7 @@ const smallBtn: React.CSSProperties = {
   gap: 5,
   minHeight: 34,
   padding: "5px 10px",
-  borderRadius: 6,
+  borderRadius: 0,
   fontSize: 13,
   fontWeight: 600,
   fontFamily: "Arial,Helvetica,sans-serif",
@@ -382,7 +382,7 @@ export function SmallLinkButton({ href, children }: { href: string; children: Re
 
 export function ItemCard({ children, actions, dim }: { children: React.ReactNode; actions: React.ReactNode; dim?: boolean }) {
   return (
-    <div style={{ background: "#fff", border: `1px solid ${FWB.border}`, borderRadius: 8, padding: "14px 16px", opacity: dim ? 0.65 : 1 }}>
+    <div style={{ background: "#fff", border: `1px solid ${FWB.border}`, borderRadius: 0, padding: "14px 16px", opacity: dim ? 0.65 : 1 }}>
       <div style={{ minWidth: 0, overflowWrap: "anywhere" }}>{children}</div>
       <div style={{ marginTop: 12, paddingTop: 10, borderTop: `1px solid ${FWB.border}` }}>{actions}</div>
     </div>
@@ -398,14 +398,14 @@ export function Badge({ children, tone = "neutral" }: { children: React.ReactNod
     blue: { bg: "#e5f0f3", fg: FWB.primary },
   }[tone];
   return (
-    <span style={{ display: "inline-block", fontSize: 11.5, fontWeight: 700, fontFamily: "Arial,Helvetica,sans-serif", padding: "2px 8px", borderRadius: 20, background: tones.bg, color: tones.fg, marginRight: 6, verticalAlign: "middle", whiteSpace: "nowrap" }}>
+    <span style={{ display: "inline-block", fontSize: 11.5, fontWeight: 700, fontFamily: "Arial,Helvetica,sans-serif", padding: "2px 8px", borderRadius: 0, background: tones.bg, color: tones.fg, marginRight: 6, verticalAlign: "middle", whiteSpace: "nowrap" }}>
       {children}
     </span>
   );
 }
 
 export function EmptyState({ loading, error, onRetry, children }: { loading: boolean; error: string; onRetry: () => void; children: React.ReactNode }) {
-  const box: React.CSSProperties = { padding: 24, textAlign: "center", color: FWB.textMuted, border: `1px dashed ${FWB.border}`, borderRadius: 8, fontSize: 14, fontFamily: "Arial,Helvetica,sans-serif" };
+  const box: React.CSSProperties = { padding: 24, textAlign: "center", color: FWB.textMuted, border: `1px dashed ${FWB.border}`, borderRadius: 0, fontSize: 14, fontFamily: "Arial,Helvetica,sans-serif" };
   if (loading) return <div style={box}><Loader2 className="h-5 w-5 animate-spin" style={{ margin: "0 auto 6px" }} />Loading…</div>;
   if (error) {
     return (

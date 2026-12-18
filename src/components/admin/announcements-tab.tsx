@@ -112,7 +112,7 @@ export default function AnnouncementsTab() {
                 ["normal", "Normal", "Standard banner"],
                 ["urgent", "Urgent", "Shown in red"],
               ] as const).map(([value, label, hint]) => (
-                <label key={value} style={{ flex: "1 1 140px", display: "flex", gap: 8, alignItems: "flex-start", padding: "10px 12px", border: `1.5px solid ${form.priority === value ? (value === "urgent" ? "#c62828" : FWB.primary) : FWB.border}`, borderRadius: 8, cursor: "pointer", background: "#fff" }}>
+                <label key={value} style={{ flex: "1 1 140px", display: "flex", gap: 8, alignItems: "flex-start", padding: "10px 12px", border: `1.5px solid ${form.priority === value ? (value === "urgent" ? "#c62828" : FWB.primary) : FWB.border}`, borderRadius: 0, cursor: "pointer", background: "#fff" }}>
                   <input type="radio" name="priority" checked={form.priority === value} onChange={() => setForm({ ...form, priority: value })} style={{ accentColor: FWB.primary, marginTop: 3 }} />
                   <span>
                     <span style={{ display: "block", fontWeight: 600, fontSize: 14, color: value === "urgent" ? "#c62828" : FWB.text }}>{label}</span>
@@ -128,7 +128,7 @@ export default function AnnouncementsTab() {
           {(form.title || form.body) && (
             <div>
               <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 6 }}>Preview</div>
-              <div style={{ background: "#eef4f5", border: `1px solid ${FWB.border}`, borderRadius: 6, padding: "10px 12px", fontSize: 14, lineHeight: 1.5, color: form.priority === "urgent" ? "#b71c1c" : FWB.text }}>
+              <div style={{ background: "#eef4f5", border: `1px solid ${FWB.border}`, borderRadius: 0, padding: "10px 12px", fontSize: 14, lineHeight: 1.5, color: form.priority === "urgent" ? "#b71c1c" : FWB.text }}>
                 🔔 <strong>{form.title || "Title"}:</strong> <span style={{ color: form.priority === "urgent" ? "#b71c1c" : FWB.textMuted }}>{form.body}</span>
               </div>
             </div>
@@ -161,7 +161,7 @@ export default function AnnouncementsTab() {
                     onDelete={() => remove(a)}
                     extra={
                       <>
-                        <button type="button" onClick={() => toggle(a)} style={{ minHeight: 34, padding: "5px 10px", borderRadius: 6, fontSize: 13, fontWeight: 600, border: `1px solid ${FWB.border}`, background: "#fff", color: FWB.textMuted, cursor: "pointer" }}>
+                        <button type="button" onClick={() => toggle(a)} style={{ minHeight: 34, padding: "5px 10px", borderRadius: 0, fontSize: 13, fontWeight: 600, border: `1px solid ${FWB.border}`, background: "#fff", color: FWB.textMuted, cursor: "pointer" }}>
                           {a.active === false ? "Show" : "Hide"}
                         </button>
                         <SmallLinkButton href={`/admin/post-designer?announcement=${encodeURIComponent(a.id)}`}><ImageIcon className="h-4 w-4" /> Make post</SmallLinkButton>

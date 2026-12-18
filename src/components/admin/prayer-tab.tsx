@@ -124,7 +124,7 @@ export default function PrayerTab() {
       />
 
       {dst && (
-        <div style={{ marginBottom: 16, padding: "12px 16px", borderRadius: 8, background: "#fff7e6", border: "1px solid #f3d9a4", color: "#7a4b00", fontSize: 14, lineHeight: 1.55 }}>
+        <div style={{ marginBottom: 16, padding: "12px 16px", borderRadius: 0, background: "#fff7e6", border: "1px solid #f3d9a4", color: "#7a4b00", fontSize: 14, lineHeight: 1.55 }}>
           🕐 <strong>Daylight saving time {dst.when === "upcoming" ? "changes" : "changed"} on {dst.date.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric", timeZone: masjid.timezone })}.</strong>{" "}
           Clocks {dst.when === "upcoming" ? "go" : "went"} {dst.forward ? "forward" : "back"} an hour, so adhan times shift too. Review the iqama times below
           {dst.when === "recent" && updated && updated < dst.date ? " — they haven't been updated since the change." : "."}
@@ -147,7 +147,7 @@ export default function PrayerTab() {
             const early = warnings.some((w) => w.startsWith(NAMES[k] + " iqama"));
             const disabled = k === "maghrib" && times.maghribAfterAdhan;
             return (
-              <div key={k} style={{ border: `1px solid ${early ? "#f0c48a" : FWB.border}`, borderRadius: 8, padding: 12, background: early ? "#fffaf0" : FWB.bgCard }}>
+              <div key={k} style={{ border: `1px solid ${early ? "#f0c48a" : FWB.border}`, borderRadius: 0, padding: 12, background: early ? "#fffaf0" : FWB.bgCard }}>
                 <label htmlFor={`iq-${k}`} style={{ ...labelStyle, fontSize: 15 }}>{NAMES[k]}</label>
                 <div style={{ fontSize: 12.5, color: FWB.textMuted, marginBottom: 8 }}>Adhan today: <strong>{fmtTime12(adhan[k])}</strong></div>
                 {disabled ? (
@@ -169,7 +169,7 @@ export default function PrayerTab() {
         </p>
 
         {warnings.length > 0 && (
-          <div style={{ padding: "10px 14px", borderRadius: 6, background: "#fff7e6", border: "1px solid #f3d9a4", color: "#7a4b00", fontSize: 13.5, lineHeight: 1.6 }}>
+          <div style={{ padding: "10px 14px", borderRadius: 0, background: "#fff7e6", border: "1px solid #f3d9a4", color: "#7a4b00", fontSize: 13.5, lineHeight: 1.6 }}>
             <strong>Please double-check:</strong>
             <ul style={{ margin: "4px 0 0 18px", listStyle: "disc" }}>{warnings.map((w) => <li key={w}>{w}</li>)}</ul>
           </div>
@@ -184,11 +184,11 @@ export default function PrayerTab() {
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: 14 }}>
             {times.jummah.map((slot, i) => (
-              <div key={i} style={{ background: FWB.bgCard, border: `1px solid ${FWB.border}`, borderRadius: 8, padding: 14 }}>
+              <div key={i} style={{ background: FWB.bgCard, border: `1px solid ${FWB.border}`, borderRadius: 0, padding: 14 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
                   <span style={{ fontSize: 14, fontWeight: 700, color: FWB.primary }}>{i === 0 ? "1st" : i === 1 ? "2nd" : i === 2 ? "3rd" : "4th"} Jumuah</span>
                   {times.jummah.length > 1 && (
-                    <button type="button" onClick={() => set({ jummah: times.jummah.filter((_, j) => j !== i) })} style={{ fontSize: 13, fontWeight: 600, color: "#c62828", background: "#fff", border: "1px solid #f0c9c9", borderRadius: 6, padding: "4px 10px", cursor: "pointer" }}>Remove</button>
+                    <button type="button" onClick={() => set({ jummah: times.jummah.filter((_, j) => j !== i) })} style={{ fontSize: 13, fontWeight: 600, color: "#c62828", background: "#fff", border: "1px solid #f0c9c9", borderRadius: 0, padding: "4px 10px", cursor: "pointer" }}>Remove</button>
                   )}
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>

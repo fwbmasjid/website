@@ -91,7 +91,7 @@ export default function ImpactTab() {
               <div style={{ display: "flex", gap: 14, alignItems: "flex-start" }}>
                 {item.image && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={item.image} alt="" style={{ width: 72, height: 72, objectFit: "cover", borderRadius: 6, border: `1px solid ${FWB.border}`, flexShrink: 0 }} />
+                  <img src={item.image} alt="" style={{ width: 72, height: 72, objectFit: "cover", borderRadius: 0, border: `1px solid ${FWB.border}`, flexShrink: 0 }} />
                 )}
                 <div style={{ minWidth: 0 }}>
                   <h4 style={{ fontFamily: "Georgia,serif", fontSize: 19, fontWeight: 600, color: FWB.text }}>{item.title}</h4>

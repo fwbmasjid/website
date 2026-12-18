@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 // The admin area has its own simple chrome — no public banners, menu or footer.
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div style={{ minHeight: "100vh", background: "#f4f7f8", fontFamily: "Arial,Helvetica,sans-serif" }}>
+    <div className="admin-shell" style={{ minHeight: "100vh", background: "#f4f7f8", fontFamily: "Arial,Helvetica,sans-serif" }}>
       <header style={{ background: FWB.primaryDark, color: "#fff", position: "sticky", top: 0, zIndex: 40 }}>
         <div style={{ maxWidth: 1100, margin: "0 auto", padding: "10px 16px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
           <Link href="/admin" style={{ display: "flex", alignItems: "center", gap: 10, color: "#fff", textDecoration: "none" }}>

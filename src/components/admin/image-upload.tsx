@@ -51,7 +51,7 @@ export default function ImageUpload({ value, onChange }: { value: string; onChan
       {value ? (
         <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={value} alt="Selected photo" style={{ width: 140, height: 96, objectFit: "cover", borderRadius: 6, border: `1px solid ${FWB.border}` }} />
+          <img src={value} alt="Selected photo" style={{ width: 140, height: 96, objectFit: "cover", borderRadius: 0, border: `1px solid ${FWB.border}` }} />
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             <button type="button" onClick={() => inputRef.current?.click()} disabled={uploading} style={btn}>{uploading ? "Uploading…" : "Replace photo"}</button>
             <button type="button" onClick={() => onChange("")} disabled={uploading} style={{ ...btn, color: "#c62828", borderColor: "#f0c9c9" }}>Remove</button>
@@ -62,7 +62,7 @@ export default function ImageUpload({ value, onChange }: { value: string; onChan
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={uploading}
-          style={{ width: "100%", padding: "22px 16px", border: `1.5px dashed ${FWB.border}`, borderRadius: 8, background: FWB.bgCard, color: FWB.primary, cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", gap: 6, fontSize: 14, fontWeight: 600, fontFamily: "Arial,Helvetica,sans-serif" }}
+          style={{ width: "100%", padding: "22px 16px", border: `1.5px dashed ${FWB.border}`, borderRadius: 0, background: FWB.bgCard, color: FWB.primary, cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", gap: 6, fontSize: 14, fontWeight: 600, fontFamily: "Arial,Helvetica,sans-serif" }}
         >
           {uploading ? <Loader2 className="h-6 w-6 animate-spin" /> : <ImagePlus className="h-6 w-6" />}
           {uploading ? "Uploading…" : "Add a photo"}
@@ -76,4 +76,4 @@ export default function ImageUpload({ value, onChange }: { value: string; onChan
   );
 }
 
-const btn: React.CSSProperties = { minHeight: 36, padding: "6px 12px", borderRadius: 6, fontSize: 13, fontWeight: 600, border: `1px solid ${FWB.border}`, background: "#fff", color: FWB.primary, cursor: "pointer" };
+const btn: React.CSSProperties = { minHeight: 36, padding: "6px 12px", borderRadius: 0, fontSize: 13, fontWeight: 600, border: `1px solid ${FWB.border}`, background: "#fff", color: FWB.primary, cursor: "pointer" };

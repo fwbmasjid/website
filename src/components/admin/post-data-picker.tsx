@@ -64,8 +64,8 @@ export default function PostDataPicker({ template, onPick }: { template: string;
     }
   };
 
-  const box: React.CSSProperties = { background: "#fff", border: `1px solid ${FWB.border}`, borderRadius: 6, padding: 12, display: "flex", flexDirection: "column", gap: 8 };
-  const select: React.CSSProperties = { width: "100%", padding: "9px 10px", border: `1px solid ${FWB.border}`, borderRadius: 4, fontSize: 14, background: "#fff" };
+  const box: React.CSSProperties = { background: "#fff", border: `1px solid ${FWB.border}`, borderRadius: 0, padding: 12, display: "flex", flexDirection: "column", gap: 8 };
+  const select: React.CSSProperties = { width: "100%", padding: "9px 10px", border: `1px solid ${FWB.border}`, borderRadius: 0, fontSize: 14, background: "#fff" };
   const label: React.CSSProperties = { fontSize: 12.5, fontWeight: 600, color: FWB.primary };
 
   if (template === "event") {
@@ -96,7 +96,7 @@ export default function PostDataPicker({ template, onPick }: { template: string;
     return (
       <div style={box}>
         <span style={label}>Use the real iqama times</span>
-        <button type="button" onClick={fillPrayer} style={{ padding: "9px 12px", borderRadius: 4, border: `1px solid ${FWB.primary}`, background: "#fff", color: FWB.primary, fontWeight: 600, fontSize: 14, cursor: "pointer" }}>
+        <button type="button" onClick={fillPrayer} style={{ padding: "9px 12px", borderRadius: 0, border: `1px solid ${FWB.primary}`, background: "#fff", color: FWB.primary, fontWeight: 600, fontSize: 14, cursor: "pointer" }}>
           Fill in today&apos;s prayer times
         </button>
         {err && <span style={{ color: "#b71c1c", fontSize: 12.5 }}>{err}</span>}

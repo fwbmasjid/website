@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, MapPin, Clock, HeartHandshake, CalendarDays, BookOpen, Users, Navigation } from "lucide-react";
+import { ArrowRight, MapPin, Clock, HeartHandshake, CalendarDays, Users, Navigation } from "lucide-react";
 import SiteMedia from "@/components/site-media";
 import PrayerSchedule from "@/components/prayer-schedule";
 import { getCachedSettings, getCachedPrograms, getCachedJamaat, getCachedEvents } from "@/lib/cached-content";
@@ -35,17 +35,15 @@ export default async function HomePage() {
      <article className="coastal-card coastal-give"><HeartHandshake size={28} aria-hidden="true"/><h2>Support the masjid</h2><p>Help sustain daily prayer, education and community services.</p>
        <div className="coastal-verse"><p className="arabic-text" dir="rtl" lang="ar">مَّن ذَا الَّذِي يُقْرِضُ اللَّهَ قَرْضًا حَسَنًا</p><p>“Who is it that would loan Allah a goodly loan?”</p><small>Qur’an 2:245</small></div>
        <Link className="fwb-button solid full" href="/donate">Make a donation <ArrowRight size={17}/></Link>
-       <Link className="quiet-link" href="/donate">Give once or monthly</Link>
      </article>
    </section>
    <section className="coastal-programs"><div className="fwb-container home-section">
      <div className="home-section-header"><h2>Programs, school &amp; events</h2><Link className="quiet-link" href="/programs">All programs <ArrowRight size={16}/></Link></div>
-     <div className="coastal-card-grid">{programs.filter(p=>p.active).map(p=><article key={p.id} className="coastal-card program-card">{p.image?<img className="program-photo" src={p.image} alt={p.title} loading="lazy"/>:<div className="program-icon"><BookOpen size={26}/></div>}<div className="program-content"><p className="editorial-meta">{p.schedule}</p><h3>{p.title}</h3><p>{p.description}</p>{p.note&&<p className="small">{p.note}</p>}</div></article>)}</div>
+     <div className="coastal-card-grid">{programs.filter(p=>p.active).map(p=><article key={p.id} className="coastal-card program-card">{p.image?<img className="program-photo" src={p.image} alt={p.title} loading="lazy"/>:null}<div className="program-content"><p className="editorial-meta">{p.schedule}</p><h3>{p.title}</h3><p>{p.description}</p>{p.note&&<p className="small">{p.note}</p>}</div></article>)}</div>
      {upcoming.length>0&&<div className="coastal-events"><h3>Upcoming events</h3>{upcoming.map(e=><Link href="/events" key={e.id} className="coastal-event"><CalendarDays size={19}/><span><strong>{e.title}</strong><small>{e.date}</small></span><ArrowRight size={17}/></Link>)}</div>}
      <div className="simple-links"><Link href="/events">Events <ArrowRight size={17}/></Link><Link href="/ramadan">Ramadan <ArrowRight size={17}/></Link><Link href="/services">Community services <ArrowRight size={17}/></Link></div>
    </div></section>
    {notices.length>0&&<section className="notice-section"><div className="fwb-container home-section"><div className="home-section-header"><h2>Announcements</h2><Link className="quiet-link" href="/announcements">All announcements <ArrowRight size={16}/></Link></div><div className="coastal-card-grid">{notices.slice(0,3).map(a=><article className="coastal-card program-card" key={a.id}>{a.image&&<img className="program-photo" src={a.image} alt={a.title} loading="lazy"/>}<div className="program-content"><h3 className={a.priority==="urgent"?"urgent":""}>{a.title}</h3><p style={{whiteSpace:"pre-wrap"}}>{a.body}</p></div></article>)}</div></div></section>}
    <section className="fwb-container coastal-community home-section"><article className="coastal-card community-card"><Users size={25}/><h2>About our masjid</h2><p>{settings.missionText}</p><Link href="/about" className="quiet-link">Learn more about us <ArrowRight size={16}/></Link><Link href="/impact" className="quiet-link">Our impact <ArrowRight size={16}/></Link></article><article className="coastal-card visit-card"><MapPin size={26}/><h2>Visit FWB Masjid</h2><p>{settings.address}</p><a className="fwb-button solid" href={settings.addressUrl} target="_blank" rel="noopener noreferrer"><Navigation size={17}/> Get directions</a><Link className="quiet-link" href="/contact">Contact us <ArrowRight size={16}/></Link></article></section>
-   <section className="support-strip"><div className="fwb-container"><div><h2>Support your masjid</h2><p>Help sustain prayer, education and community programs.</p></div><Link className="fwb-button coastal-gold" href="/donate">Donate <ArrowRight size={17}/></Link></div></section>
  </>;
 }

@@ -12,11 +12,13 @@ export class DonationLedger extends DurableObject {
     sql.exec("CREATE TABLE IF NOT EXISTS risks(id TEXT PRIMARY KEY,intent TEXT NOT NULL,refunded INTEGER NOT NULL,disputed INTEGER NOT NULL,warning INTEGER NOT NULL,updated INTEGER NOT NULL,data TEXT NOT NULL)");
     sql.exec("CREATE TABLE IF NOT EXISTS emailed_gifts(id TEXT PRIMARY KEY)");
     sql.exec("CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY,value INTEGER NOT NULL)");
+    sql.exec("CREATE TABLE IF NOT EXISTS webhook_probes(session TEXT PRIMARY KEY,created INTEGER NOT NULL,received INTEGER,event_id TEXT)");
   }
   isSubscription(id:string){this.init();return !!this.ctx.storage.sql.exec("SELECT id FROM subscriptions WHERE id=?",id).toArray()[0];}
   hasPaymentIntent(id:string){this.init();return !!this.ctx.storage.sql.exec("SELECT intent FROM payment_map WHERE intent=? LIMIT 1",id).toArray()[0];}
   hasEvent(id:string){this.init();return !!this.ctx.storage.sql.exec("SELECT id FROM events WHERE id=?",id).toArray()[0];}
-  record(eventId:string|null,type:string,updated:number,batch:LedgerBatch){
+  registerProbe(session:string,created:number){this.init();this.ctx.storage.sql.exec("INSERT INTO webhook_probes(session,created) VALUES(?,?)",session,created);}
+  record(eventId:string|null,type:string,updated:number,batch:LedgerBatch,probeSession?:string){
     this.init();
     return this.ctx.storage.transactionSync(()=>{
       const sql=this.ctx.storage.sql;
@@ -34,7 +36,11 @@ export class DonationLedger extends DurableObject {
       for(const r of batch.risks){
         sql.exec("INSERT INTO risks(id,intent,refunded,disputed,warning,updated,data) VALUES(?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET refunded=excluded.refunded,disputed=excluded.disputed,warning=excluded.warning,updated=excluded.updated,data=excluded.data WHERE excluded.updated>=risks.updated",r.id,r.intent,r.refunded,r.disputed,r.warning?1:0,r.updated,JSON.stringify(r));
       }
-      if(eventId)sql.exec("INSERT INTO events(id,type,received) VALUES(?,?,?)",eventId,type,Date.now());
+      if(eventId){
+        const received=Date.now();
+        sql.exec("INSERT INTO events(id,type,received) VALUES(?,?,?)",eventId,type,received);
+        if(probeSession&&type==="checkout.session.expired")sql.exec("UPDATE webhook_probes SET received=?,event_id=? WHERE session=? AND received IS NULL",received,eventId,probeSession);
+      }
       return {duplicate:false};
     });
   }
@@ -52,6 +58,7 @@ export class DonationLedger extends DurableObject {
     const lastEvent=sql.exec<{type:string;received:number}>("SELECT type,received FROM events ORDER BY received DESC LIMIT 1").toArray()[0]||null;
     const eventCount=sql.exec<{n:number}>("SELECT count(*) n FROM events").toArray()[0].n;
     const lastSync=sql.exec<{value:number}>("SELECT value FROM meta WHERE key='sync'").toArray()[0]?.value||null;
-    return {totals,donations,subscriptions:subs,subscriptionCount:subCount,lastEvent,eventCount,lastSync,hasMore:rows.length>50};
+    const lastProbe=sql.exec<{session:string;created:number;received:number|null;event_id:string|null}>("SELECT session,created,received,event_id FROM webhook_probes ORDER BY created DESC LIMIT 1").toArray()[0]||null;
+    return {totals,donations,subscriptions:subs,subscriptionCount:subCount,lastEvent,eventCount,lastSync,lastProbe,hasMore:rows.length>50};
   }
 }

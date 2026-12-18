@@ -45,6 +45,7 @@ export default function EmbeddedDonation({publishableKey,oneTime,monthly}:{publi
       {frequency==="once"&&<><label className="form-label" htmlFor="give-amount">Custom amount (USD)</label><div className="amount-field"><span>$</span><input disabled={loading} id="give-amount" inputMode="decimal" value={amount} onChange={e=>setAmount(e.target.value)} aria-label="Donation amount"/><span>USD</span></div></>}
       {frequency==="monthly"&&<p className="small">Your selected donation will recur automatically each month. Contact the masjid to change or cancel.</p>}
       <button disabled={loading||!valid||!fallback} className="fwb-button solid full" type="submit">{loading?"Preparing secure checkout…":`Continue with $${valid?numeric.toLocaleString("en-US",{maximumFractionDigits:2}):"—"}${frequency==="monthly"?"/month":""}`}<ArrowRight size={18}/></button>
+      <p className="wallet-note">Apple Pay and Google Pay appear in checkout on eligible devices. Card and other available methods are also supported.</p>
     </form>}
     {mounted&&<button className="quiet-link" type="button" onClick={back}><ArrowLeft size={14} aria-hidden="true" style={{display:"inline"}}/> Back to donation options</button>}
     <div ref={target} className={mounted||loading?"embedded-checkout":"embedded-checkout hidden-checkout"} aria-live="polite"/>
