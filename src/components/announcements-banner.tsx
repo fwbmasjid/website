@@ -17,7 +17,7 @@ export default function AnnouncementsBanner() {
 
   const visible = announcements.filter(
     (a) =>
-      !dismissed.has(a.id) &&
+      a.priority === "urgent" && !dismissed.has(a.id) &&
       (!a.expiresAt || new Date(a.expiresAt) > new Date())
   );
 

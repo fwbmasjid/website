@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/page-hero";
-import CommunityWidget from "@/components/community-widget";
-import { BookOpen, HandHeart, Users } from "lucide-react";
-export const metadata: Metadata = {title:"Community services",description:"Explore the services available through the Islamic Da’awa Center of Fort Walton Beach."};
-export const dynamic = "force-dynamic";
-export default function ServicesPage() {return <>
-  <PageHero title="Community services" intro="Find support, education and ways to connect with your local Muslim community." slot="services"/>
-  <section className="fwb-container fwb-section"><div className="feature-grid">
-    <article><BookOpen/><h3>Islamic learning</h3><p>Discover Qur’an study and community education.</p><Link href="/programs">Explore programs →</Link></article>
-    <article><Users/><h3>Community connection</h3><p>Get involved in masjid life and upcoming gatherings.</p><Link href="/events">View events →</Link></article>
-    <article><HandHeart/><h3>How can we help?</h3><p>Contact our team to ask about available assistance or services.</p><Link href="/contact">Get in touch →</Link></article>
-  </div><div className="section-intro" style={{marginTop:40}}><h2>Available services</h2><p>The masjid’s official service directory and contact information.</p></div><CommunityWidget kind="services" title="Masjid services directory" height={520}/></section>
-</>;}
+import { getCachedSettings } from "@/lib/cached-content";
+export const metadata:Metadata={title:"Community services",description:"Community services and assistance at FWB Masjid."};
+export const dynamic="force-dynamic";
+export default async function ServicesPage(){
+ const s=await getCachedSettings();
+ return <><PageHero title="Community services" slot="services"/><section className="fwb-container content-section two-col"><div className="editorial-list"><article className="editorial-item"><div><h2>Prayer and worship</h2><p>Daily congregational prayers and Friday Jumu’ah.</p><Link className="quiet-link" href="/prayer-times">Prayer schedule →</Link></div></article><article className="editorial-item"><div><h2>Islamic education</h2><p>Find Qur’an learning and other regular programs.</p><Link className="quiet-link" href="/programs">Programs and classes →</Link></div></article><article className="editorial-item"><div><h2>Community assistance</h2><p>Contact the masjid to ask about available support and services.</p><Link className="quiet-link" href="/contact">Contact our team →</Link></div></article></div><aside className="plain-aside"><h2>Get in touch</h2><p>{s.address}</p><a className="quiet-link" href={"mailto:"+s.email}>{s.email}</a>{s.phone&&<p><a href={"tel:"+s.phone.replace(/[^+\d]/g,"")}>{s.phone}</a></p>}</aside></section></>;
+}

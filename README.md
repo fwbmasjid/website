@@ -6,10 +6,10 @@ Next.js 16 + OpenNext for Cloudflare Workers. Independent branding, content, loc
 
 ## Public website
 - Home, prayer times, about, events, community programs and services, resources, impact updates, contact.
-- Official existing ConnectMazjid prayer, leadership, event, donation and announcement widgets are retained. The official prayer times are authoritative. Calculated times and admin-set times are available under /calculated-prayer-times for reference, not as the official published schedule.
+- Public pages now use native content records. Adhan is calculated using Adhan.js and congregational times are managed in the Prayer Times admin tab. The previous widget configuration is preserved in Git history; no records in the external system or old hosting have been deleted.
 - Ramadan hub with Taraweeh roster, multi-date iftar reservations, phone-only bookings and staff cancellations (closed until staff publishes the schedule).
 - Full-screen display with the official prayer schedule.
-- /donate: one-time or monthly preview, with no payment fields or transactions; existing ConnectMazjid portal remains accessible. Admin can later add verified Stripe Payment Links in Site Settings. For custom Stripe Checkout, provision a limited restricted API key and webhook signing secret in Cloudflare and implement server-side sessions and signed webhook handling; do not put secrets in the repository.
+- /donate: one-time or monthly preview, with no payment fields or transactions; online payments remain disabled until verified Stripe links are added. Admin can later add verified Stripe Payment Links in Site Settings. For custom Stripe Checkout, provision a limited restricted API key and webhook signing secret in Cloudflare and implement server-side sessions and signed webhook handling; do not put secrets in the repository.
 
 ## Development
 ```sh
@@ -44,7 +44,7 @@ members, announcements and impact stories also have individual image pickers.
 Changing or clearing any placement **does not delete the original image**.
 Existing content documents are retained under `history/` in the private storage
 bucket before changes are saved. Public pages read the same legacy content records
-and official ConnectMazjid widgets; all historical WP hosting and records remain
+and original public integrations are preserved in Git history; historical WP hosting and records remain
 outside the deployment and are not removed by this code.
 
 ### Local production-worker regression test

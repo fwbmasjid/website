@@ -14,12 +14,14 @@ async function expectStatus(path, status, opts={}) {
   if(r.status!==status) throw new Error(`${path}: expected ${status}, got ${r.status} ${(await r.text()).slice(0,300)}`);
   return r;
 }
-const pages=["/","/about","/prayer-times","/ramadan","/events","/programs","/services","/board","/announcements","/resources","/impact","/contact","/donate","/privacy","/display","/calculated-prayer-times"];
+const pages=["/","/about","/prayer-times","/ramadan","/events","/programs","/services","/board","/announcements","/resources","/impact","/contact","/donate","/privacy","/display"];
 for (const path of pages) {
   const r=await expectStatus(path,200);
   const text=await r.text();assert.ok(text.includes("<h1"),path+" is missing its H1");
+  assert.ok(!/connectmazjid|cmzapp\.com/i.test(text),path+" still has retired provider content");
   console.log("PAGE 200",path);
 }
+const oldPrayer=await expectStatus("/calculated-prayer-times",307);assert.equal(oldPrayer.headers.get("location"),"/prayer-times");
 for(const path of ["/api/admin/media","/api/admin/ramadan"]){await expectStatus(path,401);}
 await expectStatus("/api/admin/upload",401,{method:"POST"});
 await expectStatus("/api/admin/settings",401,json("POST",{heroText:"test"}));

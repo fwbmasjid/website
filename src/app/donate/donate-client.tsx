@@ -18,9 +18,9 @@ export default function DonateClient({oneTime, monthly}:{oneTime?: string;monthl
       <div className="amount-field"><span>$</span><input id="donationAmount" type="text" inputMode="decimal" autoComplete="off" value={amount} onChange={e=>{setAmount(e.target.value);setPreview(false)}} required aria-describedby="amountHelp"/><span>USD</span></div>
       <p className="small" id="amountHelp">Choose an amount between $1 and $100,000.</p>
       <button className="fwb-button solid full" type="submit" disabled={!valid}>Preview {valid ? new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(numeric):"donation"}{frequency==="monthly"?" / month":""} <ArrowRight size={18}/></button>
-      {preview && <p role="status" className="preview-notice">Preview confirmed. No money was collected, no transaction was created and no recurring payment was started. Use the current donation portal to give today.</p>}
+      {preview && <p role="status" className="preview-notice">Preview confirmed. No money was collected, no transaction was created and no recurring payment was started. Contact the masjid to ask about giving in person.</p>}
     </form>}
     <p className="small secure-note"><ShieldCheck size={17}/> FWB Masjid never requests card details in this form.</p>
-    {!link && <a href="#current-donation" className="current-link">Go to the available donation portal ↓</a>}
+
   </div>;
 }

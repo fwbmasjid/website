@@ -10,42 +10,7 @@ export const metadata: Metadata = {
 export default function PrivacyPolicyPage() {
   return (
     <div className="page-enter" style={{ minHeight: "80vh", background: "#fdfdfd" }}>
-      {/* Page Header */}
-      <div
-        style={{
-          background: `linear-gradient(135deg,${FWB.primaryDark},${FWB.primary})`,
-          padding: "80px 24px",
-          textAlign: "center",
-          position: "relative",
-          overflow: "hidden",
-        }}
-      >
-        <div className="geo-bg" style={{ position: "absolute", inset: 0, opacity: 0.35 }} />
-        <div style={{ position: "relative" }}>
-          <h1
-            style={{
-              fontFamily: "Georgia,serif",
-              fontSize: "clamp(36px,5vw,48px)",
-              fontWeight: 600,
-              color: "#fff",
-              marginBottom: 16,
-            }}
-          >
-            Privacy Policy
-          </h1>
-          <p
-            style={{
-              fontSize: 15,
-              color: "rgba(255,255,255,.85)",
-              maxWidth: 600,
-              margin: "0 auto",
-              fontFamily: "Arial,Helvetica,sans-serif",
-            }}
-          >
-            Last updated: December 17, 2026
-          </p>
-        </div>
-      </div>
+      <header className="page-hero"><div className="fwb-container"><h1>Privacy policy</h1><p>Last updated: December 17, 2026</p></div></header>
 
       {/* Content */}
       <div style={{ maxWidth: 840, margin: "0 auto", padding: "64px 24px" }}>
@@ -73,9 +38,9 @@ export default function PrivacyPolicyPage() {
             </p>
             <ul style={{ paddingLeft: 24, display: "flex", flexDirection: "column", gap: 8, color: FWB.textMuted }}>
               <li><strong>Contact Us:</strong> If you email or call the masjid directly, the staff may receive your contact information and message.</li>
-              <li><strong>Make a Donation:</strong> The donation preview does not collect payment or card details. The live ConnectMazjid portal and any configured Stripe Payment Links are operated by their respective payment service providers.</li>
+              <li><strong>Make a Donation:</strong> The donation preview does not collect payment or card details. Any configured Stripe Payment Links are operated by Stripe.</li>
               <li><strong>Sponsor an Iftar:</strong> We collect your name, phone number, and reservation details so FWB staff can coordinate your sponsorship.</li>
-              <li><strong>Site access:</strong> The site uses Cloudflare for hosting and security; the embedded ConnectMazjid widgets may process browser information under their own privacy policies.</li>
+              <li><strong>Site access:</strong> The site uses Cloudflare for hosting and security; Cloudflare may process browser information for those purposes.</li>
             </ul>
           </div>
 

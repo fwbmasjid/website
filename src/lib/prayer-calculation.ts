@@ -14,7 +14,7 @@ export function getPrayerCalculationParameters() {
     }
   })();
 
-  // Staff-only estimates; the published ConnectMazjid schedule is authoritative.
+  // Locally calculated adhan times; congregational iqamah is maintained separately.
   // These explicit values override the selected method's preset angles.
   params.fajrAngle = masjid.calc.fajrAngle ?? 15;
   params.ishaAngle = masjid.calc.ishaAngle ?? 15;

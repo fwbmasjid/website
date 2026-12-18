@@ -29,8 +29,8 @@ export default async function RamadanPage() {
     <div className={styles.page}>
       <header className={styles.hero}>
         <div className={styles.heroContent}>
-          <p className={styles.eyebrow}><MoonStar size={19} aria-hidden /> Islamic Da’awa Center of Fort Walton Beach</p>
-          <p className="arabic-text" lang="ar" dir="rtl">رَمَضَان مُبَارَك</p>
+
+
           <h1>Ramadan at FWB</h1>
           <p>Join us in Fort Walton Beach for Taraweeh, community iftars, and time together at the masjid.</p>
           <nav className={styles.heroLinks} aria-label="Ramadan page sections">
@@ -43,7 +43,7 @@ export default async function RamadanPage() {
 
       <div className="fwb-container"><SiteMedia slot="ramadan"/></div>
       <section className={styles.hub} id="taraweeh" aria-labelledby="taraweeh-heading">
-        <p className={styles.eyebrow}><MoonStar size={18} aria-hidden /> Night prayers</p>
+
         <h2 id="taraweeh-heading">Taraweeh roster</h2>
         {ramadan?.taraweeh.length ? (
           <ul className={styles.roster}>
@@ -60,7 +60,7 @@ export default async function RamadanPage() {
       </section>
 
       <section className={styles.hub} id="activities" aria-labelledby="activities-heading">
-        <p className={styles.eyebrow}><CalendarDays size={18} aria-hidden /> At the masjid</p>
+
         <h2 id="activities-heading">Our activities</h2>
         <div className={styles.activityGrid}>
           <article><Utensils size={22} aria-hidden /><h3>Community iftar</h3><p>Help provide a meal by sponsoring one or more evenings.</p><a href="#iftar-signup">See sponsorship availability</a></article>
@@ -74,7 +74,7 @@ export default async function RamadanPage() {
       <Signup initialDates={ramadan?.dates ?? null} />
 
       <section className={styles.hub} aria-labelledby="visit-heading">
-        <p className={styles.eyebrow}><MapPin size={18} aria-hidden /> Visit the masjid</p>
+
         <h2 id="visit-heading">Join us at FWB</h2>
         <p>{settings?.address || "300 South Ave, Fort Walton Beach, FL 32547"}</p>
         {settings?.addressUrl && <a className={styles.textLink} href={settings.addressUrl}>Get directions</a>}

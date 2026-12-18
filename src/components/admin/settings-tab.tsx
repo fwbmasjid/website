@@ -51,7 +51,7 @@ const SECTIONS: { title: string; description: string; fields: FieldDef[] }[] = [
   },
   {
     title: "Online donations (Stripe)",
-    description: "Optional Stripe Payment Links (buy.stripe.com). Until configured, visitors can use the existing ConnectMazjid donation widget.",
+    description: "Optional Stripe Payment Links (buy.stripe.com). Until configured, online payment remains disabled.",
     fields: [
       { key: "stripeOneTimeUrl", label: "One-time Stripe Payment Link", where: "Donate page", type: "url" },
       { key: "stripeMonthlyUrl", label: "Monthly Stripe Payment Link", where: "Donate page", type: "url" },
