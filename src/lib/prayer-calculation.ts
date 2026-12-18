@@ -22,16 +22,15 @@ export function getPrayerCalculationParameters() {
   return params;
 }
 
-export function calculatePrayerTimes(now: Date): PrayerTimes {
+export function calculateAdhanForDay(day: Date): AdhanPrayerTimes {
   const coordinates = new Coordinates(masjid.coordinates.lat, masjid.coordinates.lon);
   const params = getPrayerCalculationParameters();
 
-  const adhan = new AdhanPrayerTimes(
-    coordinates,
-    todayInMasjidTZ(now, masjid.timezone),
-    params,
-  );
+  return new AdhanPrayerTimes(coordinates, day, params);
+}
 
+export function calculatePrayerTimes(now: Date): PrayerTimes {
+  const adhan = calculateAdhanForDay(todayInMasjidTZ(now, masjid.timezone));
   return {
     fajr:    fmtDateTime12(adhan.fajr, masjid.timezone),
     sunrise: fmtDateTime12(adhan.sunrise, masjid.timezone),

@@ -61,5 +61,5 @@ async function getEvents(): Promise<{upcoming:EventItem[];past:EventItem[]}> {
 
 export default async function EventsPage() {
   const {upcoming,past}=await getEvents();
-  return <><PageHero title="Events" intro="Upcoming gatherings and community events." slot="events"/><EventsClient events={upcoming} pastEvents={past}/><div className="fwb-container content-tail"><Link href="/programs" className="quiet-link">Regular programs →</Link><Link href="/services" className="quiet-link">Community services →</Link></div></>;
+  return <><PageHero title="Events" intro="Upcoming gatherings and community events." slot="events"/><EventsClient events={upcoming} pastEvents={past}/><div className="fwb-container content-tail"><Link href="/programs" className="quiet-link">Regular programs →</Link><Link href="/programs#services" className="quiet-link">Community services →</Link></div></>;
 }

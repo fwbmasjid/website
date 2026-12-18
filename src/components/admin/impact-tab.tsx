@@ -7,7 +7,7 @@ import { FWB } from "../ui-primitives";
 import ImageUpload from "./image-upload";
 import {
   api, useAdminList, useAction, useDirty, TabHeader, Field, Button, RowActions, ItemCard, EmptyState, StatusNote,
-  moved, confirmDelete, inputStyle, panelStyle, listHeadingStyle, twoColGrid, LIVE_NOTE,
+  moved, confirmDelete, inputStyle, panelStyle, listHeadingStyle, twoColGrid,
 } from "./ui";
 
 const EMPTY = { title: "", description: "", count: "", image: "" };
@@ -29,7 +29,7 @@ export default function ImpactTab() {
       const data = await api<{ item: ImpactItem }>("/api/admin/impact", isEdit ? "PUT" : "POST", isEdit ? { id: editingId, ...form } : form);
       setItems((prev) => (isEdit ? prev.map((x) => (x.id === editingId ? data.item : x)) : [data.item, ...prev]));
       reset();
-    }, `${isEdit ? "Story updated" : "Story published"}. ${LIVE_NOTE}`, "/impact");
+    }, isEdit ? "Archived story updated." : "Story saved to archive.");
   };
 
   const remove = async (item: ImpactItem) => {
@@ -44,19 +44,19 @@ export default function ImpactTab() {
   const move = async (i: number, dir: -1 | 1) => {
     const next = moved(items, i, dir);
     setItems(next);
-    await run(() => api("/api/admin/impact", "PATCH", { ids: next.map((x) => x.id) }), `Order saved. ${LIVE_NOTE}`);
+    await run(() => api("/api/admin/impact", "PATCH", { ids: next.map((x) => x.id) }), "Archive order saved.");
   };
 
   return (
     <div>
-      <TabHeader icon={<HeartHandshake className="h-6 w-6" />} title="Impact Stories" description="Stories and numbers shown on the Our Impact page, in the order listed here. New stories go to the top." siteHref="/impact" />
+      <TabHeader icon={<HeartHandshake className="h-6 w-6" />} title="Impact archive" description="Historical stories are retained here for administration. The standalone public Impact page has been retired." />
       <div style={twoColGrid}>
         <form onSubmit={save} style={panelStyle}>
           <h3 style={{ fontFamily: "Georgia,serif", fontSize: 21, fontWeight: 600, color: FWB.primary }}>{editingId ? "Edit story" : "Add a story"}</h3>
           <Field label="Title" htmlFor="im-title">
             <input id="im-title" type="text" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} required maxLength={160} style={inputStyle} placeholder="e.g. Ramadan Food Drive" />
           </Field>
-          <Field label="Highlight (optional)" htmlFor="im-count" hint="A short number or phrase shown in bold, e.g. “120 families” or “100% volunteer-run”.">
+          <Field label="Highlight (optional)" htmlFor="im-count" hint="A short number or phrase saved with the story, e.g. “120 families” or “100% volunteer-run”.">
             <input id="im-count" type="text" value={form.count} onChange={(e) => setForm({ ...form, count: e.target.value })} maxLength={60} style={inputStyle} />
           </Field>
           <Field label="Story" htmlFor="im-desc">
@@ -67,7 +67,7 @@ export default function ImpactTab() {
           </Field>
           <StatusNote status={status} onClose={() => setStatus(null)} />
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-            <Button type="submit" busy={busy}>{editingId ? "Save changes" : "Publish story"}</Button>
+            <Button type="submit" busy={busy}>{editingId ? "Save changes" : "Save story"}</Button>
             {dirty && <Button variant="secondary" onClick={reset} disabled={busy}>{editingId ? "Cancel editing" : "Clear form"}</Button>}
           </div>
         </form>

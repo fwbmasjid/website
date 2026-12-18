@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import Link from "next/link";
 import { formatIftarDate, iftarDates, type IftarBooking, type RamadanSchedule } from "@/lib/ramadan";
 
 const emptySchedule: RamadanSchedule = { start: "", nights: 30, capacity: 3, open: false };
@@ -82,9 +81,9 @@ export default function RamadanTab() {
     <section className="rounded-none border border-slate-200 bg-white p-5 sm:p-7">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-2xl font-semibold">Ramadan schedule and sponsorship</h2>
-        <Link className="underline" href="/ramadan">View public signup</Link>
+        <span className="small">Public page retired · records retained</span>
       </div>
-      {!configured && !busy && !error && <p className="mb-4">Connect the Cloudflare Ramadan reservations binding to configure and publish the signup.</p>}
+      {!configured && !busy && !error && <p className="mb-4">Connect the Cloudflare Ramadan reservations binding to access saved reservations.</p>}
       <form onSubmit={save}>
         <fieldset disabled={busy || !configured} className="grid max-w-3xl gap-4 sm:grid-cols-3">
           <label className="grid gap-1">First iftar date
@@ -102,10 +101,10 @@ export default function RamadanTab() {
           <label className="flex items-center gap-2 sm:col-span-3">
             <input type="checkbox" checked={schedule.open}
               onChange={event => setSchedule({ ...schedule, open: event.target.checked })} />
-            Accept public bookings
+            Accept bookings through the legacy API
           </label>
           <div className="grid gap-3 sm:col-span-3">
-            <h3 className="text-lg font-semibold">Public Taraweeh roster</h3>
+            <h3 className="text-lg font-semibold">Saved Taraweeh roster</h3>
             {taraweeh.map((entry, index) => (
               <div key={index} className="grid gap-2 rounded-none border border-slate-200 p-3 sm:grid-cols-2">
                 <label>Date<input className="block w-full rounded-none border p-2" type="date" required value={entry.date}

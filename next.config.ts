@@ -23,7 +23,7 @@ const nextConfig: NextConfig = {
       { source: "/prayer-timing", destination: "/prayer-times", permanent: true },
       { source: "/salah-times", destination: "/prayer-times", permanent: true },
       { source: "/donations", destination: "/donate", permanent: true },
-      { source: "/leadership", destination: "/board", permanent: true },
+      { source: "/leadership", destination: "/about#leadership", permanent: true },
       { source: "/board-members", destination: "/board", permanent: true },
       { source: "/tv", destination: "/display", permanent: true },
     ];
