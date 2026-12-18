@@ -4,5 +4,5 @@ export const location = {
   phone: "(850) 664-0373", email: "info@fwbmasjid.org"
 };
 export function stripePaymentLink(value?:string): string | undefined {
-  if (value && /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9_]+$/.test(value)) return value;
+  if (value && /^https:\/\/(?:buy|donate)\.stripe\.com\/[A-Za-z0-9_]+$/.test(value)) return value;
 }

@@ -67,7 +67,11 @@ export interface SiteSettings {
   projectDescription: string;
   projectUrl: string;
   stripeOneTimeUrl: string;
+  /** Legacy custom monthly Payment Link, used only when fixed options are unavailable. */
   stripeMonthlyUrl: string;
+  stripeMonthly25Url?: string;
+  stripeMonthly50Url?: string;
+  stripeMonthly100Url?: string;
   /** @deprecated Maghrib iqama is now set on the Prayer Times tab (jamaat.maghribAfterAdhan). */
   maghribDisplay?: string;
   masjidShortName: string;
@@ -143,8 +147,11 @@ const _settings = makeCollection<SiteSettings>("settings", [
     "projectTitle": "",
     "projectDescription": "",
     "projectUrl": "",
-    "stripeOneTimeUrl": "",
+    "stripeOneTimeUrl": "https://donate.stripe.com/00wfZhfvHb1lh2lcDyfAc00",
     "stripeMonthlyUrl": "",
+    "stripeMonthly25Url": "https://donate.stripe.com/3cI8wPfvHc5pfYh5b6fAc01",
+    "stripeMonthly50Url": "https://donate.stripe.com/eVqbJ1bfr2uPfYh7jefAc02",
+    "stripeMonthly100Url": "https://donate.stripe.com/aFa7sL6Zb1qLcM56fafAc03",
     "maghribDisplay": "After Adhan",
     "masjidShortName": "FWB Masjid",
     "footerDescription": "Serving Fort Walton Beach and the Emerald Coast through worship, learning, and community.",

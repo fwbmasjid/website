@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function PrivacyPolicyPage() {
   return (
     <div className="page-enter" style={{ minHeight: "80vh", background: "#fdfdfd" }}>
-      <header className="page-hero"><div className="fwb-container"><h1>Privacy policy</h1><p>Last updated: December 17, 2026</p></div></header>
+      <header className="page-hero"><div className="fwb-container"><h1>Privacy policy</h1><p>Last updated: December 18, 2026</p></div></header>
 
       {/* Content */}
       <div style={{ maxWidth: 840, margin: "0 auto", padding: "64px 24px" }}>
@@ -38,7 +38,7 @@ export default function PrivacyPolicyPage() {
             </p>
             <ul style={{ paddingLeft: 24, display: "flex", flexDirection: "column", gap: 8, color: FWB.textMuted }}>
               <li><strong>Contact Us:</strong> If you email or call the masjid directly, the staff may receive your contact information and message.</li>
-              <li><strong>Make a Donation:</strong> The donation preview does not collect payment or card details. Any configured Stripe Payment Links are operated by Stripe.</li>
+              <li><strong>Make a Donation:</strong> Online donations are processed on Stripe’s hosted checkout. This website does not collect card or bank details. Stripe may collect information needed to process donations and send payment confirmations. See <a href="https://stripe.com/privacy" className="quiet-link">Stripe’s privacy policy</a>.</li>
               <li><strong>Sponsor an Iftar:</strong> We collect your name, phone number, and reservation details so FWB staff can coordinate your sponsorship.</li>
               <li><strong>Site access:</strong> The site uses Cloudflare for hosting and security; Cloudflare may process browser information for those purposes.</li>
             </ul>

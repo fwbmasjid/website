@@ -51,10 +51,13 @@ const SECTIONS: { title: string; description: string; fields: FieldDef[] }[] = [
   },
   {
     title: "Online donations (Stripe)",
-    description: "Optional Stripe Payment Links (buy.stripe.com). Until configured, online payment remains disabled.",
+    description: "Use verified Stripe Payment Links from the masjid’s Stripe account (donate.stripe.com or buy.stripe.com). Leave a field empty to hide its donation option.",
     fields: [
       { key: "stripeOneTimeUrl", label: "One-time Stripe Payment Link", where: "Donate page", type: "url" },
-      { key: "stripeMonthlyUrl", label: "Monthly Stripe Payment Link", where: "Donate page", type: "url" },
+      { key: "stripeMonthly25Url", label: "$25 per month — Stripe Payment Link", where: "Donate page", type: "url" },
+      { key: "stripeMonthly50Url", label: "$50 per month — Stripe Payment Link", where: "Donate page", type: "url" },
+      { key: "stripeMonthly100Url", label: "$100 per month — Stripe Payment Link", where: "Donate page", type: "url" },
+      { key: "stripeMonthlyUrl", label: "Legacy monthly Payment Link (optional)", where: "Donate page, only when no fixed options are configured", type: "url" },
     ],
   },
 ];
@@ -99,6 +102,8 @@ export default function SettingsTab() {
   const save = () => run(async () => {
     const payload: Record<string, string> = {};
     for (const f of SECTIONS.flatMap((s) => s.fields)) {
+      // Save only modified fields; preserve settings concurrently updated elsewhere.
+      if ((settings[f.key] ?? "") === (original?.[f.key] ?? "")) continue;
       let v = String(settings[f.key] ?? "").trim();
       if ((f.type === "url" || f.key === "addressUrl" || f.key === "projectUrl") && v && !/^[a-z]+:/i.test(v)) v = `https://${v}`;
       payload[f.key] = v;

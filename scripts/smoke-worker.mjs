@@ -21,6 +21,22 @@ for (const path of pages) {
   assert.ok(!/connectmazjid|cmzapp\.com/i.test(text),path+" still has retired provider content");
   console.log("PAGE 200",path);
 }
+
+const donationLinks = {
+  stripeOneTimeUrl: "https://donate.stripe.com/00wfZhfvHb1lh2lcDyfAc00",
+  stripeMonthly25Url: "https://donate.stripe.com/3cI8wPfvHc5pfYh5b6fAc01",
+  stripeMonthly50Url: "https://donate.stripe.com/eVqbJ1bfr2uPfYh7jefAc02",
+  stripeMonthly100Url: "https://donate.stripe.com/aFa7sL6Zb1qLcM56fafAc03",
+};
+async function verifyDonationPage(links) {
+  const html=await (await expectStatus("/donate",200)).text();
+  for(const [field,url] of Object.entries(links)) {
+    if(url) assert.ok(html.includes(`href="${url}"`),`${field} absent from donation page`);
+  }
+  assert.ok(!html.includes("Donation form preview"),"Dummy form still rendered");
+  return html;
+}
+await verifyDonationPage(donationLinks);
 const boardPage=await (await expectStatus("/board",200)).text();assert.ok(boardPage.includes("Fulbright Scholar"));
 const eventPage=await (await expectStatus("/events",200)).text();assert.ok(eventPage.includes("Youth activities monthly"));assert.ok(eventPage.includes("November 1, 7, 14, 2026"));
 await expectStatus("/uploads/imam-youssef-fdilat.jpg",200);
@@ -34,6 +50,20 @@ const login = await expectStatus("/api/admin/login",200,json("POST",{username:"q
 const cookie = login.headers.get("set-cookie").split(";")[0];
 assert.ok(cookie.startsWith("admin_token="));console.log("AUTH: anonymous denied, valid login succeeded");
 await expectStatus("/admin",200,{headers:{cookie}});
+const originalSettings=(await (await expectStatus("/api/admin/settings?fresh=1",200)).json()).settings;
+for(const bad of ["https://donate.stripe.com.evil.example/fake","http://donate.stripe.com/fake","https://evil.example/buy.stripe.com/fake","https://donate.stripe.com/fake?redirect=https://evil.example"]) {
+  await expectStatus("/api/admin/settings",400,json("POST",{stripeOneTimeUrl:bad},cookie));
+}
+const validLegacy="https://buy.stripe.com/example123";
+const changed=await (await expectStatus("/api/admin/settings",200,json("POST",{stripeOneTimeUrl:validLegacy,stripeMonthly25Url:""},cookie))).json();
+assert.equal(changed.settings.stripeOneTimeUrl,validLegacy);
+assert.equal(changed.settings.address,originalSettings.address);
+assert.equal(changed.settings.missionText,originalSettings.missionText);
+const changedPage=await verifyDonationPage({...donationLinks,stripeOneTimeUrl:validLegacy,stripeMonthly25Url:""});
+assert.ok(!changedPage.includes(`href="${donationLinks.stripeMonthly25Url}"`));
+await expectStatus("/api/admin/settings",200,json("POST",donationLinks,cookie));
+await verifyDonationPage(donationLinks);
+console.log("DONATIONS: four live hosted links render; invalid hosts rejected; admin edits and disable preserve other data");
 const invalid=new FormData();invalid.append("file",new Blob(["<svg xmlns='http://www.w3.org/2000/svg'></svg>"],{type:"image/svg+xml"}),"fake.png");
 await expectStatus("/api/admin/upload",400,{method:"POST",body:invalid,headers:{cookie}});
 const pixel=Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+X2t0AAAAASUVORK5CYII=","base64");

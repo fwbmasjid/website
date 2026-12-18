@@ -9,7 +9,7 @@ Next.js 16 + OpenNext for Cloudflare Workers. Independent branding, content, loc
 - Public pages now use native content records. Adhan is calculated using Adhan.js and congregational times are managed in the Prayer Times admin tab. The previous widget configuration is preserved in Git history; no records in the external system or old hosting have been deleted.
 - Ramadan hub with Taraweeh roster, multi-date iftar reservations, phone-only bookings and staff cancellations (closed until staff publishes the schedule).
 - Full-screen display with the official prayer schedule.
-- /donate: one-time or monthly preview, with no payment fields or transactions; online payments remain disabled until verified Stripe links are added. Admin can later add verified Stripe Payment Links in Site Settings. For custom Stripe Checkout, provision a limited restricted API key and webhook signing secret in Cloudflare and implement server-side sessions and signed webhook handling; do not put secrets in the repository.
+- /donate: hosted Stripe Payment Links for a flexible one-time gift and fixed $25, $50 and $100 monthly gifts. Staff can edit or disable each in Site Settings. Only HTTPS links on donate.stripe.com or buy.stripe.com are accepted. Payment details, subscription management and authoritative donation records stay in the FWB Stripe account; the website does not collect payment details or assert donation success. No secret key is required. If adding website-side donation tracking or custom fulfillment, implement signed Stripe webhooks (including subscription and delayed-payment events) with a restricted server-side key stored in Cloudflare secrets, never in the repository.
 
 ## Development
 ```sh
@@ -24,7 +24,7 @@ npm run cf:preview
 1. The production deployment uses the private Standard R2 bucket `fwbmasjid-site-content` (`SITE_CONTENT`) for durable site content and photos. A SQLite-backed Durable Object (`SITE_CONTENT_DO`) remains as a compatibility read fallback for the initial no-billing deployment and an option for other masjids. All new writes go to R2. Photos retain their 5 MB per-file limit.
 2. Connect this repo to a new Worker named `fwbmasjid` using Workers Builds. Build command `npm run cf:build`; deploy command `npm run cf:deploy`. Node compatibility is declared in wrangler.jsonc. Durable Objects use SQLite (site content, reservations and rate windows). The worker self-reference must target the same worker.
 3. Set `ADMIN_EMAIL`, `ADMIN_PASSWORD` (or bcrypt hash), and `JWT_SECRET` as Worker secrets. Login is disabled without proper credentials. Do not reuse credentials from another masjid.
-4. Test routes and integrations on the workers.dev preview, including official prayer widget, donation fallback, contact and admin persistence. Verify published schedule and payment destinations.
+4. Test routes and integrations on the workers.dev preview, including prayer schedule, Stripe payment links, contact and admin persistence. Verify published schedule and payment destinations.
 5. Both custom domains (fwbmasjid.org and www.fwbmasjid.org) are recorded in wrangler.jsonc after the successful, approved DNS cutover. Preserve the existing MX/TXT and mail configuration; future deployments should not alter mail records.
 
 See .env.example for local development. The repository contains a public embed identifier from the existing website, not a Stripe or admin secret.

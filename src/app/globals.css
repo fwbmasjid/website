@@ -436,3 +436,16 @@ p {
 .leadership-list .portrait{aspect-ratio:299/170;object-fit:contain;object-position:left}
 .past-events{margin-top:34px;color:#245741}
 .past-events summary{font-weight:600;padding:12px 0;cursor:pointer}
+
+/* Real donation links — no simulated payment fields. */
+.donation-option{display:grid;gap:12px;padding:18px 0 22px}
+.donation-option+.donation-option{border-top:1px solid #d9ddcf;padding-top:24px}
+.donation-option h3{font-size:clamp(1.25rem,2.5vw,1.65rem);line-height:1.25;color:#103b32;margin:0}
+.donation-option p{line-height:1.65;color:#52655c;margin:0}
+.monthly-gifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(91px,1fr));gap:8px}
+.monthly-gift{display:grid;justify-items:center;gap:4px;padding:14px 8px;border:1px solid #becdc4;color:#103b32;text-align:center;transition:background .15s,border-color .15s}
+.monthly-gift strong{font-size:clamp(1.3rem,3.6vw,1.9rem);font-weight:650;line-height:1.2}
+.monthly-gift span{font-size:.8rem;color:#52655c}
+.monthly-gift:hover,.monthly-gift:focus-visible{border-color:#155b4d;background:#e5efe8}
+.monthly-gift svg{margin-top:5px}
+.secure-note svg{flex-shrink:0}
