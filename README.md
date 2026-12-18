@@ -25,7 +25,7 @@ npm run cf:preview
 2. Connect this repo to a new Worker named `fwbmasjid` using Workers Builds. Build command `npm run cf:build`; deploy command `npm run cf:deploy`. Node compatibility is declared in wrangler.jsonc. Durable Objects use SQLite (site content, reservations and rate windows). The worker self-reference must target the same worker.
 3. Set `ADMIN_EMAIL`, `ADMIN_PASSWORD` (or bcrypt hash), and `JWT_SECRET` as Worker secrets. Login is disabled without proper credentials. Do not reuse credentials from another masjid.
 4. Test routes and integrations on the workers.dev preview, including official prayer widget, donation fallback, contact and admin persistence. Verify published schedule and payment destinations.
-5. Only after review, add custom domains fwbmasjid.org and www.fwbmasjid.org in Workers Settings > Domains & Routes. Preserve existing MX/TXT records and rollback records. The repository intentionally does not automatically overwrite existing production domain records.
+5. Both custom domains (fwbmasjid.org and www.fwbmasjid.org) are recorded in wrangler.jsonc after the successful, approved DNS cutover. Preserve the existing MX/TXT and mail configuration; future deployments should not alter mail records.
 
 See .env.example for local development. The repository contains a public embed identifier from the existing website, not a Stripe or admin secret.
 
