@@ -7,7 +7,7 @@ import { getCachedBoard, getCachedPrograms, getCachedSettings } from "@/lib/cach
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: "Learn about the mission, leadership, programs, and community programs at the Islamic Da’awa Center of Fort Walton Beach.",
+  description: "Learn about the mission, leadership, programs, and community services at the Islamic Da’awa Center of Fort Walton Beach.",
 };
 
 export const revalidate = 3600;
@@ -58,7 +58,7 @@ export default async function AboutPage() {
         </section>
 
         {/* Board */}
-        <section style={{ marginBottom: 60 }}>
+        {board.length > 0 && <section style={{ marginBottom: 60 }}>
           <ScrollReveal delay={0.2}>
             <SectionHead label="Leadership" title="Our leadership" />
             <div style={{ border: `1px solid ${FWB.border}`, borderRadius: 8, overflow: "hidden" }}>
@@ -91,7 +91,7 @@ export default async function AboutPage() {
               ))}
             </div>
           </ScrollReveal>
-        </section>
+        </section>}
 
         {/* Programs / Initiatives */}
         {activePrograms.length > 0 && (
@@ -121,7 +121,7 @@ export default async function AboutPage() {
           </section>
         )}
 
-        <section style={{ marginBottom: 60 }}>
+        <section id="leadership" style={{ marginBottom: 60 }}>
           <SectionHead label="Community" title="Meet our masjid leadership" />
           <CommunityWidget kind="boardmembers" title="Masjid leadership" height={520} />
         </section>

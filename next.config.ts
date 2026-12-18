@@ -11,6 +11,21 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      { source: "/about-us", destination: "/about", permanent: true },
+      { source: "/contact-us", destination: "/contact", permanent: true },
+      { source: "/prayer-timing", destination: "/prayer-times", permanent: true },
+      { source: "/salah-times", destination: "/prayer-times", permanent: true },
+      { source: "/donations", destination: "/donate", permanent: true },
+      { source: "/services", destination: "/events#services", permanent: true },
+      { source: "/programs", destination: "/events#programs", permanent: true },
+      { source: "/announcements", destination: "/#announcements", permanent: true },
+      { source: "/leadership", destination: "/about#leadership", permanent: true },
+      { source: "/board-members", destination: "/about#leadership", permanent: true },
+      { source: "/tv", destination: "/display", permanent: true },
+    ];
+  },
   async rewrites() {
     return {
       beforeFiles: [],

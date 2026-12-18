@@ -59,5 +59,5 @@ async function getEvents(): Promise<EventItem[]> {
 
 export default async function EventsPage() {
   const events = await getEvents();
-  return <><EventsClient events={events} /><div className="fwb-container fwb-section"><h2>Official community events</h2><CommunityWidget kind="events" title="Masjid events" height={500}/><h2 style={{marginTop:32}}>Programs and services</h2><div className="two-col" style={{marginTop:20}}><CommunityWidget kind="programs" title="Programs" height={400}/><CommunityWidget kind="services" title="Services" height={400}/></div></div></>;
+  return <><EventsClient events={events} /><div className="fwb-container fwb-section"><h2>Official community events</h2><CommunityWidget kind="events" title="Masjid events" height={500}/><h2 style={{marginTop:32}}>Programs and services</h2><div className="two-col" style={{marginTop:20}}><div id="programs"><CommunityWidget kind="programs" title="Programs" height={400}/></div><div id="services"><CommunityWidget kind="services" title="Services" height={400}/></div></div></div></>;
 }

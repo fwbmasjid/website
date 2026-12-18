@@ -45,7 +45,7 @@ export default async function HomePage() {
     <section className="fwb-band"><div className="fwb-container fwb-section">
       <div className="section-intro"><div><p className="eyebrow">Community life</p><h2>What's happening</h2></div><Link className="fwb-button solid" href="/events">View all events <ArrowUpRight size={18}/></Link></div>
       <div className="feature-grid event-grid">{programs.filter(p=>p.active).map(p=><article key={p.id}><p className="eyebrow">{p.schedule}</p><h3>{p.title}</h3><p>{p.description}</p>{p.note && <p className="small">{p.note}</p>}</article>)}</div>
-      <div className="notice-panel"><div><p className="eyebrow">Stay connected</p><h3>Announcements</h3><p>Latest updates from the masjid.</p></div><CommunityWidget kind="announcement" title="Community announcements" height={360}/></div>
+      <div className="notice-panel" id="announcements"><div><p className="eyebrow">Stay connected</p><h3>Announcements</h3><p>Latest updates from the masjid.</p></div><CommunityWidget kind="announcement" title="Community announcements" height={360}/></div>
       <p className="small">Get the latest schedule and updates with <a href={communityApp} target="_blank" rel="noopener noreferrer">ConnectMazjid ↗</a>.</p>
     </div></section>
     <section className="fwb-container fwb-section donation-callout"><div><p className="eyebrow light">Sadaqah Jariyah</p><h2>Help sustain our masjid.</h2><p>Support worship, education, the upkeep of our masjid, and community service. May Allah accept your generosity.</p></div><Link className="fwb-button gold" href="/donate">Give today <Heart size={18}/></Link></section>
