@@ -48,7 +48,7 @@ function HalalSection() {
 
   const box = (key: keyof Halal, title: string, placeholder: string) => (
     <div style={panelStyle}>
-      <h3 style={{ fontFamily: "Georgia,serif", fontSize: 21, fontWeight: 600, color: FWB.primary }}>{title}</h3>
+      <h3 style={{ fontFamily: "Lora,Georgia,serif", fontSize: 21, fontWeight: 600, color: FWB.primary }}>{title}</h3>
       <Field label="List" htmlFor={`halal-${key}`} hint="Put each place on its own line, starting with “- ”. It appears on the website exactly as typed (line breaks are kept).">
         <textarea id={`halal-${key}`} rows={14} value={values[key]} onChange={(e) => setValues({ ...values, [key]: e.target.value })} style={{ ...inputStyle, resize: "vertical", lineHeight: 1.55, fontSize: 14 }} placeholder={placeholder} />
       </Field>
@@ -58,7 +58,7 @@ function HalalSection() {
 
   return (
     <section>
-      <h3 style={{ fontFamily: "Georgia,serif", fontSize: 23, fontWeight: 600, display: "flex", gap: 8, alignItems: "center", marginBottom: 12 }}>
+      <h3 style={{ fontFamily: "Lora,Georgia,serif", fontSize: 23, fontWeight: 600, display: "flex", gap: 8, alignItems: "center", marginBottom: 12 }}>
         <UtensilsCrossed className="h-5 w-5" style={{ color: FWB.primary }} /> Local halal guide
       </h3>
       <div style={twoColGrid}>
@@ -131,13 +131,13 @@ function LinksSection() {
 
   return (
     <section style={{ marginTop: 40, paddingTop: 30, borderTop: `2px solid ${FWB.border}` }}>
-      <h3 style={{ fontFamily: "Georgia,serif", fontSize: 23, fontWeight: 600, display: "flex", gap: 8, alignItems: "center", marginBottom: 4 }}>
+      <h3 style={{ fontFamily: "Lora,Georgia,serif", fontSize: 23, fontWeight: 600, display: "flex", gap: 8, alignItems: "center", marginBottom: 4 }}>
         <Link2 className="h-5 w-5" style={{ color: FWB.primary }} /> Islamic learning links
       </h3>
       <p style={{ fontSize: 14, color: FWB.textMuted, marginBottom: 16 }}>Helpful websites, grouped into sections on the Resources page.</p>
       <div style={twoColGrid}>
         <form onSubmit={save} style={panelStyle}>
-          <h4 style={{ fontFamily: "Georgia,serif", fontSize: 20, fontWeight: 600, color: FWB.primary }}>{editingId ? "Edit link" : "Add a link"}</h4>
+          <h4 style={{ fontFamily: "Lora,Georgia,serif", fontSize: 20, fontWeight: 600, color: FWB.primary }}>{editingId ? "Edit link" : "Add a link"}</h4>
           <Field label="Name shown on the site" htmlFor="ln-label">
             <input id="ln-label" type="text" value={form.label} onChange={(e) => setForm({ ...form, label: e.target.value })} required maxLength={200} style={inputStyle} placeholder="e.g. Quran.com — Quran with translation" />
           </Field>

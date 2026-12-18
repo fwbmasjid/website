@@ -53,7 +53,7 @@ export default function OverviewTab({ go }: { go: (t: TabKey) => void }) {
   if (events && upcoming.filter((e) => !e.recurring).length === 0) todo.push({ text: "No upcoming one-time events are listed. Anything coming up?", tab: "events", tone: "info" });
 
   const card: React.CSSProperties = { ...panelStyle, gap: 12 };
-  const h: React.CSSProperties = { fontFamily: "Georgia,serif", fontSize: 21, fontWeight: 600, color: FWB.text, display: "flex", alignItems: "center", gap: 8 };
+  const h: React.CSSProperties = { fontFamily: "Lora,Georgia,serif", fontSize: 21, fontWeight: 600, color: FWB.text, display: "flex", alignItems: "center", gap: 8 };
   const link = (label: string, tab: TabKey) => (
     <button type="button" onClick={() => go(tab)} style={{ alignSelf: "flex-start", background: "none", border: "none", padding: 0, color: FWB.primary, fontWeight: 600, fontSize: 14, cursor: "pointer" }}>{label} →</button>
   );

@@ -126,7 +126,7 @@ export default function SettingsTab() {
         {SECTIONS.map((section) => (
           <div key={section.title} style={panelStyle}>
             <div>
-              <h3 style={{ fontFamily: "Georgia,serif", fontSize: 21, fontWeight: 600, color: FWB.primary }}>{section.title}</h3>
+              <h3 style={{ fontFamily: "Lora,Georgia,serif", fontSize: 21, fontWeight: 600, color: FWB.primary }}>{section.title}</h3>
               {section.description && <p style={{ fontSize: 13.5, color: FWB.textMuted, marginTop: 2 }}>{section.description}</p>}
             </div>
             {section.fields.map((f) => {
@@ -157,7 +157,7 @@ export default function SettingsTab() {
         ))}
 
         <div style={{ ...panelStyle, background: FWB.bgCard }}>
-          <h3 style={{ fontFamily: "Georgia,serif", fontSize: 21, fontWeight: 600, color: FWB.primary }}>Looking for Maghrib iqama?</h3>
+          <h3 style={{ fontFamily: "Lora,Georgia,serif", fontSize: 21, fontWeight: 600, color: FWB.primary }}>Looking for Maghrib iqama?</h3>
           <p style={{ fontSize: 14, color: FWB.textMuted }}>It&apos;s now set in one place — the <a href="/admin?tab=prayer" style={{ color: FWB.primary, fontWeight: 600 }}>Prayer Times</a> tab.</p>
         </div>
       </div>

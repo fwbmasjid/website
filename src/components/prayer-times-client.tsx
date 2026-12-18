@@ -93,7 +93,7 @@ export default function PrayerTimesClient({ prayerTimes: initialPrayerTimes, jam
     <div className="page-enter" style={{ maxWidth: 1100, margin: "0 auto", padding: "52px 24px 80px" }}>
       <div style={{ marginBottom: 48 }}>
         <GoldLabel>Fort Walton Beach, Florida</GoldLabel>
-        <h1 style={{ fontFamily: "Georgia,serif", fontSize: "clamp(32px,5vw,52px)", fontWeight: 600, marginBottom: 10 }}>Prayer Times</h1>
+        <h1 style={{ fontFamily: "Lora,Georgia,serif", fontSize: "clamp(32px,5vw,52px)", fontWeight: 600, marginBottom: 10 }}>Prayer Times</h1>
         <p style={{ fontSize: 16, color: FWB.textMuted, lineHeight: 1.7 }}>Daily prayer schedule for the Islamic Da’awa Center of Fort Walton Beach. Times are calculated automatically.</p>
       </div>
 
@@ -107,16 +107,16 @@ export default function PrayerTimesClient({ prayerTimes: initialPrayerTimes, jam
         }}>
           <div className="geo-bg" style={{ position: "absolute", inset: 0, opacity: 0.5 }} />
           <div style={{ position: "relative" }}>
-            <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: FWB.accent, fontFamily: "Arial,Helvetica,sans-serif", marginBottom: 8 }}>Up Next</div>
-            <div style={{ fontFamily: "Georgia,serif", fontSize: "clamp(24px,3vw,36px)", fontWeight: 600, color: "#fff" }}>{nextName}</div>
+            <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: FWB.accent, fontFamily: "Manrope,Arial,Helvetica,sans-serif", marginBottom: 8 }}>Up Next</div>
+            <div style={{ fontFamily: "Lora,Georgia,serif", fontSize: "clamp(24px,3vw,36px)", fontWeight: 600, color: "#fff" }}>{nextName}</div>
           </div>
           <div style={{ position: "relative", textAlign: "center" }}>
-            <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: ".1em", textTransform: "uppercase", color: "rgba(255,255,255,.65)", fontFamily: "Arial,Helvetica,sans-serif", marginBottom: 6 }}>Time Remaining</div>
-            <div style={{ fontFamily: "Georgia,serif", fontSize: "clamp(40px,6vw,68px)", fontWeight: 600, color: FWB.accent, letterSpacing: ".05em", lineHeight: 1 }}>{countdown}</div>
+            <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: ".1em", textTransform: "uppercase", color: "rgba(255,255,255,.65)", fontFamily: "Manrope,Arial,Helvetica,sans-serif", marginBottom: 6 }}>Time Remaining</div>
+            <div style={{ fontFamily: "Lora,Georgia,serif", fontSize: "clamp(40px,6vw,68px)", fontWeight: 600, color: FWB.accent, letterSpacing: ".05em", lineHeight: 1 }}>{countdown}</div>
           </div>
           <div style={{ position: "relative", textAlign: "right" }}>
             <div className="arabic-text" style={{ fontSize: 22, color: FWB.accent, marginBottom: 6 }}>حَافِظُوا عَلَى الصَّلَوَاتِ</div>
-            <div style={{ fontSize: 12, color: "rgba(255,255,255,.5)", fontFamily: "Arial,Helvetica,sans-serif", fontStyle: "italic" }}>
+            <div style={{ fontSize: 12, color: "rgba(255,255,255,.5)", fontFamily: "Manrope,Arial,Helvetica,sans-serif", fontStyle: "italic" }}>
               &ldquo;Guard strictly the prayers&rdquo; — Quran 2:238
             </div>
           </div>
@@ -138,20 +138,20 @@ export default function PrayerTimesClient({ prayerTimes: initialPrayerTimes, jam
                 transform: isCur ? "translateY(-3px) scale(1.03)" : "none",
                 transition: "all .25s", position: "relative",
               }}>
-                {isCur && <div style={{ position: "absolute", top: -10, left: "50%", transform: "translateX(-50%)", background: FWB.gold, color: "#fff", fontSize: 9, fontWeight: 700, padding: "2px 10px", borderRadius: 0, fontFamily: "Arial,Helvetica,sans-serif", letterSpacing: ".06em", whiteSpace: "nowrap" }}>CURRENT</div>}
-                {isNext && !isCur && <div style={{ position: "absolute", top: -10, left: "50%", transform: "translateX(-50%)", background: FWB.bgCard2, color: FWB.primary, fontSize: 9, fontWeight: 700, padding: "2px 8px", borderRadius: 0, border: `1px solid ${FWB.primary}33`, fontFamily: "Arial,Helvetica,sans-serif", whiteSpace: "nowrap" }}>UP NEXT</div>}
+                {isCur && <div style={{ position: "absolute", top: -10, left: "50%", transform: "translateX(-50%)", background: FWB.gold, color: "#fff", fontSize: 9, fontWeight: 700, padding: "2px 10px", borderRadius: 0, fontFamily: "Manrope,Arial,Helvetica,sans-serif", letterSpacing: ".06em", whiteSpace: "nowrap" }}>CURRENT</div>}
+                {isNext && !isCur && <div style={{ position: "absolute", top: -10, left: "50%", transform: "translateX(-50%)", background: FWB.bgCard2, color: FWB.primary, fontSize: 9, fontWeight: 700, padding: "2px 8px", borderRadius: 0, border: `1px solid ${FWB.primary}33`, fontFamily: "Manrope,Arial,Helvetica,sans-serif", whiteSpace: "nowrap" }}>UP NEXT</div>}
 
-                <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: isCur ? "rgba(255,255,255,.65)" : FWB.textMuted, marginBottom: 8, fontFamily: "Arial,Helvetica,sans-serif" }}>{p.name}</div>
+                <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: isCur ? "rgba(255,255,255,.65)" : FWB.textMuted, marginBottom: 8, fontFamily: "Manrope,Arial,Helvetica,sans-serif" }}>{p.name}</div>
 
                 <div style={{ marginBottom: 4 }}>
-                  <div style={{ fontSize: 9, fontWeight: 600, letterSpacing: ".08em", textTransform: "uppercase", color: isCur ? "rgba(255,255,255,.5)" : FWB.textMuted, fontFamily: "Arial,Helvetica,sans-serif", marginBottom: 2 }}>Adhan</div>
-                  <div style={{ fontFamily: "Georgia,serif", fontSize: 22, fontWeight: 600, color: isCur ? "#fff" : FWB.text }}>{p.display}</div>
+                  <div style={{ fontSize: 9, fontWeight: 600, letterSpacing: ".08em", textTransform: "uppercase", color: isCur ? "rgba(255,255,255,.5)" : FWB.textMuted, fontFamily: "Manrope,Arial,Helvetica,sans-serif", marginBottom: 2 }}>Adhan</div>
+                  <div style={{ fontFamily: "Lora,Georgia,serif", fontSize: 22, fontWeight: 600, color: isCur ? "#fff" : FWB.text }}>{p.display}</div>
                 </div>
 
                 {p.jamaat && (
                   <div style={{ marginTop: 8, paddingTop: 8, borderTop: `1px solid ${isCur ? "rgba(255,255,255,.2)" : FWB.border}` }}>
-                    <div style={{ fontSize: 9, fontWeight: 600, letterSpacing: ".08em", textTransform: "uppercase", color: isCur ? "rgba(255,255,255,.75)" : FWB.textMuted, fontFamily: "Arial,Helvetica,sans-serif", marginBottom: 2 }}>Jamaat</div>
-                    <div style={{ fontFamily: "Georgia,serif", fontSize: 20, fontWeight: 600, color: isCur ? "#fff" : FWB.goldDark }}>{p.jamaat}</div>
+                    <div style={{ fontSize: 9, fontWeight: 600, letterSpacing: ".08em", textTransform: "uppercase", color: isCur ? "rgba(255,255,255,.75)" : FWB.textMuted, fontFamily: "Manrope,Arial,Helvetica,sans-serif", marginBottom: 2 }}>Jamaat</div>
+                    <div style={{ fontFamily: "Lora,Georgia,serif", fontSize: 20, fontWeight: 600, color: isCur ? "#fff" : FWB.goldDark }}>{p.jamaat}</div>
                   </div>
                 )}
               </div>
@@ -164,16 +164,16 @@ export default function PrayerTimesClient({ prayerTimes: initialPrayerTimes, jam
             background: "#fff", border: `1px solid ${FWB.border}`,
             boxShadow: "var(--shadow-sm)",
           }}>
-            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: FWB.textMuted, marginBottom: 8, fontFamily: "Arial,Helvetica,sans-serif" }}>Sunrise</div>
-            <div style={{ fontFamily: "Georgia,serif", fontSize: 22, fontWeight: 600, color: FWB.text }}>{prayerTimes.sunrise}</div>
+            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: FWB.textMuted, marginBottom: 8, fontFamily: "Manrope,Arial,Helvetica,sans-serif" }}>Sunrise</div>
+            <div style={{ fontFamily: "Lora,Georgia,serif", fontSize: 22, fontWeight: 600, color: FWB.text }}>{prayerTimes.sunrise}</div>
           </div>
         </div>
 
         {/* Jumuah section */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 24, marginBottom: 48 }}>
           <div style={{ border: `1px solid ${FWB.gold}44`, borderRadius: 0, padding: 28, background: `${FWB.gold}08` }}>
-            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: FWB.gold, fontFamily: "Arial,Helvetica,sans-serif", marginBottom: 8 }}>Every Friday</div>
-            <h2 style={{ fontFamily: "Georgia,serif", fontSize: 28, fontWeight: 600, marginBottom: 20 }}>Jumuah Prayer</h2>
+            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: FWB.gold, fontFamily: "Manrope,Arial,Helvetica,sans-serif", marginBottom: 8 }}>Every Friday</div>
+            <h2 style={{ fontFamily: "Lora,Georgia,serif", fontSize: 28, fontWeight: 600, marginBottom: 20 }}>Jumuah Prayer</h2>
             {jumuahItems.map((j) => (
               <div key={j.label} style={{ padding: "12px 0", borderBottom: `1px solid ${FWB.border}` }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
@@ -200,7 +200,7 @@ export default function PrayerTimesClient({ prayerTimes: initialPrayerTimes, jam
           </div>
 
           <div style={{ border: `1px solid ${FWB.border}`, borderRadius: 0, padding: 28, background: "#fff" }}>
-            <h3 style={{ fontFamily: "Georgia,serif", fontSize: 22, fontWeight: 600, marginBottom: 14 }}>Notes on Prayer Times</h3>
+            <h3 style={{ fontFamily: "Lora,Georgia,serif", fontSize: 22, fontWeight: 600, marginBottom: 14 }}>Notes on Prayer Times</h3>
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               {[
                 "Adhan times are calculated automatically based on the sun's position in Fort Walton Beach, FL.",

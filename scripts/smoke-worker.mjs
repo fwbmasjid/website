@@ -44,7 +44,13 @@ for(const [from,to] of [["/programs","/programs-and-services"],["/board","/about
 }
 assert.ok(!/(href="\/ramadan"|href="\/impact"|href="\/board"|href="\/services")/.test(await (await expectStatus("/",200)).text()));
 const sitemap=await (await expectStatus("/sitemap.xml",200)).text();assert.ok(sitemap.includes("https://fwbmasjid.org/programs-and-services"));assert.ok(!/fwbmasjid\.org\/(ramadan|impact|board|services|programs)</.test(sitemap));
+const homePage=await(await expectStatus("/",200)).text();
+assert.ok(homePage.includes('/brand/fwb-logo.svg'));assert.ok(homePage.includes('/brand/fwb-logo-reverse.svg'));
+for(const asset of ["/brand/fwb-logo.svg","/brand/fwb-logo-reverse.svg","/brand/fwb-mark.svg","/fonts/manrope/manrope-400.woff","/fonts/lora/lora-700.woff"]){
+  const response=await expectStatus(asset,200);assert.ok((await response.arrayBuffer()).byteLength>300);
+}
 const displayPage=await(await expectStatus("/display",200)).text();
+assert.ok(displayPage.includes('/brand/fwb-mark.svg'));
 for(const token of ["tv-display","tv-prayer-grid","Next adhan","Iqamah","Central Time","Jumu’ah"])assert.ok(displayPage.includes(token),token+" absent from TV");
 assert.ok(!displayPage.includes('class="site-header"'));
 
@@ -82,8 +88,14 @@ const uploaded=await (await expectStatus("/api/admin/upload",200,{method:"POST",
 assert.match(uploaded.url,/^\/api\/media\/[\w-]+\.png$/);
 const binary=await expectStatus(uploaded.url,200);assert.equal(binary.headers.get("content-type"),"image/png");assert.deepEqual(Buffer.from(await binary.arrayBuffer()),pixel);
 const library=await (await expectStatus("/api/admin/media",200,{headers:{cookie}})).json();
-assert.ok(library.assets.some(a=>a.url===uploaded.url));console.log("MEDIA: real upload, byte-for-byte read and R2 listing succeeded");
+assert.ok(library.assets.some(a=>a.url===uploaded.url));assert.ok(library.assets.some(a=>a.url==="/brand/fwb-logo.svg"));console.log("MEDIA: real upload, byte-for-byte read and R2 listing succeeded");
 await expectStatus("/api/admin/media",400,json("POST",{slot:"home",url:"https://untrusted.example/pixel.png",alt:"bad"},cookie));
+await expectStatus("/api/admin/media",400,json("POST",{slot:"logo",url:"/uploads/untrusted.svg",alt:"bad"},cookie));
+await expectStatus("/api/admin/media",200,json("POST",{slot:"logo",url:"/brand/fwb-logo.svg",alt:"FWB Masjid"},cookie));
+await expectStatus("/api/admin/media",200,json("POST",{slot:"logo",url:"",alt:""},cookie));
+assert.ok((await (await expectStatus("/",200)).text()).includes('/brand/fwb-logo.svg'));
+console.log("BRAND: official vector logo, favicon source, fonts, media library selection and SVG upload restrictions passed");
+
 await expectStatus("/api/admin/media",200,json("POST",{slot:"home",url:uploaded.url,alt:"Local test image"},cookie));
 const placed=await (await expectStatus("/api/media/placements",200)).json();
 assert.equal(placed.placements.home.url,uploaded.url);

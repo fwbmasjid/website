@@ -52,7 +52,7 @@ export default function BoardTab() {
       <TabHeader icon={<Users className="h-6 w-6" />} title="Board Members" description="Listed on the About page in the order shown here. Use the arrows to reorder (e.g. President first)." siteHref="/about" />
       <div style={twoColGrid}>
         <form onSubmit={save} style={panelStyle}>
-          <h3 style={{ fontFamily: "Georgia,serif", fontSize: 21, fontWeight: 600, color: FWB.primary }}>{editingId ? "Edit board member" : "Add a board member"}</h3>
+          <h3 style={{ fontFamily: "Lora,Georgia,serif", fontSize: 21, fontWeight: 600, color: FWB.primary }}>{editingId ? "Edit board member" : "Add a board member"}</h3>
           <Field label="Portrait"><ImageUpload value={form.image} onChange={image=>setForm({...form,image})}/></Field>
           <Field label="Full name" htmlFor="b-name">
             <input id="b-name" type="text" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required maxLength={120} style={inputStyle} placeholder="Full name" />
@@ -89,7 +89,7 @@ export default function BoardTab() {
             >
               <div style={{ display: "flex", gap: 10, alignItems: "baseline", flexWrap: "wrap" }}>
                 <span style={{ fontSize: 13, color: FWB.textMuted, fontWeight: 700 }}>{i + 1}.</span>
-                <h4 style={{ fontFamily: "Georgia,serif", fontSize: 19, fontWeight: 600, color: FWB.text }}>{b.name}</h4>
+                <h4 style={{ fontFamily: "Lora,Georgia,serif", fontSize: 19, fontWeight: 600, color: FWB.text }}>{b.name}</h4>
                 <span style={{ fontSize: 14, color: FWB.primary, fontWeight: 600 }}>{b.role}</span>
               </div>
             </ItemCard>

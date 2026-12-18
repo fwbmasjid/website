@@ -11,7 +11,7 @@ export const inputStyle: React.CSSProperties = {
   border: `1px solid ${FWB.border}`,
   borderRadius: 0,
   fontSize: 15,
-  fontFamily: "Arial,Helvetica,sans-serif",
+  fontFamily: "Manrope,Arial,Helvetica,sans-serif",
   background: "#fff",
   color: FWB.text,
   outline: "none",
@@ -23,11 +23,11 @@ export const labelStyle: React.CSSProperties = {
   fontSize: 13,
   fontWeight: 600,
   color: FWB.text,
-  fontFamily: "Arial,Helvetica,sans-serif",
+  fontFamily: "Manrope,Arial,Helvetica,sans-serif",
   marginBottom: 6,
 };
 
-export const hintStyle: React.CSSProperties = { fontSize: 12.5, color: FWB.textMuted, marginTop: 5, lineHeight: 1.5, fontFamily: "Arial,Helvetica,sans-serif" };
+export const hintStyle: React.CSSProperties = { fontSize: 12.5, color: FWB.textMuted, marginTop: 5, lineHeight: 1.5, fontFamily: "Manrope,Arial,Helvetica,sans-serif" };
 
 export const panelStyle: React.CSSProperties = {
   background: "#fff",
@@ -40,7 +40,7 @@ export const panelStyle: React.CSSProperties = {
 };
 
 export const listHeadingStyle: React.CSSProperties = {
-  fontFamily: "Arial,Helvetica,sans-serif",
+  fontFamily: "Manrope,Arial,Helvetica,sans-serif",
   fontSize: 12,
   fontWeight: 700,
   letterSpacing: ".08em",
@@ -130,7 +130,7 @@ export function StatusNote({ status, onClose }: { status: Status; onClose?: () =
         boxShadow: "0 8px 28px rgba(0,0,0,.18)",
         fontSize: 14,
         lineHeight: 1.5,
-        fontFamily: "Arial,Helvetica,sans-serif",
+        fontFamily: "Manrope,Arial,Helvetica,sans-serif",
         padding: "10px 14px",
         borderRadius: 0,
         color: ok ? "#1b5e20" : "#b71c1c",
@@ -240,7 +240,7 @@ export function TabHeader({ icon, title, description, siteHref, siteLabel }: {
   return (
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16, flexWrap: "wrap", marginBottom: 22 }}>
       <div style={{ minWidth: 0, flex: "1 1 320px" }}>
-        <h2 style={{ fontFamily: "Georgia,serif", fontSize: 28, fontWeight: 600, display: "flex", alignItems: "center", gap: 10, color: FWB.text }}>
+        <h2 style={{ fontFamily: "Lora,Georgia,serif", fontSize: 28, fontWeight: 600, display: "flex", alignItems: "center", gap: 10, color: FWB.text }}>
           <span style={{ color: FWB.primary, display: "inline-flex" }}>{icon}</span>
           {title}
         </h2>
@@ -267,7 +267,7 @@ export function Field({ label, hint, children, htmlFor }: { label: string; hint?
 
 export function Checkbox({ id, checked, onChange, label, hint }: { id: string; checked: boolean; onChange: (v: boolean) => void; label: string; hint?: string }) {
   return (
-    <label htmlFor={id} style={{ display: "flex", gap: 10, alignItems: "flex-start", cursor: "pointer", fontFamily: "Arial,Helvetica,sans-serif" }}>
+    <label htmlFor={id} style={{ display: "flex", gap: 10, alignItems: "flex-start", cursor: "pointer", fontFamily: "Manrope,Arial,Helvetica,sans-serif" }}>
       <input id={id} type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} style={{ width: 20, height: 20, marginTop: 1, accentColor: FWB.primary, flexShrink: 0 }} />
       <span>
         <span style={{ fontSize: 14.5, fontWeight: 600, color: FWB.text }}>{label}</span>
@@ -307,7 +307,7 @@ export function Button({ children, onClick, type = "button", variant = "primary"
         borderRadius: 0,
         fontSize: 14,
         fontWeight: 600,
-        fontFamily: "Arial,Helvetica,sans-serif",
+        fontFamily: "Manrope,Arial,Helvetica,sans-serif",
         cursor: busy || disabled ? "default" : "pointer",
         opacity: busy || disabled ? 0.6 : 1,
         whiteSpace: "nowrap",
@@ -330,7 +330,7 @@ const smallBtn: React.CSSProperties = {
   borderRadius: 0,
   fontSize: 13,
   fontWeight: 600,
-  fontFamily: "Arial,Helvetica,sans-serif",
+  fontFamily: "Manrope,Arial,Helvetica,sans-serif",
   cursor: "pointer",
   background: "#fff",
   whiteSpace: "nowrap",
@@ -398,14 +398,14 @@ export function Badge({ children, tone = "neutral" }: { children: React.ReactNod
     blue: { bg: "#e5f0f3", fg: FWB.primary },
   }[tone];
   return (
-    <span style={{ display: "inline-block", fontSize: 11.5, fontWeight: 700, fontFamily: "Arial,Helvetica,sans-serif", padding: "2px 8px", borderRadius: 0, background: tones.bg, color: tones.fg, marginRight: 6, verticalAlign: "middle", whiteSpace: "nowrap" }}>
+    <span style={{ display: "inline-block", fontSize: 11.5, fontWeight: 700, fontFamily: "Manrope,Arial,Helvetica,sans-serif", padding: "2px 8px", borderRadius: 0, background: tones.bg, color: tones.fg, marginRight: 6, verticalAlign: "middle", whiteSpace: "nowrap" }}>
       {children}
     </span>
   );
 }
 
 export function EmptyState({ loading, error, onRetry, children }: { loading: boolean; error: string; onRetry: () => void; children: React.ReactNode }) {
-  const box: React.CSSProperties = { padding: 24, textAlign: "center", color: FWB.textMuted, border: `1px dashed ${FWB.border}`, borderRadius: 0, fontSize: 14, fontFamily: "Arial,Helvetica,sans-serif" };
+  const box: React.CSSProperties = { padding: 24, textAlign: "center", color: FWB.textMuted, border: `1px dashed ${FWB.border}`, borderRadius: 0, fontSize: 14, fontFamily: "Manrope,Arial,Helvetica,sans-serif" };
   if (loading) return <div style={box}><Loader2 className="h-5 w-5 animate-spin" style={{ margin: "0 auto 6px" }} />Loading…</div>;
   if (error) {
     return (

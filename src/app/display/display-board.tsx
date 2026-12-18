@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
+import { brandLogo } from "@/lib/brand";
 import { masjid } from "@/config/masjid";
 import { calculateAdhanForDay } from "@/lib/prayer-calculation";
 import { addDays, fmt12From24, fmtDateTime12, todayISOInTZ } from "@/lib/time";
@@ -103,10 +104,10 @@ export default function DisplayBoard({initialNow,initialJamaat,initialMedia,addr
   const clock=clockFormat.formatToParts(now),part=(key:string)=>clock.find(p=>p.type===key)?.value||"";
   const nextName=friday&&next.key==="dhuhr"?"Jumu’ah (Dhuhr)":label(next.key);
   const slots=jamaat?.jummah||[];
-  const showMedia=!!media.display;
+  const showMedia=!!media.display,logo=brandLogo(media.logo,"mark");
   return <main className="tv-display" aria-label="Masjid prayer times display">
     <header className="tv-header">
-      <div className="tv-brand">{media.logo&&<img className="tv-logo" src={media.logo.url} alt={media.logo.alt}/>}<div><h1>FWB Masjid</h1><p>Islamic Da’awa Center · Fort Walton Beach</p><time dateTime={dayKey}>{dateFormat.format(now)}</time></div></div>
+      <div className="tv-brand"><img className="tv-logo" src={logo.url} alt="" width={116} height={116}/><div><h1>FWB Masjid</h1><p>Islamic Da’awa Center · Fort Walton Beach</p><time dateTime={dayKey}>{dateFormat.format(now)}</time></div></div>
       <section className="tv-countdown" aria-label="Next adhan">
         <div className="tv-countdown-label"><strong>Next adhan</strong><span>{nextName}{next.tomorrow?" · Tomorrow":""}</span></div>
         <div className="tv-countdown-value">{countdown}</div>

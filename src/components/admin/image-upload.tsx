@@ -62,7 +62,7 @@ export default function ImageUpload({ value, onChange }: { value: string; onChan
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={uploading}
-          style={{ width: "100%", padding: "22px 16px", border: `1.5px dashed ${FWB.border}`, borderRadius: 0, background: FWB.bgCard, color: FWB.primary, cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", gap: 6, fontSize: 14, fontWeight: 600, fontFamily: "Arial,Helvetica,sans-serif" }}
+          style={{ width: "100%", padding: "22px 16px", border: `1.5px dashed ${FWB.border}`, borderRadius: 0, background: FWB.bgCard, color: FWB.primary, cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", gap: 6, fontSize: 14, fontWeight: 600, fontFamily: "Manrope,Arial,Helvetica,sans-serif" }}
         >
           {uploading ? <Loader2 className="h-6 w-6 animate-spin" /> : <ImagePlus className="h-6 w-6" />}
           {uploading ? "Uploading…" : "Add a photo"}

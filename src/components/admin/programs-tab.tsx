@@ -60,7 +60,7 @@ export default function ProgramsTab() {
       <TabHeader icon={<BookOpen className="h-6 w-6" />} title="Programs" description="Regular programs (Sunday School, halaqas…) listed on the About page. Hide a program while it's paused instead of deleting it." siteHref="/about" />
       <div style={twoColGrid}>
         <form onSubmit={save} style={panelStyle}>
-          <h3 style={{ fontFamily: "Georgia,serif", fontSize: 21, fontWeight: 600, color: FWB.primary }}>{editingId ? "Edit program" : "Add a program"}</h3>
+          <h3 style={{ fontFamily: "Lora,Georgia,serif", fontSize: 21, fontWeight: 600, color: FWB.primary }}>{editingId ? "Edit program" : "Add a program"}</h3>
           <div style={{ display: "flex", gap: 12, alignItems: "flex-end" }}>
             <div>
               <label style={labelStyle} htmlFor="pg-icon">Icon</label>
@@ -115,7 +115,7 @@ export default function ProgramsTab() {
               <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
                 <span style={{ fontSize: 26, lineHeight: 1 }}>{p.icon}</span>
                 <div style={{ minWidth: 0 }}>
-                  <h4 style={{ fontFamily: "Georgia,serif", fontSize: 19, fontWeight: 600, color: FWB.text }}>
+                  <h4 style={{ fontFamily: "Lora,Georgia,serif", fontSize: 19, fontWeight: 600, color: FWB.text }}>
                     {p.title} {!p.active && <Badge>Hidden</Badge>}
                   </h4>
                   {p.schedule && <div style={{ fontSize: 13.5, color: FWB.primary, fontWeight: 600, marginTop: 2 }}>{p.schedule}</div>}

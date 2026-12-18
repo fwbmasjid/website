@@ -1,3 +1,4 @@
+import { BRAND_LOGO } from "./brand";
 import { remoteRead, remoteWrite, remoteReadFile } from "./remote-storage";
 import { cloudflareStorage } from "./cloudflare-storage";
 import { readdir, stat } from "node:fs/promises";
@@ -11,7 +12,7 @@ export async function getMediaPlacements(): Promise<MediaPlacements> {
 
 export async function setMediaPlacement(slot: MediaSlot, placement: { url: string; alt: string }) {
   if (placement.url && !isUploadUrl(placement.url)) throw new Error("Invalid image URL");
-  if (placement.url && !bundledMedia.some(name=>placement.url==="/uploads/"+name) && !(await remoteReadFile(placement.url.split("/").at(-1)!))) {
+  if (placement.url && placement.url!==BRAND_LOGO && !bundledMedia.some(name=>placement.url==="/uploads/"+name) && !(await remoteReadFile(placement.url.split("/").at(-1)!))) {
     throw new Error("The selected photo does not exist.");
   }
   const placements = await getMediaPlacements();
@@ -24,6 +25,7 @@ export async function setMediaPlacement(slot: MediaSlot, placement: { url: strin
 
 export async function listMedia(): Promise<MediaAsset[]> {
   const assets = new Map<string, MediaAsset>();
+  assets.set("fwb-logo.svg",{name:"fwb-logo.svg",url:BRAND_LOGO});
   // Retain all previously uploaded files, independent of the pages using them.
   const storage = cloudflareStorage();
   if (storage?.listUploads) {

@@ -85,7 +85,7 @@ export default function AnnouncementsTab() {
 
       <div style={twoColGrid}>
         <form onSubmit={save} style={panelStyle}>
-          <h3 style={{ fontFamily: "Georgia,serif", fontSize: 21, fontWeight: 600, color: FWB.primary }}>
+          <h3 style={{ fontFamily: "Lora,Georgia,serif", fontSize: 21, fontWeight: 600, color: FWB.primary }}>
             {editingId ? "Edit announcement" : "New announcement"}
           </h3>
 
@@ -178,7 +178,7 @@ export default function AnnouncementsTab() {
                   {a.priority === "urgent" && <Badge tone="red">Urgent</Badge>}
                   {st === "live" && a.expiresOn && <Badge tone="gold">Until {fmtDate(a.expiresOn, { month: "short", day: "numeric" })}</Badge>}
                 </div>
-                <h4 style={{ fontFamily: "Georgia,serif", fontSize: 19, fontWeight: 600, color: FWB.text }}>{a.title}</h4>
+                <h4 style={{ fontFamily: "Lora,Georgia,serif", fontSize: 19, fontWeight: 600, color: FWB.text }}>{a.title}</h4>
                 <p style={{ fontSize: 14, color: FWB.textMuted, lineHeight: 1.55, whiteSpace: "pre-line", marginTop: 4, display: "-webkit-box", WebkitLineClamp: 4, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{a.body}</p>
                 {a.created_at && <p style={{ fontSize: 12, color: FWB.textMuted, marginTop: 6 }}>Posted {new Date(a.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</p>}
               </ItemCard>

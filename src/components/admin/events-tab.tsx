@@ -126,7 +126,7 @@ export default function EventsTab() {
         {ev.recurring && <Badge tone="blue">Weekly</Badge>}
         <Badge>{categoryLabel(ev.category)}</Badge>
       </div>
-      <h4 style={{ fontFamily: "Georgia,serif", fontSize: 19, fontWeight: 600, color: FWB.text }}>{ev.title}</h4>
+      <h4 style={{ fontFamily: "Lora,Georgia,serif", fontSize: 19, fontWeight: 600, color: FWB.text }}>{ev.title}</h4>
       <div style={{ fontSize: 13.5, color: FWB.primary, fontWeight: 600, margin: "3px 0 4px" }}>{eventWhen(ev)}</div>
       {ev.location && <div style={{ fontSize: 13, color: FWB.textMuted }}>📍 {ev.location}</div>}
       <p style={{ fontSize: 14, color: FWB.textMuted, lineHeight: 1.55, marginTop: 4, display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{ev.description}</p>
@@ -144,7 +144,7 @@ export default function EventsTab() {
 
       <div style={twoColGrid}>
         <form onSubmit={save} style={panelStyle}>
-          <h3 style={{ fontFamily: "Georgia,serif", fontSize: 21, fontWeight: 600, color: FWB.primary }}>{editingId ? "Edit event" : "Add an event"}</h3>
+          <h3 style={{ fontFamily: "Lora,Georgia,serif", fontSize: 21, fontWeight: 600, color: FWB.primary }}>{editingId ? "Edit event" : "Add an event"}</h3>
 
           <Field label="Event name" htmlFor="ev-title">
             <input id="ev-title" type="text" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} required maxLength={160} style={inputStyle} placeholder="e.g. Community Iftar" />

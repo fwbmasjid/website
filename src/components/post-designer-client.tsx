@@ -1,4 +1,5 @@
 "use client";
+import { brandLogo } from "@/lib/brand";
 import { useMedia } from "@/lib/use-media";
 
 import React, { useEffect, useRef, useState } from "react";
@@ -8,11 +9,11 @@ import { toBlob } from "html-to-image";
 import { ArrowLeft } from "lucide-react";
 import { FWB, GoldLabel } from "./ui-primitives";
 
-// Fonts: the site registers Cormorant/Inter through next/font (see layout) and the
+// Fonts: the site self-hosts Lora and Manrope, and the
 // Arabic "Madina" face in globals.css. We reference the same families the rest of
 // the site uses so exports match what's on screen.
-const F_SERIF = "Cormorant Garamond, serif";
-const F_SANS = "Inter, sans-serif";
+const F_SERIF = "Lora, Georgia, serif";
+const F_SANS = "Manrope, Arial, sans-serif";
 const F_ARABIC = '"Madina", serif';
 
 // ── Formats ───────────────────────────────────────────────────────────────────
@@ -55,13 +56,13 @@ const IG_THEMES: Record<ThemeKey, PostTheme> = {
     logoInvert: true,
   },
   emerald: {
-    label: "Emerald",
-    swatch: ["#0d3a2c", "#c8a96e"],
-    bg: "linear-gradient(160deg,#125140 0%,#0d3a2c 55%,#07231b 100%)",
-    ink: "#f2f9f4",
-    sub: "rgba(242,249,244,.74)",
-    accent: "#d9be8a",
-    frame: "rgba(217,190,138,.5)",
+    label: "FWB Navy & Emerald",
+    swatch: ["#285676", "#05bd6b"],
+    bg: "linear-gradient(160deg,#285676 0%,#17384f 55%,#0d293d 100%)",
+    ink: "#f8fafc",
+    sub: "rgba(248,250,252,.78)",
+    accent: "#6fe5ac",
+    frame: "rgba(111,229,172,.5)",
     patOpacity: 0.45,
     logoInvert: true,
   },
@@ -262,7 +263,7 @@ function IgCanvas({
       {/* footer / brand */}
       <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", gap: 16, paddingBottom: pad + 10 }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={media.logo?.url || "/uploads/logo.png"} alt={media.logo?.alt || "FWB"} crossOrigin="anonymous" style={{ height: format === "story" ? 96 : 80, filter: t.logoInvert ? "brightness(0) invert(1)" : "none", opacity: 0.95 }} />
+        <img src={brandLogo(media.logo,t.logoInvert?"reverse":"primary").url} alt={brandLogo(media.logo).alt} crossOrigin="anonymous" style={{ height: format === "story" ? 96 : 80,  opacity: 0.95 }} />
         <div style={{ fontSize: 24, letterSpacing: ".22em", textTransform: "uppercase", color: t.sub, fontFamily: F_SANS, fontWeight: 500 }}>Islamic Da’awa Center of Fort Walton Beach</div>
       </div>
     </div>
@@ -451,7 +452,7 @@ const IG_FIELD_LABELS: Record<string, string> = {
 // ── Main page ───────────────────────────────────────────────────────────────────
 export default function PostDesignerClient() {
   const [format, setFormat] = useState<FormatKey>("portrait");
-  const [theme, setTheme] = useState<ThemeKey>("andalusian");
+  const [theme, setTheme] = useState<ThemeKey>("emerald");
   const [template, setTemplate] = useState<string>("event");
   const [allFields, setAllFields] = useState<Record<string, Fields>>(() => JSON.parse(JSON.stringify(IG_DEFAULTS)));
   const [busy, setBusy] = useState(false);

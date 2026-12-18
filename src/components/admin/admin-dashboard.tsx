@@ -70,11 +70,11 @@ function Dashboard({ user }: { user: AdminUser }) {
     <div style={{ maxWidth: 1100, margin: "0 auto", padding: "28px 16px 80px" }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 20, flexWrap: "wrap", gap: 12 }}>
         <div>
-          <h1 style={{ fontFamily: "Georgia,serif", fontSize: 32, fontWeight: 600, color: FWB.text, lineHeight: 1.1 }}>Assalamu alaikum</h1>
+          <h1 style={{ fontFamily: "Lora,Georgia,serif", fontSize: 32, fontWeight: 600, color: FWB.text, lineHeight: 1.1 }}>Assalamu alaikum</h1>
           <p style={{ fontSize: 14, color: FWB.textMuted, marginTop: 2 }}>Signed in as <strong style={{ color: FWB.text }}>{user.email}</strong></p>
         </div>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <a href="/admin/post-designer" style={{ display: "inline-flex", alignItems: "center", gap: 6, minHeight: 40, padding: "8px 14px", borderRadius: 0, fontSize: 14, fontWeight: 600, background: FWB.gold, color: FWB.text, textDecoration: "none" }}>
+          <a href="/admin/post-designer" style={{ display: "inline-flex", alignItems: "center", gap: 6, minHeight: 40, padding: "8px 14px", borderRadius: 0, fontSize: 14, fontWeight: 600, background: FWB.gold, color: "#fff", textDecoration: "none" }}>
             <ImageIcon className="h-4 w-4" /> Make a social post
           </a>
           <button type="button" onClick={logout} style={{ display: "inline-flex", alignItems: "center", gap: 6, minHeight: 40, padding: "8px 14px", borderRadius: 0, fontSize: 14, fontWeight: 600, background: "#fff", color: FWB.primary, border: `1px solid ${FWB.primary}`, cursor: "pointer" }}>
@@ -93,7 +93,7 @@ function Dashboard({ user }: { user: AdminUser }) {
               type="button"
               onClick={() => go(key)}
               aria-current={active ? "page" : undefined}
-              style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 42, padding: "8px 12px", borderRadius: 0, fontSize: 14, fontWeight: 600, fontFamily: "Arial,Helvetica,sans-serif", cursor: "pointer", border: "none", textAlign: "left", background: active ? FWB.primary : "transparent", color: active ? "#fff" : FWB.text }}
+              style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 42, padding: "8px 12px", borderRadius: 0, fontSize: 14, fontWeight: 600, fontFamily: "Manrope,Arial,Helvetica,sans-serif", cursor: "pointer", border: "none", textAlign: "left", background: active ? FWB.primary : "transparent", color: active ? "#fff" : FWB.text }}
             >
               <Icon className="h-4 w-4" style={{ flexShrink: 0, color: active ? "#fff" : FWB.primary }} />
               {label}

@@ -133,7 +133,7 @@ export default function PrayerTab() {
 
       <form onSubmit={save} style={panelStyle}>
         <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 8, alignItems: "baseline" }}>
-          <h3 style={{ fontFamily: "Georgia,serif", fontSize: 21, fontWeight: 600, color: FWB.primary }}>Daily iqama times</h3>
+          <h3 style={{ fontFamily: "Lora,Georgia,serif", fontSize: 21, fontWeight: 600, color: FWB.primary }}>Daily iqama times</h3>
           {updated && (
             <span style={{ fontSize: 13, color: daysSince !== null && daysSince > 60 ? "#8a5a00" : FWB.textMuted }}>
               Last changed {updated.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
@@ -177,7 +177,7 @@ export default function PrayerTab() {
 
         <div style={{ borderTop: `1px solid ${FWB.border}`, paddingTop: 18 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 12 }}>
-            <h3 style={{ fontFamily: "Georgia,serif", fontSize: 21, fontWeight: 600, color: FWB.primary }}>Jumuah</h3>
+            <h3 style={{ fontFamily: "Lora,Georgia,serif", fontSize: 21, fontWeight: 600, color: FWB.primary }}>Jumuah</h3>
             {times.jummah.length < 4 && (
               <Button variant="secondary" onClick={() => set({ jummah: [...times.jummah, { khutbah: "", salah: "" }] })}>+ Add another Jumuah</Button>
             )}

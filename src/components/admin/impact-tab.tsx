@@ -52,7 +52,7 @@ export default function ImpactTab() {
       <TabHeader icon={<HeartHandshake className="h-6 w-6" />} title="Impact archive" description="Historical stories are retained here for administration. The standalone public Impact page has been retired." />
       <div style={twoColGrid}>
         <form onSubmit={save} style={panelStyle}>
-          <h3 style={{ fontFamily: "Georgia,serif", fontSize: 21, fontWeight: 600, color: FWB.primary }}>{editingId ? "Edit story" : "Add a story"}</h3>
+          <h3 style={{ fontFamily: "Lora,Georgia,serif", fontSize: 21, fontWeight: 600, color: FWB.primary }}>{editingId ? "Edit story" : "Add a story"}</h3>
           <Field label="Title" htmlFor="im-title">
             <input id="im-title" type="text" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} required maxLength={160} style={inputStyle} placeholder="e.g. Ramadan Food Drive" />
           </Field>
@@ -94,7 +94,7 @@ export default function ImpactTab() {
                   <img src={item.image} alt="" style={{ width: 72, height: 72, objectFit: "cover", borderRadius: 0, border: `1px solid ${FWB.border}`, flexShrink: 0 }} />
                 )}
                 <div style={{ minWidth: 0 }}>
-                  <h4 style={{ fontFamily: "Georgia,serif", fontSize: 19, fontWeight: 600, color: FWB.text }}>{item.title}</h4>
+                  <h4 style={{ fontFamily: "Lora,Georgia,serif", fontSize: 19, fontWeight: 600, color: FWB.text }}>{item.title}</h4>
                   {item.count && <div style={{ fontSize: 14, fontWeight: 700, color: FWB.primary, marginTop: 2 }}>{item.count}</div>}
                   <p style={{ fontSize: 14, color: FWB.textMuted, lineHeight: 1.55, marginTop: 4, display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{item.description}</p>
                 </div>

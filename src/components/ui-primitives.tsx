@@ -30,7 +30,7 @@ export function Btn({ children, variant = 'primary', onClick, href, style = {}, 
     borderRadius: 0,
     fontSize: fs,
     fontWeight: 500,
-    fontFamily: 'Inter, sans-serif',
+    fontFamily: 'Manrope, Arial, sans-serif',
     cursor: 'pointer',
     border: 'none',
     textDecoration: 'none',
@@ -86,7 +86,7 @@ export function GoldLabel({ children }: { children: React.ReactNode }) {
   return (
     <div style={{ display:'inline-flex', alignItems:'center', gap:10, marginBottom:12 }}>
       <span style={{ width:22, height:1.5, background:FWB.gold, display:'block' }}/>
-      <span style={{ fontSize:11, fontWeight:600, letterSpacing:'.14em', textTransform:'uppercase', color:FWB.gold, fontFamily:'Inter, sans-serif' }}>
+      <span style={{ fontSize:11, fontWeight:600, letterSpacing:'.14em', textTransform:'uppercase', color:FWB.gold, fontFamily:'Manrope, Arial, sans-serif' }}>
         {children}
       </span>
       <span style={{ width:22, height:1.5, background:FWB.gold, display:'block' }}/>
@@ -107,7 +107,7 @@ export function SectionHead({ label, title, sub, center, light }: SectionHeadPro
     <div style={{ textAlign: center ? 'center' : 'left', marginBottom: 40 }}>
       {label && <GoldLabel>{label}</GoldLabel>}
       <h2 style={{
-        fontFamily: 'Cormorant Garamond, serif',
+        fontFamily: 'Lora, Georgia, serif',
         fontWeight: 600,
         fontSize: 'clamp(26px,3.8vw,40px)',
         color: light ? '#fff' : FWB.text,
@@ -174,7 +174,7 @@ export function Tag({ children, color = 'gray' }: TagProps) {
       color:fg,
       letterSpacing:'.04em',
       textTransform:'capitalize',
-      fontFamily:'Inter, sans-serif'
+      fontFamily:'Manrope, Arial, sans-serif'
     }}>
       {children}
     </span>

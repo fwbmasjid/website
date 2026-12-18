@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
+import { BRAND_LOGO } from "@/lib/brand";
 import { FWB, Btn } from "./ui-primitives";
 
 export default function AdminLoginForm() {
@@ -39,7 +40,7 @@ export default function AdminLoginForm() {
     letterSpacing: ".08em",
     textTransform: "uppercase" as const,
     color: FWB.textMuted,
-    fontFamily: "Arial,Helvetica,sans-serif",
+    fontFamily: "Manrope,Arial,Helvetica,sans-serif",
     marginBottom: 5,
   };
 
@@ -49,15 +50,15 @@ export default function AdminLoginForm() {
     border: `1px solid ${FWB.border}`,
     borderRadius: 0,
     fontSize: 14,
-    fontFamily: "Arial,Helvetica,sans-serif",
+    fontFamily: "Manrope,Arial,Helvetica,sans-serif",
     outline: "none",
   };
 
   return (
     <div style={{ background: "#fff", border: `1px solid ${FWB.border}`, borderRadius: 0, padding: "40px 36px" }}>
       <div style={{ textAlign: "center", marginBottom: 28 }}>
-        <img src="/uploads/logo.png" alt="FWB" style={{ height: 48, marginBottom: 16, marginLeft: "auto", marginRight: "auto" }} />
-        <h1 style={{ fontFamily: "Georgia,serif", fontSize: 26, fontWeight: 600 }}>Admin Login</h1>
+        <img src={BRAND_LOGO} alt="FWB Masjid" style={{ height: 62, marginBottom: 16, marginLeft: "auto", marginRight: "auto" }} />
+        <h1 style={{ fontFamily: "Lora,Georgia,serif", fontSize: 26, fontWeight: 600 }}>Admin Login</h1>
         <p style={{ fontSize: 13, color: FWB.textMuted, marginTop: 4 }}>Restricted access — FWB staff only</p>
       </div>
 
