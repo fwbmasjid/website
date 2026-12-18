@@ -1,2 +1,35 @@
-# website
-Masjid Website
+# FWB Masjid website
+
+Adapted from Muhammad Asjad Rehman Hashmi's [open-source Islamic Center platform](https://github.com/asjad-rehman/opensource.islamic.center.platform).
+
+Next.js 16 + OpenNext for Cloudflare Workers. Independent branding, content, location, settings, cache namespace, and storage. No original masjid payment accounts, contact integrations, images, or content records are included.
+
+## Public website
+- Home, prayer times, about, events, community programs and services, resources, impact updates, contact.
+- Official existing ConnectMazjid prayer, leadership, event, donation and announcement widgets are retained. The official prayer times are authoritative. Calculated times and admin-set times are available under /calculated-prayer-times for reference, not as the official published schedule.
+- Ramadan hub with Taraweeh roster, multi-date iftar reservations, phone-only bookings and staff cancellations (closed until staff publishes the schedule).
+- Full-screen display with the official prayer schedule.
+- /donate: one-time or monthly preview, with no payment fields or transactions; existing ConnectMazjid portal remains accessible. Admin can later add verified Stripe Payment Links in Site Settings. For custom Stripe Checkout, provision a limited restricted API key and webhook signing secret in Cloudflare and implement server-side sessions and signed webhook handling; do not put secrets in the repository.
+
+## Development
+```sh
+npm ci
+npm run typecheck
+npm run build
+npm run cf:build
+npm run cf:preview
+```
+
+## Cloudflare deployment
+1. Create an isolated R2 bucket named `fwbmasjid-site-content`.
+2. Connect this repo to a new Worker named `fwbmasjid` using Workers Builds. Build command `npm run cf:build`; deploy command `npm run cf:deploy`. Node compatibility is declared in wrangler.jsonc. Durable Objects use SQLite (reservations and rate windows). The worker self-reference must target the same worker.
+3. Set `ADMIN_EMAIL`, `ADMIN_PASSWORD` (or bcrypt hash), and `JWT_SECRET` as Worker secrets. Login is disabled without proper credentials. Do not reuse credentials from another masjid.
+4. Test routes and integrations on the workers.dev preview, including official prayer widget, donation fallback, contact and admin persistence. Verify published schedule and payment destinations.
+5. Only after review, add custom domains fwbmasjid.org and www.fwbmasjid.org in Workers Settings > Domains & Routes. Preserve existing MX/TXT records and rollback records. The repository intentionally does not automatically overwrite existing production domain records.
+
+See .env.example for local development. The repository contains a public embed identifier from the existing website, not a Stripe or admin secret.
+
+## Content notes
+The address and phone are from public current listings, leadership and Qur’an session from the existing masjid website. Iqamah data in the staff reference view is an initial snapshot only; the published widget supersedes it. Verify contact details, schedule, official logo, and all content with masjid staff. No live payment was attempted.
+
+Source platform: Muhammad Asjad Rehman Hashmi. Data and deployment ownership: FWB Masjid.

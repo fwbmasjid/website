@@ -1,0 +1,20 @@
+[
+  {
+    "id": "fwb-quran",
+    "icon": "📖",
+    "title": "Sunday Qur’an Session",
+    "schedule": "Sundays · 11:30 AM until Dhuhr",
+    "note": "Open to all",
+    "description": "Come together to recite and learn the Qur’an.",
+    "active": true
+  },
+  {
+    "id": "fwb-jumuah",
+    "icon": "🕌",
+    "title": "Jumu’ah",
+    "schedule": "Fridays · Khutbah 1:00 PM · Salah 1:30 PM",
+    "note": "Check the official prayer calendar for changes",
+    "description": "Weekly Friday khutbah and congregational prayer.",
+    "active": true
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "fwb-imam",
+    "name": "Youssef Fdilat",
+    "role": "Imam"
+  },
+  {
+    "id": "fwb-member",
+    "name": "Ahsan Mohammad Nuri",
+    "role": "Member"
+  },
+  {
+    "id": "fwb-bookkeeper",
+    "name": "Rizwan Bakhshi",
+    "role": "Bookkeeper"
+  }
+]

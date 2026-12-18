@@ -1,0 +1,52 @@
+import type { Metadata } from "next";
+import "./globals.css";
+import SiteShell from "@/components/site-shell";
+
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://fwbmasjid.org"),
+  title: {
+    default: "Islamic Da’awa Center of Fort Walton Beach",
+    template: "%s | Islamic Da’awa Center of Fort Walton Beach",
+  },
+  description:
+    "The Islamic Da’awa Center of Fort Walton Beach (FWB) serves the Muslim community of Fort Walton Beach, Florida with prayer services, Islamic education, and community programs.",
+  keywords: [
+    "FWB Masjid",
+    "FWB",
+    "masjid",
+    "mosque",
+    "Muslim",
+    "Florida",
+    "prayer times",
+    "Jumuah",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://fwbmasjid.org",
+    siteName: "Islamic Da’awa Center of Fort Walton Beach",
+    title: "Islamic Da’awa Center of Fort Walton Beach",
+    description: "Serving the Muslim community of Fort Walton Beach, Florida.",
+  },
+  twitter: {
+    card: "summary",
+    title: "Islamic Da’awa Center of Fort Walton Beach",
+    description: "Serving the Muslim community of Fort Walton Beach, Florida.",
+  },
+  robots: { index: true, follow: true },
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en">
+      <body className="font-sans antialiased">
+        <SiteShell>{children}</SiteShell>
+      </body>
+    </html>
+  );
+}

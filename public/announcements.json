@@ -1,0 +1,10 @@
+[
+  {
+    "id": "fwb-sunday-quran",
+    "title": "Sunday Qur’an Session",
+    "body": "Open to all, Sundays from 11:30 AM until Dhuhr.",
+    "priority": "normal",
+    "created_at": "2026-12-17T00:00:00Z",
+    "active": true
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "main",
+    "address": "300 South Ave, Fort Walton Beach, FL 32547",
+    "addressUrl": "https://www.google.com/maps/search/?api=1&query=300+South+Ave,+Fort+Walton+Beach,+FL+32547",
+    "phone": "(850) 664-0373",
+    "email": "info@fwbmasjid.org",
+    "missionText": "The Islamic Da’awa Center of Fort Walton Beach welcomes Muslims and neighbors of every background to worship, learn, and serve together. Our masjid is a home for daily prayer, Islamic education, and meaningful community connections.",
+    "jumuahLocation": "300 South Ave",
+    "projectTitle": "",
+    "projectDescription": "",
+    "projectUrl": "",
+    "stripeOneTimeUrl": "",
+    "stripeMonthlyUrl": "",
+    "maghribDisplay": "After Adhan",
+    "masjidShortName": "FWB Masjid",
+    "footerDescription": "Serving Fort Walton Beach and the Emerald Coast through worship, learning, and community.",
+    "facebookUrl": "",
+    "instagramUrl": "",
+    "heroText": "A welcoming home for Muslims and neighbors across the Emerald Coast. Join us in daily prayer, learning, and community life."
+  }
+]
