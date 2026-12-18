@@ -14,7 +14,7 @@ async function expectStatus(path, status, opts={}) {
   if(r.status!==status) throw new Error(`${path}: expected ${status}, got ${r.status} ${(await r.text()).slice(0,300)}`);
   return r;
 }
-const pages=["/","/about","/prayer-times","/events","/programs","/announcements","/resources","/contact","/donate","/privacy","/display"];
+const pages=["/","/about","/prayer-times","/events","/programs-and-services","/announcements","/resources","/contact","/donate","/privacy","/display"];
 for (const path of pages) {
   const r=await expectStatus(path,200);
   const text=await r.text();assert.ok(text.includes("<h1"),path+" is missing its H1");
@@ -38,12 +38,12 @@ async function verifyDonationPage(links) {
 }
 await verifyDonationPage(donationLinks);
 const boardPage=await (await expectStatus("/about",200)).text();assert.ok(boardPage.includes("Fulbright Scholar"));assert.ok(boardPage.includes("Our leadership"));
-const programHtml=await (await expectStatus("/programs",200)).text();assert.ok(programHtml.includes("Sunday Qur’an Session"));assert.ok(programHtml.includes("Community assistance"));
-for(const [from,to] of [["/board","/about#leadership"],["/services","/programs#services"],["/ramadan","/events"],["/impact","/about"]]){
+const programHtml=await (await expectStatus("/programs-and-services",200)).text();assert.ok(programHtml.includes("Sunday Qur’an Session"));assert.ok(programHtml.includes("Community assistance"));
+for(const [from,to] of [["/programs","/programs-and-services"],["/board","/about#leadership"],["/services","/programs-and-services#services"],["/ramadan","/events"],["/impact","/about"]]){
   const response=await expectStatus(from,308);assert.equal(response.headers.get("location"),to);
 }
 assert.ok(!/(href="\/ramadan"|href="\/impact"|href="\/board"|href="\/services")/.test(await (await expectStatus("/",200)).text()));
-const sitemap=await (await expectStatus("/sitemap.xml",200)).text();assert.ok(!/fwbmasjid\.org\/(ramadan|impact|board|services)</.test(sitemap));
+const sitemap=await (await expectStatus("/sitemap.xml",200)).text();assert.ok(sitemap.includes("https://fwbmasjid.org/programs-and-services"));assert.ok(!/fwbmasjid\.org\/(ramadan|impact|board|services|programs)</.test(sitemap));
 const displayPage=await(await expectStatus("/display",200)).text();
 for(const token of ["tv-display","tv-prayer-grid","Next adhan","Iqamah","Central Time","Jumu’ah"])assert.ok(displayPage.includes(token),token+" absent from TV");
 assert.ok(!displayPage.includes('class="site-header"'));
@@ -91,13 +91,13 @@ assert.ok((await (await expectStatus("/",200)).text()).includes("Local test imag
 await expectStatus("/api/admin/media",200,json("POST",{slot:"home",url:"",alt:""},cookie));
 const cleared=await (await expectStatus("/api/media/placements",200)).json();assert.ok(!cleared.placements.home);
 await expectStatus(uploaded.url,200);console.log("PLACEMENTS: saving, rendering, clearing without deletion passed");
-for(const [slot,page] of [["board","/about"],["services","/programs"],["display","/display"]]){
+for(const [slot,page] of [["board","/about"],["programs","/programs-and-services"],["services","/programs-and-services"],["display","/display"]]){
   const alt="Local test image for "+slot;
   await expectStatus("/api/admin/media",200,json("POST",{slot,url:uploaded.url,alt},cookie));
   assert.ok((await (await expectStatus(page,200)).text()).includes(alt),slot+" placement is absent from "+page);
   await expectStatus("/api/admin/media",200,json("POST",{slot,url:"",alt:""},cookie));
 }
-console.log("MERGED MEDIA: board, service and display slots render at their canonical destinations");
+console.log("MERGED MEDIA: board, program, service and display slots render at their canonical destinations");
 const jamaat={fajr:"05:47",dhuhr:"12:07",asr:"15:17",maghrib:"",maghribAfterAdhan:true,isha:"20:47",jummah:[{khutbah:"12:47",salah:"13:07"}]};
 await expectStatus("/api/jamaat/update",200,json("POST",jamaat,cookie));
 const savedSchedule=(await (await expectStatus("/api/jamaat",200)).json()).data;
@@ -105,7 +105,7 @@ for(const key of Object.keys(jamaat))assert.deepEqual(savedSchedule[key],jamaat[
 console.log("TV SCHEDULE: admin updates and the live display API agree");
 
 const program=await (await expectStatus("/api/admin/programs",200,json("POST",{title:"LOCAL QA PROGRAM",description:"Local testing only",image:uploaded.url,active:true},cookie))).json();
-assert.ok(program.item.id);assert.ok((await (await expectStatus("/programs",200)).text()).includes("LOCAL QA PROGRAM"));
+assert.ok(program.item.id);assert.ok((await (await expectStatus("/programs-and-services",200)).text()).includes("LOCAL QA PROGRAM"));
 await expectStatus("/api/admin/programs",200,json("PUT",{id:program.item.id,active:false},cookie));
 // Validate the other editors without touching any production records.
 for (const [path,key,body] of [

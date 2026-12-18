@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { useMedia } from "@/lib/use-media";
-const mainLinks = [["/","Home"],["/about","About us"],["/prayer-times","Prayer times"],["/programs","Programs & services"],["/events","Events"],["/announcements","Announcements"],["/resources","Resources"],["/contact","Contact"]];
+const mainLinks = [["/","Home"],["/about","About us"],["/prayer-times","Prayer times"],["/programs-and-services","Programs & services"],["/events","Events"],["/announcements","Announcements"],["/resources","Resources"],["/contact","Contact"]];
 export default function Navbar() {
  const path=usePathname(), [open,setOpen]=useState(false);
  const media=useMedia();

@@ -12,7 +12,7 @@ export default async function AboutPage(){
   <div className="fwb-container content-section merged-community">
    <nav className="section-jump-links" aria-label="About page sections"><a href="#mission">Our mission</a><a href="#leadership">Leadership</a><a href="#visit">Visit us</a></nav>
    <section id="mission" className="merged-mission" aria-labelledby="mission-heading">
-    <div><h2 id="mission-heading">Our mission</h2><p>{s.missionText}</p><Link className="quiet-link" href="/programs">Explore programs &amp; services →</Link></div>
+    <div><h2 id="mission-heading">Our mission</h2><p>{s.missionText}</p><Link className="quiet-link" href="/programs-and-services">Explore programs &amp; services →</Link></div>
     <blockquote className="verse-block"><p className="arabic-text" lang="ar" dir="rtl">وَاللَّهُ يَدْعُو إِلَىٰ دَارِ السَّلَامِ</p><p>“And Allah invites to the Home of Peace.”</p><cite>Qur’an 10:25</cite></blockquote>
    </section>
    <section id="leadership" className="merged-section" aria-labelledby="leadership-heading">

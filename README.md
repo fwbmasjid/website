@@ -104,4 +104,4 @@ The Donations admin includes private one-time and monthly receipt previews and a
 
 The TV route `/display` uses an independent 16:9 dashboard with five large prayer tiles, Friday timings, local Central Time clock, next-adhan countdown, and the existing logo/display media placements. It refreshes the published iqamah and media settings every minute without refreshing the screen, rolls over locally at midnight, and retains the last verified schedule if a network request fails.
 
-About and Leadership now share `/about#leadership`; Programs and Services share `/programs#services`. The former Ramadan and Impact public pages redirect to Events and About respectively. Their historic data, media, admin interfaces and reservation records are preserved.
+About and Leadership now share `/about#leadership`; Programs and Services share `/programs-and-services#services`. The former Ramadan and Impact public pages redirect to Events and About respectively. Their historic data, media, admin interfaces and reservation records are preserved.
