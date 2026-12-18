@@ -10,6 +10,7 @@ export class DonationLedger extends DurableObject {
     sql.exec("CREATE TABLE IF NOT EXISTS subscriptions(id TEXT PRIMARY KEY,updated INTEGER NOT NULL,data TEXT NOT NULL)");
     sql.exec("CREATE TABLE IF NOT EXISTS payment_map(intent TEXT NOT NULL,gift TEXT NOT NULL,PRIMARY KEY(intent,gift))");
     sql.exec("CREATE TABLE IF NOT EXISTS risks(id TEXT PRIMARY KEY,intent TEXT NOT NULL,refunded INTEGER NOT NULL,disputed INTEGER NOT NULL,warning INTEGER NOT NULL,updated INTEGER NOT NULL,data TEXT NOT NULL)");
+    sql.exec("CREATE TABLE IF NOT EXISTS emailed_gifts(id TEXT PRIMARY KEY)");
     sql.exec("CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY,value INTEGER NOT NULL)");
   }
   isSubscription(id:string){this.init();return !!this.ctx.storage.sql.exec("SELECT id FROM subscriptions WHERE id=?",id).toArray()[0];}
@@ -37,6 +38,9 @@ export class DonationLedger extends DurableObject {
       return {duplicate:false};
     });
   }
+  getGift(id:string):Donation|null {this.init();const row=this.ctx.storage.sql.exec<{data:string}>("SELECT data FROM gifts WHERE id=?",id).toArray()[0];return row?JSON.parse(row.data) as Donation:null;}
+  emailedGift(id:string){this.init();return !!this.ctx.storage.sql.exec("SELECT id FROM emailed_gifts WHERE id=?",id).toArray()[0];}
+  markEmailedGift(id:string){this.init();this.ctx.storage.sql.exec("INSERT INTO emailed_gifts(id) VALUES(?) ON CONFLICT DO NOTHING",id);}
   syncProgress(at:number){this.init();this.ctx.storage.sql.exec("INSERT INTO meta(key,value) VALUES('sync',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",at);}
   snapshot(offset=0){
     this.init();const sql=this.ctx.storage.sql;
