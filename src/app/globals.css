@@ -430,3 +430,9 @@ p {
 .contact-details h2{font-size:1.8rem;line-height:1.2;margin-bottom:20px}
 .contact-details address{font-style:normal;margin-bottom:25px;line-height:1.9;color:#536259}
 .impact-count{font-size:2.3rem!important;color:var(--primary)!important;font-weight:600}
+.sunrise-label{display:flex;justify-content:space-between;font-size:12px;color:#66736b;margin-top:12px}
+.sunrise-label strong{font-weight:600;font-variant-numeric:tabular-nums}
+.board-biography{line-height:1.7;font-size:14px;margin-top:15px}
+.leadership-list .portrait{aspect-ratio:299/170;object-fit:contain;object-position:left}
+.past-events{margin-top:34px;color:#245741}
+.past-events summary{font-weight:600;padding:12px 0;cursor:pointer}

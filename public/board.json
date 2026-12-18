@@ -2,7 +2,10 @@
   {
     "id": "fwb-imam",
     "name": "Youssef Fdilat",
-    "role": "Imam"
+    "role": "Imam",
+    "image": "/uploads/imam-youssef-fdilat.jpg",
+    "biography": "Dr. Youssef Fdilat is an educator, Imam, Fulbright Scholar, and community leader whose life reflects a deep commitment to serving Allah, supporting the Muslim community, and contributing positively to the wider society.",
+    "legacyBiographyExcerpt": "Through education, religious service"
   },
   {
     "id": "fwb-member",

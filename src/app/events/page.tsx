@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-async function getEvents(): Promise<EventItem[]> {
+async function getEvents(): Promise<{upcoming:EventItem[];past:EventItem[]}> {
   const [rawEvents, jamaat] = await Promise.all([getCachedEvents(), getCachedJamaat()]);
   const events: EventItem[] = rawEvents.filter(e => !(e.recurring && e.category === "jumuah"))
     .map(e => ({ ...e }));
@@ -54,11 +54,12 @@ async function getEvents(): Promise<EventItem[]> {
   // Sort events by date
   events.sort((a, b) => parseLocalDate(a.date).getTime() - parseLocalDate(b.date).getTime());
 
-  // Filter out non-recurring past events
-  return events.filter(e => parseLocalDate(e.date) >= today || e.recurring);
+  const upcoming=events.filter(e=>parseLocalDate(e.date)>=today||e.recurring);
+  const past=events.filter(e=>parseLocalDate(e.date)<today&&!e.recurring).reverse();
+  return {upcoming,past};
 }
 
 export default async function EventsPage() {
-  const events = await getEvents();
-  return <><PageHero title="Events" intro="Upcoming gatherings and community events." slot="events"/><EventsClient events={events}/><div className="fwb-container content-tail"><Link href="/programs" className="quiet-link">Regular programs →</Link><Link href="/services" className="quiet-link">Community services →</Link></div></>;
+  const {upcoming,past}=await getEvents();
+  return <><PageHero title="Events" intro="Upcoming gatherings and community events." slot="events"/><EventsClient events={upcoming} pastEvents={past}/><div className="fwb-container content-tail"><Link href="/programs" className="quiet-link">Regular programs →</Link><Link href="/services" className="quiet-link">Community services →</Link></div></>;
 }

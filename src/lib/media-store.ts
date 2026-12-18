@@ -4,13 +4,14 @@ import { readdir, stat } from "node:fs/promises";
 import { join } from "node:path";
 import { isUploadUrl, type MediaAsset, type MediaPlacements, type MediaSlot } from "./media";
 
+const bundledMedia=["logo.png","imam-youssef-fdilat.jpg"];
 export async function getMediaPlacements(): Promise<MediaPlacements> {
   return remoteRead<MediaPlacements>("media_placements", {});
 }
 
 export async function setMediaPlacement(slot: MediaSlot, placement: { url: string; alt: string }) {
   if (placement.url && !isUploadUrl(placement.url)) throw new Error("Invalid image URL");
-  if (placement.url && placement.url !== "/uploads/logo.png" && !(await remoteReadFile(placement.url.split("/").at(-1)!))) {
+  if (placement.url && !bundledMedia.some(name=>placement.url==="/uploads/"+name) && !(await remoteReadFile(placement.url.split("/").at(-1)!))) {
     throw new Error("The selected photo does not exist.");
   }
   const placements = await getMediaPlacements();
@@ -43,7 +44,7 @@ export async function listMedia(): Promise<MediaAsset[]> {
       }
     }
   } catch {}
-  if (!assets.has("logo.png")) assets.set("logo.png", { name: "logo.png", url: "/uploads/logo.png" });
+  for(const name of bundledMedia) if(!assets.has(name)) assets.set(name,{name,url:"/uploads/"+name});
   // A fallback-period media assignment remains reusable even if it lives in DO storage.
   for (const placement of Object.values(await getMediaPlacements())) {
     if (!placement?.url || !isUploadUrl(placement.url)) continue;

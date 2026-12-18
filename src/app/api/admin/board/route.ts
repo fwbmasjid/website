@@ -10,6 +10,7 @@ const routes = collectionRoutes<BoardMember>({
   noun: "board member",
   schema: {
     image: { type: "url", allowRelative: true, label: "Photo" },
+    biography: { type: "text", max: 5000, label: "Biography" },
     name: { type: "string", required: true, max: 120 },
     role: { type: "string", required: true, max: 120 },
   },

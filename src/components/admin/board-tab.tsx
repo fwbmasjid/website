@@ -10,7 +10,7 @@ import {
   moved, confirmDelete, inputStyle, panelStyle, listHeadingStyle, twoColGrid, LIVE_NOTE,
 } from "./ui";
 
-const EMPTY = { image: "", name: "", role: "" };
+const EMPTY = { image: "", name: "", role: "", biography: "" };
 
 export default function BoardTab() {
   const { items, setItems, loading, loadError, reload } = useAdminList<BoardMember>("/api/admin/board", "board");
@@ -18,7 +18,7 @@ export default function BoardTab() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const { busy, status, setStatus, run } = useAction();
 
-  const dirty = form.image !== "" || editingId !== null || form.name !== "" || form.role !== "";
+  const dirty = form.image !== "" || editingId !== null || form.name !== "" || form.role !== "" || form.biography !== "";
   useDirty("board", dirty);
   const reset = () => { setForm(EMPTY); setEditingId(null); };
 
@@ -63,6 +63,7 @@ export default function BoardTab() {
               {["President", "Vice President", "Secretary", "Treasurer", "Imam", "Board Member", "Youth Director", "Outreach Coordinator"].map((r) => <option key={r} value={r} />)}
             </datalist>
           </Field>
+          <Field label="Biography" htmlFor="b-biography"><textarea id="b-biography" value={form.biography} onChange={e=>setForm({...form,biography:e.target.value})} maxLength={5000} rows={5} style={inputStyle}/></Field>
           <StatusNote status={status} onClose={() => setStatus(null)} />
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
             <Button type="submit" busy={busy}>{editingId ? "Save changes" : "Add member"}</Button>
@@ -81,7 +82,7 @@ export default function BoardTab() {
                 <RowActions
                   onUp={i > 0 ? () => move(i, -1) : undefined}
                   onDown={i < items.length - 1 ? () => move(i, 1) : undefined}
-                  onEdit={() => { setEditingId(b.id); setForm({ image: b.image || "", name: b.name, role: b.role }); setStatus(null); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+                  onEdit={() => { setEditingId(b.id); setForm({ image: b.image || "", name: b.name, role: b.role, biography:b.biography||"" }); setStatus(null); window.scrollTo({ top: 0, behavior: "smooth" }); }}
                   onDelete={() => remove(b)}
                 />
               }

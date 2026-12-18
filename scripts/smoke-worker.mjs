@@ -21,6 +21,9 @@ for (const path of pages) {
   assert.ok(!/connectmazjid|cmzapp\.com/i.test(text),path+" still has retired provider content");
   console.log("PAGE 200",path);
 }
+const boardPage=await (await expectStatus("/board",200)).text();assert.ok(boardPage.includes("Fulbright Scholar"));
+const eventPage=await (await expectStatus("/events",200)).text();assert.ok(eventPage.includes("Youth activities monthly"));assert.ok(eventPage.includes("November 1, 7, 14, 2026"));
+await expectStatus("/uploads/imam-youssef-fdilat.jpg",200);
 const oldPrayer=await expectStatus("/calculated-prayer-times",307);assert.equal(oldPrayer.headers.get("location"),"/prayer-times");
 for(const path of ["/api/admin/media","/api/admin/ramadan"]){await expectStatus(path,401);}
 await expectStatus("/api/admin/upload",401,{method:"POST"});

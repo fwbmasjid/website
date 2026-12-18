@@ -55,3 +55,6 @@ Run the Cloudflare build, then start a **local** Wrangler instance with a separa
 the public routes, admin auth, R2 media upload/reuse/placement, CMS and Ramadan
 capacity/cancellation with synthetic records in isolated storage. Never run the
 test against live production.
+
+### Legacy public content preservation
+The prior board listing exposed a truncated imam biography, including the unfinished fragment saved as `legacyBiographyExcerpt` in the seed, and the old calendar exposed the eight completed youth activity dates. Both are retained in native records. The bundled imam image is a crop of the photograph shown on the previous public listing (the original remote binary could not be retrieved). The external account and original hosting have not been altered.

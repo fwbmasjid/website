@@ -34,6 +34,8 @@ export interface Announcement {
 
 export interface BoardMember {
   image?: string;
+  biography?: string;
+  legacyBiographyExcerpt?: string;
   id: string;
   name: string;
   role: string;

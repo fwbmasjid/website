@@ -16,7 +16,7 @@ export default async function PrayerSchedule({ compact = false }: {compact?: boo
         <tbody>{prayers.map(([key,name])=><tr key={key}><th scope="row">{name}</th><td>{prayerTimes[key]}</td><td>{key==="maghrib"?maghribIqamaLabel(jamaatTimes):fmt12From24(jamaatTimes[key])}</td></tr>)}</tbody>
       </table>
     </div>
-    <div className="prayer-friday"><strong>Friday prayer</strong>{jamaatTimes.jummah.map((j,i)=><p key={i}>{jamaatTimes.jummah.length>1?"Jumu’ah "+(i+1)+" · ":""}Khutbah {fmt12From24(j.khutbah)} <span>·</span> Salah {fmt12From24(j.salah)}</p>)}</div>
+    <p className="sunrise-label">Sunrise <strong>{prayerTimes.sunrise}</strong></p><div className="prayer-friday"><strong>Friday prayer</strong>{jamaatTimes.jummah.map((j,i)=><p key={i}>{jamaatTimes.jummah.length>1?"Jumu’ah "+(i+1)+" · ":""}Khutbah {fmt12From24(j.khutbah)} <span>·</span> Salah {fmt12From24(j.salah)}</p>)}</div>
     <p className="prayer-note">Adhan times are calculated locally. {jamaatTimes.updatedAt ? "Iqamah times are maintained by the masjid." : "Please confirm the saved iqamah schedule with the masjid."}</p>
   </section>;
 }

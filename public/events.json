@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "id": "fwb-legacy-youth-2026",
+    "title": "Youth activities monthly",
+    "description": "Join our monthly Youth Activities for connection, creativity, and community engagement.\n\nRecorded dates: September 27; October 4, 11, 18, 25; November 1, 7, 14, 2026.",
+    "date": "2026-09-27",
+    "time": "11:00",
+    "endTime": "13:30",
+    "category": "community",
+    "featured": false,
+    "recurring": false
+  }
+]
