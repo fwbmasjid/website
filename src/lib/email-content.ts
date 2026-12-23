@@ -49,6 +49,7 @@ export function reservationMessage(dates:string[],spots:number,to:string):Messag
     text:"A new iftar reservation was confirmed.\n\nDates: "+[...dates].sort().join(", ")+"\nSpots per evening: "+spots+"\n\nReview the booking and contact details in the private Ramadan admin dashboard:\nhttps://fwbmasjid.org/admin?tab=ramadan"};
 }
 export type DonationReceipt = {
+  campaignSlug?:string;
   paidAt:number; // Unix seconds from the verified Stripe payment event.
   reference:string;
   name?:unknown;
@@ -68,13 +69,14 @@ export function donationMessage(to:string,amount:number,currency:string,kind:"on
   const name=receiptName(receipt.name), greeting="Assalamu alaikum"+(name?", "+name:"")+".";
   const subject=(receipt.sample?"[SAMPLE] ":"")+(monthly?"Monthly donation receipt":"Donation receipt")+" — "+money+" | FWB Masjid";
   const frequency=monthly?"Monthly (recurring)":"One-time";
-  const gratitude=monthly
+  const designation=receipt.campaignSlug&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(receipt.campaignSlug)&&receipt.campaignSlug.length<=80?"Fundraiser: "+receipt.campaignSlug:"General donation";
+  const gratitude=designation!=="General donation"?"Your generosity helps support this designated Masjid project.":monthly
     ?"Your ongoing commitment helps keep the masjid a welcoming place of worship, learning and service throughout the year."
     :"Your generosity helps sustain daily prayers, Islamic education and service to our community.";
   const monthlyNote=monthly?"This acknowledges the monthly payment shown above, not future scheduled payments. To ask about your recurring gift, reply to this email.":"";
   const notice="This acknowledges your confirmed payment and is not an official tax receipt. Stripe may provide a separate payment receipt.";
   const sampleNotice=receipt.sample?"SAMPLE RECEIPT — no payment was collected.\n\n":"";
-  const text=sampleNotice+"ISLAMIC DA’AWA CENTER OF FORT WALTON BEACH\n\n"+greeting+"\n\nJazakum Allahu khayran. Thank you for your "+(monthly?"monthly ":"")+"donation to FWB Masjid. "+gratitude+"\n\nPAYMENT RECEIVED\nAmount: "+money+" USD\nDonation type: "+frequency+"\nDesignation: General donation\nPayment date: "+paidDate+" (Central Time)\nReference: "+receipt.reference+"\n\nMay Allah accept your giving, bless your family and reward you abundantly.\n\n"+(monthlyNote?monthlyNote+"\n\n":"")+"Questions? Reply to this email or contact "+replyTo+".\n\n"+notice+"\n\nFWB Masjid | Islamic Da’awa Center of Fort Walton Beach\n300 South Ave, Fort Walton Beach, FL 32547\nhttps://fwbmasjid.org";
+  const text=sampleNotice+"ISLAMIC DA’AWA CENTER OF FORT WALTON BEACH\n\n"+greeting+"\n\nJazakum Allahu khayran. Thank you for your "+(monthly?"monthly ":"")+"donation to FWB Masjid. "+gratitude+"\n\nPAYMENT RECEIVED\nAmount: "+money+" USD\nDonation type: "+frequency+"\nDesignation: "+designation+"\nPayment date: "+paidDate+" (Central Time)\nReference: "+receipt.reference+"\n\nMay Allah accept your giving, bless your family and reward you abundantly.\n\n"+(monthlyNote?monthlyNote+"\n\n":"")+"Questions? Reply to this email or contact "+replyTo+".\n\n"+notice+"\n\nFWB Masjid | Islamic Da’awa Center of Fort Walton Beach\n300 South Ave, Fort Walton Beach, FL 32547\nhttps://fwbmasjid.org";
   const e=escapeHtml;
   const row=(label:string,value:string,last=false)=>`<tr><td valign="top" style="padding:12px 0;${last?"":"border-bottom:1px solid #e4f3ed;"}font-size:13px;line-height:20px;color:#526776;">${e(label)}</td><td align="right" valign="top" style="padding:12px 0 12px 12px;${last?"":"border-bottom:1px solid #e4f3ed;"}font-size:14px;line-height:20px;font-weight:bold;color:#285676;overflow-wrap:anywhere;word-break:break-word;">${e(value)}</td></tr>`;
   const html=`<!doctype html>
@@ -110,7 +112,7 @@ ${receipt.sample?'<tr><td style="background:#fff0cf;color:#6e4616;padding:12px 2
 </td></tr>
 <tr><td class="detail-pad" style="padding:0 24px 12px;">
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-top:1px solid #d6e4eb;">
-${row("Donation type",frequency)}${row("Designation","General donation")}${row("Payment date",paidDate+" (CT)")}${row("Reference",receipt.reference,true)}
+${row("Donation type",frequency)}${row("Designation",designation)}${row("Payment date",paidDate+" (CT)")}${row("Reference",receipt.reference,true)}
 </table></td></tr></table>
 </td></tr>
 <tr><td class="inner-pad" style="padding:26px 34px 0;">

@@ -26,7 +26,7 @@ export async function emailPaidDonation(event:{type:string;created:number;data:{
   if(!gift||gift.status!=="paid"||await db.emailedGift(gift.id))return;
   const settings=await store.getSettings(true);
   const message=donationMessage(recipient,gift.amount,gift.currency,gift.kind,staffEmail(settings.email),{
-    name, reference:donationReference(gift.id),
+    name, reference:donationReference(gift.id), campaignSlug:gift.campaignSlug,
     paidAt:gift.kind==="monthly"&&Number.isSafeInteger(object.status_transitions?.paid_at)&&object.status_transitions.paid_at>0
       ?object.status_transitions.paid_at:event.created,
   });

@@ -1,3 +1,5 @@
+import { initCampaigns, getCampaign, saveCampaign, campaignSummary, recordOffline, voidOffline } from "./campaign-ledger";
+import type { Campaign, OfflineGift } from "../src/lib/campaign-data";
 import { DurableObject } from "cloudflare:workers";
 import type { Donation, LedgerBatch, Risk, Subscription } from "../src/lib/stripe-data";
 
@@ -14,6 +16,18 @@ export class DonationLedger extends DurableObject {
     sql.exec("CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY,value INTEGER NOT NULL)");
     sql.exec("CREATE TABLE IF NOT EXISTS webhook_probes(session TEXT PRIMARY KEY,created INTEGER NOT NULL,received INTEGER,event_id TEXT)");
   }
+  private campaignSql(){this.init();const sql=this.ctx.storage.sql;initCampaigns(sql);return sql;}
+  getCampaign(slug:string){return getCampaign(this.campaignSql(),slug);}
+  listCampaigns(publicOnly=false){
+    const sql=this.campaignSql();
+    return sql.exec<{data:string}>("SELECT data FROM campaigns ORDER BY slug").toArray()
+      .map(r=>JSON.parse(r.data) as Campaign)
+      .filter(c=>!publicOnly||c.status!=="draft").map(c=>campaignSummary(sql,c));
+  }
+  saveCampaign(campaign:Campaign,expected:number|null){const sql=this.campaignSql();return this.ctx.storage.transactionSync(()=>saveCampaign(sql,campaign,expected));}
+  recordOffline(gift:OfflineGift){const sql=this.campaignSql();return this.ctx.storage.transactionSync(()=>recordOffline(sql,gift));}
+  voidOffline(id:string,by:string){const sql=this.campaignSql();return this.ctx.storage.transactionSync(()=>voidOffline(sql,id,by));}
+  listOffline(slug:string){const sql=this.campaignSql();return sql.exec<{data:string}>("SELECT data FROM campaign_offline WHERE slug=? ORDER BY rowid DESC",slug).toArray().map(r=>JSON.parse(r.data) as OfflineGift);}
   isSubscription(id:string){this.init();return !!this.ctx.storage.sql.exec("SELECT id FROM subscriptions WHERE id=?",id).toArray()[0];}
   hasPaymentIntent(id:string){this.init();return !!this.ctx.storage.sql.exec("SELECT intent FROM payment_map WHERE intent=? LIMIT 1",id).toArray()[0];}
   hasEvent(id:string){this.init();return !!this.ctx.storage.sql.exec("SELECT id FROM events WHERE id=?",id).toArray()[0];}
@@ -27,7 +41,7 @@ export class DonationLedger extends DurableObject {
         // Preserve confirmed payment against delayed pending/failed notifications.
         const old=sql.exec<{data:string;updated:number;status:string}>("SELECT data,updated,status FROM gifts WHERE id=?",d.id).toArray()[0];
         if(old&&(old.updated>d.updated||(old.status==="paid"&&d.status!=="paid")))continue;
-        sql.exec("INSERT INTO gifts(id,kind,amount,currency,status,time,updated,data) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET amount=excluded.amount,currency=excluded.currency,status=excluded.status,time=excluded.time,updated=excluded.updated,data=excluded.data",d.id,d.kind,d.amount,d.currency,d.status,d.time,d.updated,JSON.stringify(d));
+        sql.exec("INSERT INTO gifts(id,kind,amount,currency,status,time,updated,data) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET amount=excluded.amount,currency=excluded.currency,status=excluded.status,time=excluded.time,updated=excluded.updated,data=excluded.data",d.id,d.kind,d.amount,d.currency,d.status,d.time,d.updated,JSON.stringify({...d,...(old?{campaignSlug:(JSON.parse(old.data) as Donation).campaignSlug??d.campaignSlug}:{})}));
         for(const pi of d.paymentIntents)sql.exec("INSERT INTO payment_map(intent,gift) VALUES(?,?) ON CONFLICT DO NOTHING",pi,d.id);
       }
       for(const s of batch.subscriptions){

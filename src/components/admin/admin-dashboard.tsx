@@ -14,6 +14,7 @@ import ProgramsTab from "./programs-tab";
 import SettingsTab from "./settings-tab";
 import MediaTab from "./media-tab";
 import DonationsTab from "./donations-tab";
+import CampaignsTab from "./campaigns-tab";
 
 const TABS = [
   { key: "overview", label: "Overview", icon: LayoutDashboard },
@@ -24,6 +25,7 @@ const TABS = [
   { key: "board", label: "Leadership", icon: Users },
   { key: "resources", label: "Resources", icon: UtensilsCrossed },
   { key: "donations", label: "Donations", icon: HeartHandshake },
+  { key: "campaigns", label: "Fundraising Campaigns", icon: HeartHandshake },
   { key: "media", label: "Media Library", icon: ImageIcon },
   { key: "settings", label: "Site Settings", icon: Settings },
 ] as const;
@@ -95,6 +97,7 @@ function Dashboard({ user }: { user: AdminUser }) {
       {tab === "resources" && <ResourcesTab />}
       {tab === "settings" && <SettingsTab />}
       {tab === "donations" && <DonationsTab />}
+      {tab === "campaigns" && <CampaignsTab />}
       {tab === "media" && <MediaTab />}
       </main>
     </div>

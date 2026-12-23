@@ -68,3 +68,8 @@ test("reservation alert contains dates and count but no guest personal data",()=
   assert.ok(m.text.includes("2027-02-19, 2027-02-20"));assert.ok(m.text.includes("Spots per evening: 2"));
   assert.ok(m.text.includes("/admin?tab=ramadan"));
 });
+
+test("designated donation receipt never labels a campaign gift as general",()=>{
+ const gift=donationMessage("donor@example.org",12500,"usd","once","info@fwbmasjid.org",{...receipt,campaignSlug:"roof-replacement"});
+ for(const body of [gift.text,gift.html]){assert.ok(body.includes("Fundraiser: roof-replacement"));assert.ok(!body.includes("General donation"));}
+});

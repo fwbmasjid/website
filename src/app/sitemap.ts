@@ -1,8 +1,13 @@
 import { MetadataRoute } from "next";
+import { activeCampaigns } from "@/lib/campaign-server";
+export const dynamic="force-dynamic";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const campaigns=await activeCampaigns();
   const base = "https://fwbmasjid.org";
   return [
+    { url: `${base}/fundraisers`, changeFrequency:"weekly", priority:0.7 },
+    ...campaigns.map(c=>({url:`${base}/fundraisers/${c.slug}`,lastModified:new Date(c.updated),changeFrequency:"weekly" as const,priority:0.8})),
     { url: base, lastModified: new Date(), changeFrequency: "daily", priority: 1 },
     { url: `${base}/prayer-times`, lastModified: new Date(), changeFrequency: "daily", priority: 0.9 },
     { url: `${base}/events`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
