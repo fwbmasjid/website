@@ -1,4 +1,5 @@
 import "server-only";
+import { validSlug } from "./campaign-data";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import type { DurableObjectNamespace } from "@cloudflare/workers-types";
@@ -64,7 +65,7 @@ function sessionDonation(s:Obj,type:string,updated:number):Donation|null {
   if(!isDonationSession(s)||s.mode!=="payment"||!isSessionId(s.id)||!isLiveResource(s))return null;
   if(s.status!=="complete"&&s.status!=="expired")return null;
   const status=s.payment_status==="paid"?"paid":type==="checkout.session.async_payment_failed"?"failed":s.status==="expired"?"expired":"pending";
-  return {id:s.id,kind:"once",amount:cents(s.amount_total),currency:String(s.currency||"usd"),status,time:cents(s.created),subscription:null,paymentIntents:[idOf(s.payment_intent)].filter((v):v is string=>!!v),donor:maskEmail(s.customer_details?.email),source:s.metadata?.source===SOURCE?"embedded":"hosted",updated};
+  return {id:s.id,kind:"once",amount:cents(s.amount_total),currency:String(s.currency||"usd"),status,time:cents(s.created),subscription:null,paymentIntents:[idOf(s.payment_intent)].filter((v):v is string=>!!v),donor:maskEmail(s.customer_details?.email),source:s.metadata?.source===SOURCE?"embedded":"hosted",updated,...(s.metadata?.source===SOURCE&&validSlug(s.metadata?.campaign_slug)?{campaignSlug:s.metadata.campaign_slug}:{})};
 }
 async function knownSubscription(id:string,api:StripeClient|null){
   if(await ledger().isSubscription(id))return true;
@@ -180,7 +181,7 @@ export async function reconcilePage(phase:"sessions"|"invoices",cursor:string|nu
   await ledger().syncProgress(Date.now());
   return {matched,phase:list.has_more?phase:phase==="sessions"?"invoices":"done",cursor:list.has_more?list.data.at(-1)?.id||null:null};
 }
-export async function createCheckout(input:{frequency:"once"|"monthly";amount:number;requestId:string},origin:string){
+export async function createCheckout(input:{frequency:"once"|"monthly";amount:number;requestId:string;campaignSlug?:string},origin:string){
   const api=stripeClient(),config=stripeConfig();
   await api.assertAccount();
   const params:Record<string,string>={
@@ -190,6 +191,12 @@ export async function createCheckout(input:{frequency:"once"|"monthly";amount:nu
     "adaptive_pricing[enabled]":"false","automatic_tax[enabled]":"false",
     "metadata[source]":SOURCE,"metadata[frequency]":input.frequency,"line_items[0][quantity]":"1",
   };
+  if(input.campaignSlug){
+    if(input.frequency!=="once"||!validSlug(input.campaignSlug))throw new Error("Invalid campaign gift");
+    params["metadata[campaign_slug]"]=input.campaignSlug;
+    params["payment_intent_data[metadata][campaign_slug]"]=input.campaignSlug;
+    params["payment_intent_data[description]"]="FWB Masjid fundraiser: "+input.campaignSlug;
+  }
   if(input.frequency==="once"){
     params["line_items[0][price_data][currency]"]="usd";params["line_items[0][price_data][unit_amount]"]=String(input.amount);
     if(config.live)params["line_items[0][price_data][product]"]=DONATION_PRODUCT;

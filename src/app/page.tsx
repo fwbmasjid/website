@@ -5,12 +5,14 @@ import PrayerSchedule from "@/components/prayer-schedule";
 import { getCachedSettings, getCachedPrograms, getCachedJamaat, getCachedEvents } from "@/lib/cached-content";
 import { DEFAULT_HERO_TEXT } from "@/lib/site-defaults";
 import { store } from "@/lib/store";
+import { activeCampaigns } from "@/lib/campaign-server";
+import CampaignProgress from "@/components/campaign-progress";
 import { todayISOInTZ, fmt12From24 } from "@/lib/time";
 import { masjid } from "@/config/masjid";
 
 export const dynamic = "force-dynamic";
 export default async function HomePage() {
- const [settings,programs,announcements,jamaat,events] = await Promise.all([getCachedSettings(),getCachedPrograms(),store.getAnnouncements(true),getCachedJamaat(),getCachedEvents()]);
+ const [settings,programs,announcements,jamaat,events,campaigns] = await Promise.all([getCachedSettings(),getCachedPrograms(),store.getAnnouncements(true),getCachedJamaat(),getCachedEvents(),activeCampaigns()]);
  const today=todayISOInTZ(masjid.timezone);
  const notices=announcements.filter(a=>a.active!==false&&(!a.expiresOn||a.expiresOn>=today));
  const upcoming=events.filter(e=>e.date>=today).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,3);
@@ -37,6 +39,7 @@ export default async function HomePage() {
        <Link className="fwb-button solid full" href="/donate">Make a donation <ArrowRight size={17}/></Link>
      </article>
    </section>
+   {campaigns.length>0&&<section className="fwb-container home-section"><div className="home-section-header"><h2>Support a Masjid project</h2><Link className="quiet-link" href="/fundraisers">All fundraisers <ArrowRight size={16}/></Link></div><div className="coastal-card-grid">{campaigns.map(c=><article className="coastal-card program-card" key={c.slug}><div className="program-content"><h3>{c.title}</h3><CampaignProgress campaign={c}/><Link className="fwb-button solid" href={"/fundraisers/"+c.slug}>Donate to this project</Link></div></article>)}</div></section>}
    <section className="coastal-programs"><div className="fwb-container home-section">
      <div className="home-section-header"><h2>Programs, school &amp; events</h2><Link className="quiet-link" href="/programs-and-services">Programs &amp; services <ArrowRight size={16}/></Link></div>
      <div className="coastal-card-grid">{programs.filter(p=>p.active).map(p=><article key={p.id} className="coastal-card program-card">{p.image?<img className="program-photo" src={p.image} alt={p.title} loading="lazy"/>:null}<div className="program-content"><p className="editorial-meta">{p.schedule}</p><h3>{p.title}</h3><p>{p.description}</p>{p.note&&<p className="small">{p.note}</p>}</div></article>)}</div>
