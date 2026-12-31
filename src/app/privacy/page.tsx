@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function PrivacyPolicyPage() {
   return (
     <div className="page-enter" style={{ minHeight: "80vh", background: "#fdfdfd" }}>
-      <header className="page-hero"><div className="fwb-container"><h1>Privacy policy</h1><p>Last updated: December 18, 2026</p></div></header>
+      <header className="page-hero"><div className="fwb-container"><h1>Privacy policy</h1><p>Last updated: December 31, 2026</p></div></header>
 
       {/* Content */}
       <div style={{ maxWidth: 840, margin: "0 auto", padding: "64px 24px" }}>
@@ -40,6 +40,8 @@ export default function PrivacyPolicyPage() {
               <li><strong>Contact Us:</strong> If you email or call the masjid directly, the staff may receive your contact information and message.</li>
               <li><strong>Make a Donation:</strong> Online donations are processed by Stripe, either through its secure embedded form or hosted checkout. This website does not collect card or bank details. Stripe may collect information needed to process donations and send payment confirmations. Our restricted staff dashboard stores payment references, amounts, statuses, and masked donor email for reconciliation. See <a href="https://stripe.com/privacy" className="quiet-link">Stripe’s privacy policy</a>.</li>
               <li><strong>Sponsor an Iftar:</strong> We collect your name, phone number, and reservation details so FWB staff can coordinate your sponsorship.</li>
+              <li><strong>Optional advertising measurement:</strong> With your permission, Google Ads may use ad cookies and click identifiers to measure nonprofit advertising. Verified donation measurements may include amount, currency and a non-identifying transaction reference. We do not provide donor contact information or card details to Google or use this data for personalized advertising. See <a href="https://policies.google.com/privacy" className="quiet-link">Google’s privacy policy</a>.</li>
+              <li><strong>Optional website analytics:</strong> With separate permission, Google Analytics 4 may use analytics cookies to measure public website visits and verified donations, including amount, currency and a non-identifying transaction reference. No donor names, email addresses, checkout session identifiers or payment card details are sent. Use Measurement preferences in the footer to change either choice at any time. Your choices do not affect donations or access to this website.</li>
               <li><strong>Site access:</strong> The site uses Cloudflare for hosting and security; Cloudflare may process browser information for those purposes.</li>
             </ul>
           </div>
