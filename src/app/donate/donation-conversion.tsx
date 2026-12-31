@@ -1,12 +1,18 @@
 "use client";
 import { useEffect } from "react";
+import { reportDirectDonation } from "@/lib/direct-google-tag";
 
-// First-party event only: no external analytics script, account identifiers,
-// donor details or campaign name are sent. A consent-aware tag integration can
-// subscribe after the organization has configured its Google Ads conversion.
+// The server renders this only after verifying a completed live Stripe donation.
 export default function DonationConversion({reference,value,currency}:{reference:string;value:number;currency:string}){
   useEffect(()=>{
-    window.dispatchEvent(new CustomEvent("fwb:donation-confirmed",{detail:{transaction_id:reference,value,currency}}));
+    const report=()=>reportDirectDonation(reference,value,currency);
+    document.addEventListener("zarazConsentAPIReady",report);
+    document.addEventListener("zarazConsentChoicesUpdated",report);
+    report();
+    return ()=>{
+      document.removeEventListener("zarazConsentAPIReady",report);
+      document.removeEventListener("zarazConsentChoicesUpdated",report);
+    };
   },[reference,value,currency]);
   return null;
 }
