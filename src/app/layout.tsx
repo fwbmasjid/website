@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import SiteShell from "@/components/site-shell";
 import DirectGoogleTag from "@/components/direct-google-tag";
+import { earlyGoogleTag } from "@/lib/direct-google-tag";
 
 
 export const metadata: Metadata = {
@@ -45,6 +46,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
+      <head>
+        <script id="fwb-google-tag-bootstrap" dangerouslySetInnerHTML={{ __html: earlyGoogleTag }} />
+      </head>
       <body className="font-sans antialiased">
         <DirectGoogleTag />
         <SiteShell>{children}</SiteShell>

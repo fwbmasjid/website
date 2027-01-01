@@ -1,4 +1,4 @@
-// Google Ads and GA4 measurement, gated by independent Zaraz choices.
+// Google tag discovery on public landing pages; measurement gated by independent Zaraz choices.
 // Never send donor contact data, checkout session IDs, or personalized ads.
 const TAG = "AW-16874372516";
 const GA4 = "G-FZKJ37E7SV";
@@ -15,6 +15,7 @@ type Browser = Window & {
   zaraz?: { consent?: { APIReady?: boolean; get: (purpose: string) => boolean | undefined } };
   dataLayer?: unknown[];
   gtag?: (...args: unknown[]) => void;
+  __fwbEarlyGoogleTag?: boolean;
 };
 let installed = false;
 let active = { ads: false, analytics: false };
@@ -38,6 +39,41 @@ function isLanding(url: URL) {
     && url.pathname !== "/donate/complete"
     && [...url.searchParams].every(([key, value]) => /^(gclid|gbraid|wbraid|gtm_debug|utm_(source|medium|campaign|term|content|id))$/.test(key) && /^[A-Za-z0-9_.~-]{1,256}$/.test(value));
 }
+// Early HTML bootstrap: only public, allowlisted URLs; no cookies or
+// personalized advertising before consent. GA4 may send limited cookieless
+// consent/configuration signals; page views and purchases still require opt-in.
+export const earlyGoogleTag = String.raw`
+(function () {
+  var url = new URL(window.location.href);
+  if (!/^(\/|\/(?:about|prayer-times|programs-and-services|programs|services|events|announcements|resources|fundraisers|donate|impact|ramadan)(?:\/[a-z0-9-]+)?\/?)$/.test(url.pathname) ||
+      url.pathname === "/donate/complete" ||
+      !Array.from(url.searchParams).every(function (entry) {
+        return /^(gclid|gbraid|wbraid|gtm_debug|utm_(source|medium|campaign|term|content|id))$/.test(entry[0]) &&
+          /^[A-Za-z0-9_.~-]{1,256}$/.test(entry[1]);
+      }) || url.hash || window.gtag || document.getElementById("fwb-direct-google-tag")) return;
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('consent', 'default', {ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
+  gtag('set', 'ads_data_redaction', true);
+  gtag('js', new Date());
+  gtag('config', 'G-FZKJ37E7SV', {allow_ad_personalization_signals:false,allow_google_signals:false,restricted_data_processing:true,send_page_view:false,page_location:url.origin+url.pathname,page_referrer:''});
+  var script = document.createElement('script');
+  script.id = 'fwb-direct-google-tag';
+  script.async = true;
+  script.referrerPolicy = 'no-referrer';
+  script.src = 'https://www.googletagmanager.com/gtag/js?id=G-FZKJ37E7SV';
+  window.__fwbEarlyGoogleTag = true;
+  document.head.appendChild(script);
+})();
+`;
+
+function adoptEarlyTag(w: Browser) {
+  if (!installed && w.__fwbEarlyGoogleTag === true && w.gtag && document.getElementById(ID)) {
+    installed = true;
+    configured.add(GA4);
+  }
+}
 function cleanPage(url: URL) {
   const clean = new URL(url.origin + url.pathname);
   for (const key of ["gclid", "gbraid", "wbraid"]) {
@@ -48,6 +84,7 @@ function cleanPage(url: URL) {
 }
 function ensureTag(url: URL, c: Choices) {
   const w = window as Browser;
+  adoptEarlyTag(w);
   if (!anyConsent(c)) return false;
   const initial = !installed;
   if (initial) {
@@ -80,6 +117,7 @@ function ensureTag(url: URL, c: Choices) {
 }
 export function syncDirectGoogleTag() {
   const w = window as Browser;
+  adoptEarlyTag(w);
   const url = new URL(w.location.href);
   const c = choices(w);
   const completed = url.pathname === "/donate/complete" && url.search === "" && reported.size > 0;

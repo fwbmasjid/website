@@ -9,7 +9,7 @@ function setup(path, choice, ready=true) {
   window.history={state:{},replaceState:(_s,_t,url)=>{window.location=new URL(url);}};
   const ctx={exports:{},URL,window,document:{getElementById:id=>scripts.find(s=>s.id===id),createElement:()=>({}),head:{appendChild:s=>scripts.push(s)}}};
   vm.runInNewContext(source,ctx);
-  return {sync:ctx.exports.syncDirectGoogleTag,report:ctx.exports.reportDirectDonation,window,scripts,queue:()=>Array.from(window.dataLayer||[],x=>Array.from(x))};
+  return {early:()=>vm.runInNewContext(ctx.exports.earlyGoogleTag,ctx),sync:ctx.exports.syncDirectGoogleTag,report:ctx.exports.reportDirectDonation,window,scripts,queue:()=>Array.from(window.dataLayer||[],x=>Array.from(x))};
 }
 test('no tracking without consent or before consent API ready',()=>{for(const [value,ready] of [[false,true],[true,false],[undefined,true]]){const t=setup('/',{value},ready);t.sync();assert.equal(t.scripts.length,0);assert.equal(t.window.gtag,undefined);}});
 test('ad landing: official library, click attribution, no personalization, no duplicate loads',()=>{const t=setup('/fundraisers/roof-replacement?gclid=abc',{value:true});t.sync();t.sync();assert.equal(t.scripts.length,1);assert.equal(t.scripts[0].src,'https://www.googletagmanager.com/gtag/js?id=AW-16874372516');const config=t.queue().find(x=>x[0]==='config');assert.equal(config[2].allow_ad_personalization_signals,false);assert.equal(config[2].page_location,'https://fwbmasjid.org/fundraisers/roof-replacement?gclid=abc');assert.equal(config[2].send_page_view,false);assert.equal(t.queue().filter(x=>x[1]==='page_view').length,1);});
@@ -46,4 +46,20 @@ test('both opt-ins route verified donation independently and suppress duplicates
 test('analytics-only donation does not send an Ads conversion',()=>{
  const t=setup('/donate/complete?session_id=cs_live_example',{value:false,analytics:true});
  t.report('FWB-12345678901234',25,'USD');assert.equal(t.queue().filter(x=>x[1]==='conversion').length,0);assert.equal(t.queue().filter(x=>x[1]==='purchase').length,1);
+});
+
+test('early public tag config defaults denied, no auto page view, adopts single tag after opt-in',()=>{
+ const choice={value:false,analytics:false};const t=setup('/',choice);t.early();t.sync();
+ assert.equal(t.scripts.length,1);assert.equal(t.scripts[0].src,'https://www.googletagmanager.com/gtag/js?id=G-FZKJ37E7SV');
+ const queue=t.queue();assert.equal(queue[0][0],'consent');for(const key of ['ad_storage','ad_user_data','ad_personalization','analytics_storage'])assert.equal(queue[0][2][key],'denied');
+ assert.equal(queue.find(x=>x[0]==='config')[2].send_page_view,false);
+ assert.equal(queue.filter(x=>x[0]==='event').length,0);
+ choice.analytics=true;choice.value=true;t.sync();t.sync();
+ assert.equal(t.scripts.length,1);assert.equal(t.queue().filter(x=>x[0]==='config'&&x[1]==='G-FZKJ37E7SV').length,1);
+ assert.equal(t.queue().filter(x=>x[1]==='page_view').length,2);
+});
+test('early bootstrap skips private, checkout, hash and unknown queries',()=>{
+ for(const path of ['/admin','/donate/complete?session_id=private','/donate?email=private','/#private']){
+ const t=setup(path,{value:false,analytics:false});t.early();assert.equal(t.scripts.length,0);assert.equal(t.window.gtag,undefined);
+ }
 });
